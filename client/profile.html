@@ -122,7 +122,7 @@ async function saveCountryPath(){
   const incorporation_path = country === 'SA' ? document.getElementById('incorporation_path').value : null;
   const cpMsg = document.getElementById('cpMsg');
   const { error } = await supabase.from('clients').update({ country, incorporation_path }).eq('id', profile.id);
-  if(error){ cpMsg.className = 'msg err'; cpMsg.textContent = error.message; return; }
+  if(error){ cpMsg.className = 'msg err'; cpMsg.textContent = friendlyError(error); return; }
   cpMsg.className = 'msg ok';
   cpMsg.textContent = country === 'SA' ? 'تم الحفظ — يطبَّق على طلباتك الجديدة.' : 'تم الحفظ — سيتم تحويلك لصفحة الانتظار.';
   if(country !== 'SA'){ setTimeout(() => window.location.href = 'coming-soon.html', 900); }
@@ -142,12 +142,13 @@ async function saveProfile(){
   }
 
   const { error } = await supabase.from('profiles').update({ full_name, contact_phone, preferred_contact }).eq('id', profile.id);
-  if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+  if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
   msg.className = 'msg ok'; msg.textContent = 'تم الحفظ بنجاح.';
 }
 
 init();
 </script>
 <script src="/assets/js/i18n-app.js"></script>
+<script src="/assets/js/phone-input.js"></script>
 </body>
 </html>

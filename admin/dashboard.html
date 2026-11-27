@@ -38,6 +38,7 @@
   <aside class="sidebar">
     <div class="brand"><img src="../assets/images/mubtada-mark.png" alt="مبتدأ من إتقان" width="34" height="36" class="brand-mark"><span class="brand-name">مبتدأ <small>من إتقان</small></span></div>
     <nav>
+      <a href="tasks.html" class="side-link"><span class="ic">✅</span> مهام اليوم</a>
       <a href="dashboard.html" class="side-link active"><span class="ic">🏠</span> نظرة عامة</a>
       <a href="clients.html" class="side-link"><span class="ic">👥</span> العملاء وتصنيفاتها</a>
       <a href="requests.html" class="side-link"><span class="ic">🏢</span> طلبات العروض</a>
@@ -97,7 +98,7 @@ async function loadStats(){
   document.getElementById('statPending').textContent = pendingCount || 0;
 
   const { data: offers } = await supabase.from('offers').select('request_id, status').eq('status', 'accepted');
-  const { data: allRequests } = await supabase.from('service_requests').select('id, status');
+  const { data: allRequests } = await supabase.from('service_requests').select('id, status, client_id');
   const acceptedReqIds = new Set((offers||[]).map(o => o.request_id));
   const activeCount = (allRequests||[]).filter(r => acceptedReqIds.has(r.id) && r.status !== 'completed').length;
   document.getElementById('statActiveRequests').textContent = activeCount;
@@ -128,7 +129,7 @@ async function loadStalled(requests, acceptedOffers){
     const refDate = lastActivity ? new Date(lastActivity) : null;
     if(!refDate) return null;
     const days = Math.floor((now - refDate) / (1000*60*60*24));
-    return days >= STALL_DAYS ? { clientId: r.id, requestId: r.id, days } : null;
+    return days >= STALL_DAYS ? { clientId: r.client_id, requestId: r.id, days } : null;
   }).filter(Boolean);
 
   if(!stalled.length){ area.innerHTML = '<p class="txt-soft">لا توجد طلبات متأخرة حالياً. 👍</p>'; return; }

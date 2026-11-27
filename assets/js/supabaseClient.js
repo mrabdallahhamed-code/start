@@ -72,6 +72,8 @@ async function requireRole(allowedRoles){
     if(!passed) return null;
   }
   if(profile.role === 'client' && window.__isGuest) showGuestBanner();
+  if(profile.role === 'client') addBottomNav();
+  enableTableCards();
   // الأدمن: خروج تلقائي دائماً. العميل: خروج عند الخمول فقط إن لم يفعّل "تذكّرني".
   if(profile.role === 'admin' || !__rememberOn()) startIdleTimer(profile.role);
   return profile;
@@ -122,6 +124,46 @@ async function requireFullAccount(){
   alert('لقبول العرض والتوقيع، أكمل حسابك أولاً ببريدك الإلكتروني وكلمة مرور — بياناتك وطلباتك ستبقى كما هي.');
   window.location.href = '/auth/complete-account.html?next=' + encodeURIComponent(location.pathname + location.search);
   return false;
+}
+
+// ---------- قائمة سفلية على الجوال (للعميل) ----------
+function addBottomNav(){
+  if(document.getElementById('bottomNav') || !document.querySelector('.sidebar')) return;
+  const here = location.pathname.split('/').pop();
+  const items = [
+    { href: 'dashboard.html', ic: '🏠', t: 'الرئيسية', match: ['dashboard.html'] },
+    { href: 'journey.html', ic: '🛤️', t: 'طلبي', match: ['journey.html', 'requests.html', 'offers.html', 'request-offers.html', 'post-incorp.html'] },
+    { href: 'messages.html', ic: '💬', t: 'الرسائل', match: ['messages.html'] },
+    { href: 'files.html', ic: '📁', t: 'ملفاتي', match: ['files.html'] }
+  ];
+  const nav = document.createElement('nav');
+  nav.id = 'bottomNav'; nav.className = 'bottom-nav'; nav.setAttribute('aria-label', 'التنقل');
+  nav.innerHTML = items.map(i => `<a href="/client/${i.href}" class="${i.match.includes(here) ? 'active' : ''}"><span class="bn-ic">${i.ic}</span><span>${i.t}</span></a>`).join('') +
+    '<button type="button" id="bnMore"><span class="bn-ic">☰</span><span>المزيد</span></button>';
+  document.body.appendChild(nav);
+  document.body.classList.add('has-bottom-nav');
+  const close = () => document.body.classList.remove('sheet-open');
+  document.getElementById('bnMore').addEventListener('click', () => document.body.classList.toggle('sheet-open'));
+  const shade = document.createElement('div'); shade.className = 'sheet-shade'; shade.addEventListener('click', close);
+  document.body.appendChild(shade);
+}
+
+// ---------- الجداول تصبح بطاقات على الجوال ----------
+// يكتب عنوان كل عمود بجانب قيمته، فيُقرأ الجدول كبطاقة على الشاشة الصغيرة
+function labelTable(t){
+  const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+  if(!heads.length) return;
+  t.classList.add('cardify');
+  t.querySelectorAll('tbody tr').forEach(tr => {
+    [...tr.children].forEach((td, i) => { if(!td.hasAttribute('colspan') && heads[i] && td.dataset.label !== heads[i]) td.dataset.label = heads[i]; });
+  });
+}
+function enableTableCards(){
+  const run = () => document.querySelectorAll('.app-main table').forEach(labelTable);
+  run();
+  let pending = false;
+  new MutationObserver(() => { if(pending) return; pending = true; requestAnimationFrame(() => { pending = false; run(); }); })
+    .observe(document.body, { childList: true, subtree: true });
 }
 
 function homeForRole(role){

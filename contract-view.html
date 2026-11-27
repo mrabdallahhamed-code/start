@@ -503,13 +503,13 @@ async function confirmSign(side){
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   const filePath = `${viewer.id}/contract_signature_${side}_${contractRow.id}_${Date.now()}.png`;
   const { error: upErr } = await supabase.storage.from('offer-attachments').upload(filePath, blob);
-  if(upErr){ msg.className = 'msg err'; msg.textContent = upErr.message; return; }
+  if(upErr){ msg.className = 'msg err'; msg.textContent = friendlyError(upErr); return; }
 
   const snapshot = document.getElementById('contractDoc').innerText + '\n\n' + JSON.stringify(contractRow.extra_fields || {});
   const hashBuf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(snapshot));
   const hash = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
   const { error } = await supabase.rpc('sign_contract', { p_kind: 'offer', p_contract: contractRow.id, p_name: name, p_path: filePath, p_hash: hash, p_snapshot: snapshot });
-  if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+  if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
   contractRow[side + '_signature_name'] = name; contractRow[side + '_signature_path'] = filePath; contractRow[side + '_signed_at'] = new Date().toISOString();
   render();
 }

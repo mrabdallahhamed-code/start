@@ -54,6 +54,28 @@
     if(w) w.opener = null;
   };
 
+
+  // ---------- رسائل خطأ مفهومة ----------
+  // يحوّل رسائل النظام التقنية (بالإنجليزي) إلى رسالة عربية تقول ما المشكلة وما الحل.
+  // رسائلنا المكتوبة بالعربي من قاعدة البيانات تبقى كما هي لأنها واضحة أصلاً.
+  window.friendlyError = function(err){
+    const raw = String((err && (err.message || err.error_description || err.msg)) || err || '');
+    const code = String((err && err.code) || '');
+    if(/[؀-ۿ]/.test(raw)) return raw;
+    const m = raw.toLowerCase();
+    if(/failed to fetch|networkerror|network request failed|load failed|timeout/.test(m)) return 'تعذّر الاتصال بالإنترنت. تحقق من الاتصال ثم حاول مرة أخرى.';
+    if(/jwt|session|not authenticated|refresh token|auth session missing/.test(m)) return 'انتهت جلستك. سجّل الدخول مرة أخرى ثم أعد المحاولة.';
+    if(code === '42501' || /row-level security|permission denied|not allowed|unauthorized|forbidden/.test(m)) return 'لا تملك صلاحية لتنفيذ هذا الإجراء. إذا كنت تعتقد أن هذا خطأ، راسل فريق إتقان.';
+    if(code === '23505' || /duplicate key|already exists/.test(m)) return 'هذه البيانات مسجّلة مسبقاً.';
+    if(code === '23514' || /check constraint|invalid input value/.test(m)) return 'إحدى القيم المدخلة غير مقبولة. راجع البيانات وحاول مرة أخرى.';
+    if(code === '23502' || /null value/.test(m)) return 'يوجد حقل مطلوب لم يُعبّأ. أكمل البيانات ثم حاول مرة أخرى.';
+    if(/rate limit|too many/.test(m)) return 'محاولات كثيرة خلال وقت قصير. انتظر دقيقة ثم حاول مرة أخرى.';
+    if(/payload too large|entity too large|exceeded the maximum allowed size/.test(m)) return 'حجم الملف كبير جداً. الحد الأقصى 10 ميجا.';
+    if(/mime type|invalid file|not supported/.test(m)) return 'نوع الملف غير مدعوم. المسموح: PDF أو صورة أو Word.';
+    if(/captcha/.test(m)) return 'فشل التحقق الأمني. أعد المحاولة.';
+    return 'حدث خطأ غير متوقع. حاول مرة أخرى، وإذا تكرر راسل فريق إتقان.';
+  };
+
   // تعطيل الإطارات الخارجية (حماية من clickjacking عند غياب رؤوس الخادم)
   if(window.top !== window.self){ try{ window.top.location = window.self.location; }catch(e){ document.documentElement.style.display='none'; } }
 })();

@@ -87,8 +87,8 @@ async function init(){
 async function loadDocs(){
   const { data, error } = await supabase.from('documents').select('*').eq('client_id', profile.id).order('uploaded_at', {ascending:false});
   const body = document.getElementById('docsBody');
-  if(error){ body.innerHTML = `<tr><td colspan="3">${esc(error.message)}</td></tr>`; return; }
-  if(!data || !data.length){ body.innerHTML = '<tr><td colspan="3">لا توجد مستندات مرفوعة بعد</td></tr>'; return; }
+  if(error){ body.innerHTML = `<tr><td colspan="3">${esc(friendlyError(error))}</td></tr>`; return; }
+  if(!data || !data.length){ body.innerHTML = '<tr><td colspan="3"><div class="empty-state"><div class="es-ic">📁</div><h3>لا توجد مستندات مرفوعة بعد</h3><p>ارفع مستنداتك من الأعلى (PDF أو صورة أو Word، حتى 10 ميجا) — تصل لفريق إتقان مباشرة ويُشعرك عند اعتمادها.</p></div></td></tr>'; return; }
 
   const statusMap = {pending:'<span class="badge pending">قيد المراجعة</span>', verified:'<span class="badge ready">تم التحقق</span>', rejected:'<span class="badge notready">مرفوض</span>'};
   body.innerHTML = data.map(d => `
@@ -111,7 +111,7 @@ async function uploadDoc(){
   const filePath = `${profile.id}/${Date.now()}_${safeName}`;
 
   const { error: upErr } = await supabase.storage.from('client-documents').upload(filePath, file);
-  if(upErr){ msg.className = 'msg err'; msg.textContent = upErr.message; return; }
+  if(upErr){ msg.className = 'msg err'; msg.textContent = friendlyError(upErr); return; }
 
   const { error: insErr } = await supabase.from('documents').insert({ client_id: profile.id, doc_type: docType, file_path: filePath });
   if(insErr){ msg.className = 'msg err'; msg.textContent = insErr.message; return; }

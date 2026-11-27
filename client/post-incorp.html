@@ -93,7 +93,7 @@ async function loadPostIncorp(){
   const area = document.getElementById('postIncorpArea');
   const { data, error } = await supabase.from('post_incorp_requests').select('*').eq('client_id', profile.id).order('created_at', {ascending:false}).limit(1);
 
-  if(error){ area.innerHTML = `<p class="msg err">${esc(error.message)}</p>`; return; }
+  if(error){ area.innerHTML = `<p class="msg err">${esc(friendlyError(error))}</p>`; return; }
 
   if(!data || !data.length){
     area.innerHTML = `
@@ -181,7 +181,7 @@ async function submitPostIncorp(){
     client_notes: notes,
     assigned_provider_id: itqan ? itqan.id : null
   });
-  if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+  if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
 
   if(itqan) createNotification(itqan.id, 'طلب جديد لخدمات ما بعد التأسيس', profile.full_name, '../provider/dashboard.html');
   loadPostIncorp();
@@ -190,7 +190,7 @@ async function submitPostIncorp(){
 async function respondPostIncorp(id, decision){
   if(decision !== 'rejected' && !(await requireFullAccount())) return;
   const { error } = await supabase.rpc('respond_post_incorp', { p_request: id, p_decision: decision });
-  if(error){ alert(error.message); return; }
+  if(error){ alert(friendlyError(error)); return; }
   loadPostIncorp();
 }
 

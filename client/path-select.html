@@ -56,7 +56,7 @@ document.getElementById('cardSaudi').addEventListener('click', () => choosePath(
 async function choosePath(path){
   const msg = document.getElementById('msg');
   const { error } = await supabase.from('clients').update({ incorporation_path: path }).eq('id', profile.id);
-  if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+  if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
   window.location.replace('dashboard.html');
 }
 

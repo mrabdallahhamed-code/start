@@ -38,6 +38,7 @@
 </main>
 
 <script src="../assets/js/supabaseClient.js"></script>
+<script src="/assets/js/stepper.js"></script>
 <script>
 let profile, isReady;
 const editId = new URLSearchParams(window.location.search).get('edit_id');
@@ -67,6 +68,7 @@ async function init(){
 
   document.getElementById('formArea').innerHTML = isReady ? readyFormHtml() : notReadyFormHtml();
   if(existingRequest) prefillForm();
+  makeStepper(document.getElementById('formArea'), { perStep: 2, draftKey: 'req_offers_' + (isReady ? 'ready' : 'nr'), editing: !!existingRequest });
 }
 
 function prefillForm(){
@@ -199,13 +201,14 @@ async function submitReady(){
 
   if(existingRequest){
     const { error } = await supabase.from('service_requests').update(payload).eq('id', existingRequest.id);
-    if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+    if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
     await notifyAdmins('العميل عدّل طلب عروضه', profile.full_name, '../admin/requests.html');
   } else {
     const { error } = await supabase.from('service_requests').insert({ client_id: profile.id, status: 'pending_admin_review', ...payload });
-    if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+    if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
     await notifyAdmins('طلب عروض جديد', profile.full_name + ' أرسل طلب عروض جديد', '../admin/requests.html');
   }
+  clearFormDraft('req_offers_' + (isReady ? 'ready' : 'nr'));
   window.location.href = 'requests.html';
 }
 
@@ -265,13 +268,14 @@ async function submitNotReady(){
 
   if(existingRequest){
     const { error } = await supabase.from('service_requests').update(payload).eq('id', existingRequest.id);
-    if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+    if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
     await notifyAdmins('العميل عدّل طلب عروضه', profile.full_name, '../admin/requests.html');
   } else {
     const { error } = await supabase.from('service_requests').insert({ client_id: profile.id, status: 'pending_admin_review', ...payload });
-    if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+    if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
     await notifyAdmins('طلب عروض جديد', profile.full_name + ' أرسل طلب عروض جديد', '../admin/requests.html');
   }
+  clearFormDraft('req_offers_' + (isReady ? 'ready' : 'nr'));
   window.location.href = 'requests.html';
 }
 

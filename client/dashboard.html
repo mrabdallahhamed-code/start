@@ -99,6 +99,9 @@
             <p>هذه لوحتك الخاصة من فريق إتقان — تابع حالة ملفك وطلباتك من مكان واحد</p>
           </div>
 
+          <div class="next-step" id="nextStep" style="display:none;"></div>
+          <div class="card progress-card" id="progressCard" style="display:none;"></div>
+
           <div class="stats-row">
             <div class="stat-box"><div class="n small" id="statStage">—</div><div class="l">مرحلتك الحالية</div></div>
             <div class="stat-box"><div class="n" id="statRequests">0</div><div class="l">عدد الطلبات</div></div>
@@ -199,14 +202,95 @@ async function showMainContent(){
   const days = Math.max(0, Math.floor((Date.now() - startDate.getTime()) / (1000*60*60*24)));
   document.getElementById('statDays').textContent = days;
 
+  renderNextStep({ requests, latestRequest, isSaudiPath, hasAccepted, totalOffers });
   loadRecentMsgs();
+}
+
+// ---------- «خطوتك التالية» + شريط التقدّم ----------
+// تُحسب لكل عميل من بياناته الحالية، فتظهر للعملاء القدامى والجدد بنفس الطريقة
+async function renderNextStep({ latestRequest, isSaudiPath, hasAccepted, totalOffers }){
+  const box = document.getElementById('nextStep');
+  let step = null, stages = [];
+  const startLink = isSaudiPath ? 'status-assessment.html' : 'assessment.html';
+
+  if(latestRequest && ['offer_selected','in_progress','completed'].includes(latestRequest.status) || hasAccepted){
+    const { data } = await supabase.from('request_stages').select('stage_order, stage_name, status').eq('request_id', latestRequest.id).order('stage_order');
+    stages = data || [];
+  }
+
+  if(!isSaudiPath && !clientRow?.assessment_completed_at){
+    step = { icon:'🧭', title:'ابدأ ببوصلة الجاهزية', text:'أسئلة قصيرة (دقيقتان) نعرف منها وضعك ونجهّز لك الطريق الأنسب للتأسيس.', link: startLink, btn:'ابدأ الآن' };
+  } else if(!latestRequest){
+    step = isSaudiPath
+      ? { icon:'📝', title:'أخبرنا عن شركتك', text:'سؤالان فقط، ثم يجهّز لك فريق إتقان عرض سعر التأسيس.', link: startLink, btn:'ابدأ الطلب' }
+      : { icon:'📝', title:'اطلب عرض سعر التأسيس', text:'أجب عن بعض الأسئلة عن نشاطك، ويجهّز لك فريق إتقان عرضاً مخصصاً.', link:'request-offers.html', btn:'اطلب العرض' };
+  } else if(latestRequest.status === 'pending_admin_review' || (latestRequest.status === 'open' && !totalOffers)){
+    step = { icon:'⏳', title:'فريق إتقان يجهّز عرضك', text:'لا شيء مطلوب منك الآن. سيصلك إشعار فور وصول العرض — عادةً خلال يومي عمل.', link:'messages.html', btn:'راسل الفريق', calm:true };
+  } else if(latestRequest.status === 'open' && totalOffers && !hasAccepted){
+    step = { icon:'📩', title:'وصلك عرض — راجعه ووقّع', text:'اطّلع على تفاصيل العرض والسعر، وإن ناسبك اقبله ووقّع إلكترونياً.', link:'offers.html', btn:'مراجعة العرض' };
+  } else if(latestRequest.status === 'completed'){
+    step = null; // بطاقة ما بعد التأسيس تتولى التوجيه
+  } else {
+    const waiting = stages.find(x => x.status === 'waiting_client');
+    if(waiting){
+      step = { icon:'⚠️', title:'فريق إتقان يحتاج ردّك', text:'في مرحلة «' + waiting.stage_name + '» — أرسل الرد أو الملف المطلوب حتى نكمل.', link:'journey.html', btn:'الرد الآن', urgent:true };
+    } else {
+      const { data: c } = await supabase.from('contracts').select('offer_id, client_signed_at').eq('request_id', latestRequest.id).limit(1).maybeSingle();
+      if(c && !c.client_signed_at){
+        step = { icon:'✍️', title:'وقّع عقدك', text:'العقد جاهز — راجعه ووقّعه إلكترونياً لنبدأ التنفيذ.', link:'../contract-view.html?offer_id=' + encodeURIComponent(c.offer_id), btn:'عرض العقد' };
+      } else {
+        let unpaid = 0;
+        if(c){ const { data: pays } = await supabase.from('offer_payments').select('id').eq('offer_id', c.offer_id).eq('client_confirmed', false); unpaid = pays ? pays.length : 0; }
+        step = unpaid
+          ? { icon:'💳', title:'دفعة بانتظار سدادك', text:'بعد السداد اضغط «أبلغنا بالسداد» في صفحة العروض حتى نؤكد الاستلام.', link:'offers.html', btn:'عرض الدفعات' }
+          : { icon:'🛤️', title:'طلبك قيد التنفيذ', text:'فريق إتقان يعمل على مراحل تأسيس شركتك. تابع كل مرحلة لحظة بلحظة.', link:'journey.html', btn:'تابع الرحلة', calm:true };
+      }
+    }
+  }
+
+  if(step){
+    box.className = 'next-step' + (step.urgent ? ' urgent' : '') + (step.calm ? ' calm' : '');
+    box.innerHTML = `<div class="next-step-ic">${step.icon}</div>
+      <div class="next-step-body"><div class="next-step-kicker">خطوتك التالية</div><h2>${esc(step.title)}</h2><p>${esc(step.text)}</p></div>
+      <a class="btn ${step.calm ? 'ghost' : 'gold'} next-step-btn" href="${esc(step.link)}">${esc(step.btn)} ←</a>`;
+    box.style.display = 'flex';
+  }
+
+  // شريط التقدّم في رحلة التأسيس
+  const pc = document.getElementById('progressCard');
+  const milestones = isSaudiPath
+    ? ['الطلب', 'العرض', 'التوقيع', 'التنفيذ', 'التأسيس ✓']
+    : ['الجاهزية', 'الطلب', 'العرض', 'التنفيذ', 'التأسيس ✓'];
+  // reached = عدد المحطات المكتملة؛ المحطة التالية هي الحالية
+  let reached = 0;
+  if(isSaudiPath){
+    if(latestRequest) reached = 1;
+    if(totalOffers) reached = 2;
+    if(hasAccepted) reached = 3;
+  } else {
+    if(clientRow?.assessment_completed_at) reached = 1;
+    if(latestRequest) reached = 2;
+    if(hasAccepted) reached = 3;
+  }
+  if(latestRequest && latestRequest.status === 'completed') reached = milestones.length;
+  const started = true;
+  const done = stages.filter(x => x.status === 'completed').length;
+  const stagePct = stages.length ? Math.round(done / stages.length * 100) : 0;
+  const current = stages.find(x => x.status !== 'completed');
+  pc.innerHTML = `<div class="progress-head"><h3>رحلة تأسيس شركتك</h3>${stages.length ? `<span class="progress-pct">${esc(stagePct)}%</span>` : ''}</div>
+    <ol class="milestones">${milestones.map((m, i) => {
+      const cls = !started ? '' : (i < reached ? 'done' : (i === reached ? 'now' : ''));
+      return `<li class="${cls}"><span class="dot">${i < reached && started ? '✓' : i + 1}</span><span class="lbl">${esc(m)}</span></li>`;
+    }).join('')}</ol>
+    ${stages.length ? `<p class="hint mt-10">مراحل التنفيذ: ${esc(done)} من ${esc(stages.length)} مكتملة${current ? ' — الحالية: ' + esc(current.stage_name) : ''}</p>` : ''}`;
+  pc.style.display = 'block';
 }
 
 async function loadRecentMsgs(){
   const { data, error } = await supabase.from('admin_messages').select('*').eq('recipient_id', profile.id).order('created_at', {ascending:false}).limit(3);
   const box = document.getElementById('recentMsgs');
-  if(error){ box.innerHTML = `<p class="msg err">${esc(error.message)}</p>`; return; }
-  if(!data || !data.length){ box.innerHTML = '<p class="txt-soft">لا توجد رسائل حتى الآن.</p>'; return; }
+  if(error){ box.innerHTML = `<p class="msg err">${esc(friendlyError(error))}</p>`; return; }
+  if(!data || !data.length){ box.innerHTML = '<p class="txt-soft">لا توجد رسائل حتى الآن. عندك سؤال؟ اكتب لنا وسيرد عليك فريق إتقان في أقرب وقت.</p>'; return; }
   box.innerHTML = data.map(m => `<div style="font-size:13px;padding:9px 12px;border-radius:10px;margin-bottom:6px;background:${m.sender_id===profile.id?'var(--green-tint)':'var(--paper)'};border:1px solid var(--line-soft);">${esc(m.message)}</div>`).join('');
 }
 

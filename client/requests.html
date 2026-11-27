@@ -88,8 +88,8 @@ async function loadRequests(){
     .eq('client_id', profile.id)
     .order('created_at', {ascending:false});
 
-  if(error){ list.innerHTML = `<p class="msg err">${esc(error.message)}</p>`; return; }
-  if(!requests || !requests.length){ list.innerHTML = '<p class="txt-soft-lg">ما عندك أي طلب تأسيس حالياً.</p>'; return; }
+  if(error){ list.innerHTML = `<p class="msg err">${esc(friendlyError(error))}</p>`; return; }
+  if(!requests || !requests.length){ list.innerHTML = '<div class="empty-state"><div class="es-ic">🏢</div><h3>لا يوجد طلب تأسيس بعد</h3><p>ابدأ بطلب عرض سعر، ويجهّز لك فريق إتقان عرضاً مخصصاً لحالتك.</p></div>'; return; }
 
   const statusMap = {
     pending_admin_review: 'قيد المراجعة — فريق إتقان يجهّز عرضك',

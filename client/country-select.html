@@ -61,7 +61,7 @@ document.querySelectorAll('.country-card').forEach(el => el.addEventListener('cl
 async function chooseCountry(code){
   const msg = document.getElementById('msg');
   const { error } = await supabase.from('clients').update({ country: code }).eq('id', profile.id);
-  if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+  if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
   if(code === 'SA'){ window.location.replace('path-select.html'); }
   else {
     const c = COUNTRIES.find(x => x.code === code);

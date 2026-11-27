@@ -120,7 +120,7 @@ async function init(){
 
   await loadStages(requests[0].id, area, acceptedOffer.duration_days);
  } catch(err){
-  document.getElementById('journeyArea').innerHTML = `<div class="alert-danger"><strong>⚠ خطأ فعلي:</strong><br>${esc(err.message || err)}</div>`;
+  document.getElementById('journeyArea').innerHTML = `<div class="alert-danger"><strong>⚠ خطأ فعلي:</strong><br>${esc(friendlyError(err) || err)}</div>`;
   console.error(err);
  }
 }
@@ -129,7 +129,7 @@ const STAGE_ICONS = ['🤝','📦','📜','🏢'];
 
 async function loadStages(requestId, area, contractDurationDays){
   const { data: stages, error } = await supabase.from('request_stages').select('*').eq('request_id', requestId).order('stage_order');
-  if(error){ area.innerHTML = `<p class="msg err">${esc(error.message)}</p>`; return; }
+  if(error){ area.innerHTML = `<p class="msg err">${esc(friendlyError(error))}</p>`; return; }
   if(!stages || !stages.length){ area.innerHTML = '<p class="txt-soft-lg">مراحل التنفيذ بتظهر هنا قريباً.</p>'; return; }
 
   const completedCount = stages.filter(s => s.status === 'completed').length;
@@ -207,7 +207,7 @@ async function sendReply(stageId){
   if(!text){ alert('اكتب ردّك أولاً'); return; }
 
   const { error } = await supabase.rpc('client_reply_stage', { p_stage: stageId, p_text: text });
-  if(error){ alert(error.message); return; }
+  if(error){ alert(friendlyError(error)); return; }
 
   notifyAdmins('العميل ' + (profile.full_name || 'عميل') + ' ردّ على طلبك', text.slice(0,60), '../admin/requests.html');
 
@@ -220,7 +220,7 @@ async function uploadDoc(stageId, input, requestId){
   const _v = validateUpload(file); if(!_v.ok){ alert(_v.reason); return; } const safeName = safeFileName(file.name);
   const filePath = `${profile.id}/stage_${stageId}_${Date.now()}_${safeName}`;
   const { error: upErr } = await supabase.storage.from('offer-attachments').upload(filePath, file);
-  if(upErr){ alert(upErr.message); return; }
+  if(upErr){ alert(friendlyError(upErr)); return; }
   await supabase.from('stage_documents').insert({ stage_id: stageId, file_path: filePath, file_name: file.name, uploaded_by_role: 'client' });
 
   // إشعار الأدمن بوصول الرد

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://fpjaupjwikaaxehcqprk.supabase.co; connect-src 'self' https://fpjaupjwikaaxehcqprk.supabase.co wss://fpjaupjwikaaxehcqprk.supabase.co https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2E7D5B">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
+
+<title>مهام اليوم — إتقان</title>
+<link rel="stylesheet" href="../assets/css/itqan.css">
+<script src="/assets/js/security.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/analytics.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><img src="../assets/images/mubtada-mark.png" alt="مبتدأ من إتقان" width="34" height="36" class="brand-mark"><span class="brand-name">مبتدأ <small>من إتقان</small></span></div>
+    <nav>
+      <a href="tasks.html" class="side-link active"><span class="ic">✅</span> مهام اليوم</a>
+      <a href="dashboard.html" class="side-link"><span class="ic">🏠</span> نظرة عامة</a>
+      <a href="clients.html" class="side-link"><span class="ic">👥</span> العملاء وتصنيفاتها</a>
+      <a href="requests.html" class="side-link"><span class="ic">🏢</span> طلبات العروض</a>
+      <a href="post-incorp.html" class="side-link"><span class="ic">🗂️</span> خدمات ما بعد التأسيس</a>
+      <a href="procedures.html" class="side-link"><span class="ic">📋</span> الإجراءات</a>
+      <a href="company-settings.html" class="side-link"><span class="ic">🏛️</span> بيانات الشركة</a>
+      <a href="team.html" class="side-link"><span class="ic">🧑‍💼</span> الفريق</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn ghost w-full-flush" onclick="signOut()">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <div class="app-col">
+    <header class="app-topbar"><div id="notifBellContainer"></div></header>
+    <main class="app-main" style="width:100%;box-sizing:border-box;">
+      <div class="app-main-inner" style="max-width:860px;width:100%;">
+        <h1 class="page-title">مهام اليوم ✅</h1>
+        <p class="page-sub">كل ما ينتظر إجراءً منك في مكان واحد — مرتّب من الأهم.</p>
+        <div id="summary" class="tasks-summary"></div>
+        <div id="tasks"><p class="txt-soft">جارٍ التحميل...</p></div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="../assets/js/supabaseClient.js"></script>
+<script>
+const daysAgo = (t) => t ? Math.max(0, Math.floor((Date.now() - new Date(t).getTime()) / 86400000)) : null;
+const ago = (t) => { const d = daysAgo(t); return d === null ? '' : (d === 0 ? 'اليوم' : (d === 1 ? 'أمس' : 'منذ ' + d + ' يوم')); };
+
+async function init(){
+  const me = await requireRole(['admin']);
+  if(!me) return;
+  initNotificationBell(me.id);
+
+  const safe = async (p) => { try{ const r = await p; return r.data || []; }catch(e){ return []; } };
+  const [clients, requests, docs, msgs, contracts, payments, piReqs, stages, offers] = await Promise.all([
+    safe(supabase.from('clients').select('id, profiles(full_name, contact_phone, is_guest), created_at, assessment_completed_at')),
+    safe(supabase.from('service_requests').select('id, client_id, status, created_at')),
+    safe(supabase.from('documents').select('id, client_id, doc_type, status, uploaded_at').eq('status', 'pending')),
+    safe(supabase.from('admin_messages').select('id, sender_id, recipient_id, message, created_at').order('created_at', { ascending: false }).limit(500)),
+    safe(supabase.from('contracts').select('id, offer_id, client_id, client_signed_at, itqan_signed_at')),
+    safe(supabase.from('offer_payments').select('id, offer_id, label, amount, client_confirmed, provider_confirmed, created_at').eq('client_confirmed', true).eq('provider_confirmed', false)),
+    safe(supabase.from('post_incorp_requests').select('id, client_id, status, created_at').eq('status', 'pending_review')),
+    safe(supabase.from('request_stages').select('request_id, stage_name, status, started_at, completed_at')),
+    safe(supabase.from('offers').select('id, request_id, status'))
+  ]);
+
+  const nameOf = {}; const phoneOf = {};
+  clients.forEach(c => { nameOf[c.id] = c.profiles?.full_name || 'عميل'; phoneOf[c.id] = c.profiles?.contact_phone || ''; });
+  const clientIds = new Set(clients.map(c => c.id));
+  const reqClient = {}; requests.forEach(r => reqClient[r.id] = r.client_id);
+  const offerReq = {}; offers.forEach(o => offerReq[o.id] = o.request_id);
+
+  const groups = [];
+
+  // 1) رسائل عملاء لم يُرد عليها (آخر رسالة في المحادثة من العميل)
+  const lastByClient = {};
+  msgs.forEach(m => {
+    const client = clientIds.has(m.sender_id) ? m.sender_id : (clientIds.has(m.recipient_id) ? m.recipient_id : null);
+    if(client && !lastByClient[client]) lastByClient[client] = m;
+  });
+  const unreplied = Object.entries(lastByClient).filter(([cid, m]) => m.sender_id === cid);
+  groups.push({ key:'msgs', ic:'💬', title:'رسائل تنتظر ردّك', urgent:true, items: unreplied.map(([cid, m]) => ({
+    t: nameOf[cid], sub: '«' + String(m.message).slice(0, 80) + '»', when: m.created_at, href: 'client-detail.html?id=' + cid + '#messagesSection', btn: 'الرد'
+  })) });
+
+  // 2) طلبات تنتظر عرض سعر
+  groups.push({ key:'quotes', ic:'📝', title:'طلبات تنتظر عرض سعر', urgent:true, items: requests.filter(r => r.status === 'pending_admin_review').map(r => ({
+    t: nameOf[r.client_id], sub: 'طلب تأسيس جديد', when: r.created_at, href: 'submit-offer.html?request_id=' + r.id, btn: 'إعداد العرض'
+  })) });
+
+  // 3) عقود وقّعها العميل وتنتظر توقيع إتقان
+  groups.push({ key:'contracts', ic:'✍️', title:'عقود تنتظر توقيع إتقان', urgent:true, items: contracts.filter(c => c.client_signed_at && !c.itqan_signed_at).map(c => ({
+    t: nameOf[c.client_id], sub: 'العميل وقّع العقد', when: c.client_signed_at, href: '../contract-view.html?offer_id=' + c.offer_id, btn: 'التوقيع'
+  })) });
+
+  // 4) دفعات أبلغ العميل بسدادها
+  groups.push({ key:'payments', ic:'💳', title:'دفعات تنتظر تأكيد الاستلام', urgent:false, items: payments.map(p => {
+    const cid = reqClient[offerReq[p.offer_id]];
+    return { t: nameOf[cid] || 'عميل', sub: (p.label || 'دفعة') + ' — ' + p.amount + ' ر.س', when: p.created_at, href: 'requests.html', btn: 'مراجعة' };
+  }) });
+
+  // 5) مستندات تنتظر المراجعة
+  groups.push({ key:'docs', ic:'📄', title:'مستندات تنتظر المراجعة', urgent:false, items: docs.map(d => ({
+    t: nameOf[d.client_id], sub: d.doc_type || 'مستند', when: d.uploaded_at, href: 'client-detail.html?id=' + d.client_id + '#docsSection', btn: 'مراجعة'
+  })) });
+
+  // 6) طلبات ما بعد التأسيس تنتظر عرضاً
+  groups.push({ key:'pi', ic:'🗂️', title:'خدمات ما بعد التأسيس تنتظر عرضاً', urgent:false, items: piReqs.map(r => ({
+    t: nameOf[r.client_id], sub: 'طلب خدمات بعد التأسيس', when: r.created_at, href: 'submit-postincorp-offer.html?id=' + r.id, btn: 'إعداد العرض'
+  })) });
+
+  // 7) طلبات متأخرة (لا تحديث منذ 14 يوماً)
+  const lastAct = {};
+  stages.forEach(s => { const t = s.completed_at || s.started_at; if(t && (!lastAct[s.request_id] || t > lastAct[s.request_id])) lastAct[s.request_id] = t; });
+  const accepted = new Set(offers.filter(o => o.status === 'accepted').map(o => o.request_id));
+  groups.push({ key:'stalled', ic:'⏰', title:'طلبات بدون تحديث منذ 14 يوماً أو أكثر', urgent:false, items: requests.filter(r => accepted.has(r.id) && r.status !== 'completed' && lastAct[r.id] && daysAgo(lastAct[r.id]) >= 14).map(r => ({
+    t: nameOf[r.client_id], sub: daysAgo(lastAct[r.id]) + ' يوم بدون تحديث', when: lastAct[r.id], href: 'journey-tracker.html?request_id=' + r.id, btn: 'تحديث المراحل'
+  })) });
+
+  // 8) ضيوف جدد يمكن التواصل معهم
+  groups.push({ key:'guests', ic:'👋', title:'ضيوف جدد (آخر 7 أيام) — تواصل معهم', urgent:false, items: clients.filter(c => c.profiles?.is_guest && daysAgo(c.created_at) <= 7).map(c => ({
+    t: nameOf[c.id], sub: c.assessment_completed_at ? 'أكمل بوصلة الجاهزية' : 'لم يكمل بوصلة الجاهزية بعد', when: c.created_at,
+    href: phoneOf[c.id] ? 'https://wa.me/' + String(phoneOf[c.id]).replace(/\D/g, '') : 'client-detail.html?id=' + c.id, btn: phoneOf[c.id] ? 'واتساب' : 'الملف', ext: !!phoneOf[c.id]
+  })) });
+
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  document.getElementById('summary').innerHTML = total
+    ? groups.filter(g => g.items.length).map(g => `<a href="#g-${g.key}" class="ts-chip ${g.urgent ? 'urgent' : ''}">${g.ic} ${esc(g.items.length)}</a>`).join('')
+    : '';
+  document.getElementById('tasks').innerHTML = total ? groups.filter(g => g.items.length).map(g => `
+    <div class="card task-group" id="g-${g.key}">
+      <h3>${g.ic} ${esc(g.title)} <span class="badge ${g.urgent ? 'notready' : 'pending'}">${esc(g.items.length)}</span></h3>
+      ${g.items.sort((a,b) => String(a.when).localeCompare(String(b.when))).map(i => `
+        <div class="task-row">
+          <div class="task-main"><strong>${esc(i.t)}</strong><span>${esc(i.sub)}</span></div>
+          <span class="task-when">${esc(ago(i.when))}</span>
+          <a class="btn ${g.urgent ? 'gold' : 'ghost'} btn-xs" href="${esc(i.href)}" ${i.ext ? 'target="_blank" rel="noopener"' : ''}>${esc(i.btn)}</a>
+        </div>`).join('')}
+    </div>`).join('')
+    : '<div class="card"><div class="empty-state"><div class="es-ic">🎉</div><h3>لا توجد مهام معلّقة</h3><p>كل شيء محدّث. سيصلك إشعار عند وصول أي جديد.</p></div></div>';
+}
+init();
+</script>
+</body>
+</html>

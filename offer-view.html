@@ -179,7 +179,7 @@ async function init(){
 
 async function downloadAttachment(path){
   const { data, error } = await supabase.storage.from('offer-attachments').createSignedUrl(path, 60);
-  if(error){ alert(error.message); return; }
+  if(error){ alert(friendlyError(error)); return; }
   openSignedUrl(data.signedUrl);
 }
 

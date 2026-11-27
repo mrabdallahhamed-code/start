@@ -169,11 +169,11 @@ async function submit(){
 
   if(existingRequest){
     const { error } = await supabase.from('service_requests').update(payload).eq('id', existingRequest.id);
-    if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+    if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
     await notifyAdmins('العميل عدّل تقييم وضعه', profile.full_name, '../admin/requests.html');
   } else {
     const { error } = await supabase.from('service_requests').insert({ client_id: profile.id, status: 'pending_admin_review', ...payload });
-    if(error){ msg.className = 'msg err'; msg.textContent = error.message; return; }
+    if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
     await notifyAdmins('طلب تأسيس سعودي جديد', profile.full_name + ' أرسل تقييم وضع جديد', '../admin/requests.html');
   }
   window.location.href = 'requests.html';
