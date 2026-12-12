@@ -27,6 +27,9 @@
   @media(max-width:860px){.svc-grid{grid-template-columns:1fr;}}
   .svc{background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:box-shadow .25s var(--ease),border-color .25s var(--ease);}
   .svc:hover{box-shadow:var(--shadow);border-color:var(--gold-light);}
+  .svc .logo{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+  .svc .logo img{height:40px;width:auto;}
+  .svc .logo b{font-size:12.5px;color:var(--ink-soft);font-weight:600;}
   .svc .step{font-size:12px;color:var(--gold-deep);font-weight:700;}
   .svc h3{font-size:17px;color:var(--ink);}
   .svc p{font-size:13px;color:var(--ink-soft);line-height:1.8;flex:1;}
@@ -71,18 +74,18 @@
       <div id="notifBellContainer"></div>
     </header>
     <main class="app-main"><div class="app-main-inner">
-      <div class="pt-hello"><h1>أهلاً <span id="uname"></span></h1><p>كل خدمات إتقان لمنشأتك في مكان واحد، بحساب واحد.</p></div>
+      <div class="pt-hello"><h1>أهلاً <span id="uname"></span></h1><p>البوابة تجمع منصات إتقان الثلاث بحساب واحد: متجر إتقان للدراسات، ومبتدأ للتأسيس، وصمّام للتشغيل.</p></div>
       <div class="svc-grid">
         <a class="svc" href="https://store.itqanbs.sa/">
-          <span class="step">قبل أن تبدأ</span><h3>الدراسات والاستشارات</h3>
+          <span class="logo"><img src="../assets/images/store-logo.webp" alt=""><b>منصة متجر إتقان</b></span><span class="step">قبل أن تبدأ</span><h3>الدراسات والاستشارات</h3>
           <p>دراسات الجدوى، وخطط العمل، وتقييم الشركات، والاستشارات الإدارية، بعرض سعر واضح.</p>
           <span class="go">تصفّح الخدمات</span></a>
         <a class="svc" href="dashboard.html">
-          <span class="step">عند التأسيس</span><h3>تأسيس شركتك</h3>
+          <span class="logo"><img src="../assets/images/mubtada-logo-sm.png" alt=""><b>منصة مبتدأ</b></span><span class="step">عند التأسيس</span><h3>تأسيس شركتك</h3>
           <p>تأسيس الشركات للسعوديين والمستثمرين الأجانب، والترخيص الاستثماري، ومتابعة كل مرحلة.</p>
           <span class="go">ابدأ أو تابع التأسيس</span></a>
         <a class="svc" id="simamCard" href="https://simam.itqanbs.sa/">
-          <span class="step">بعد التأسيس</span><h3>خدمات التشغيل (صمّام)</h3>
+          <span class="logo"><img src="../assets/images/simam-logo-sm.png" alt=""><b>منصة صمّام</b></span><span class="step">بعد التأسيس</span><h3>خدمات التشغيل (صمّام)</h3>
           <p>الموارد البشرية، والمحاسبة، والامتثال، والخدمات الحكومية لشركتك، مع متابعة كل طلب لحظة بلحظة.</p>
           <span class="go" id="simamGo">تعرّف على الخدمة</span></a>
       </div>

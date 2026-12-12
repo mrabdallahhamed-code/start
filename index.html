@@ -19,12 +19,58 @@
 <script src="/assets/js/analytics.js" defer></script>
 </head>
 <body>
-<main style="max-width:480px;text-align:center;padding-top:90px;">
-  <img src="/assets/images/mubtada-logo.png" alt="مبتدأ من إتقان" width="180" height="209" style="height:auto;max-width:60%;">
-  <p style="margin-top:18px;color:var(--ink-soft);font-size:14px;">جارٍ التحويل…</p>
-  <noscript><p><a href="/auth/login.html">تسجيل الدخول</a></p></noscript>
-  <p style="font-size:13px">بوابة <a href="https://www.itqanbs.sa/" style="color:inherit">إتقان لخدمات الأعمال</a></p>
-</main>
+<style>
+  body{background:var(--paper);margin:0;}
+  .lp{max-width:1060px;margin:0 auto;padding:22px 20px 50px;}
+  .lp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px;}
+  .lp-top b{font-family:'Amiri',serif;font-size:22px;color:var(--green-dark);}
+  .lp-top a{color:var(--green);font-weight:700;text-decoration:none;font-size:14px;}
+  .lp h1{font-family:'Amiri',serif;font-size:clamp(28px,4.4vw,42px);color:var(--green-dark);line-height:1.4;max-width:720px;margin:0 0 12px;}
+  .lp .lead{font-size:16px;color:var(--ink-soft);line-height:1.9;max-width:640px;margin:0 0 26px;}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:54px;}
+  .cta a{padding:13px 26px;border-radius:14px;font-weight:700;text-decoration:none;font-size:15px;}
+  .cta .p{background:var(--green);color:#fff;} .cta .s{border:1.5px solid var(--line);color:var(--ink);background:#fff;}
+  .lp h2{font-size:20px;color:var(--ink);margin:0 0 6px;}
+  .lp .h2p{color:var(--ink-soft);font-size:14px;margin:0 0 20px;}
+  .plats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;margin-bottom:44px;}
+  .plat{padding:26px 24px;border-inline-start:1px solid var(--line-soft);}
+  .plat:first-child{border-inline-start:0;}
+  .plat img{height:56px;width:auto;margin-bottom:14px;}
+  .plat .st{font-size:12.5px;font-weight:700;color:var(--gold-deep);}
+  .plat h3{font-size:18px;margin:4px 0 2px;color:var(--ink);}
+  .plat .nm{font-size:13px;color:var(--green);font-weight:700;margin-bottom:10px;}
+  .plat ul{margin:0;padding-inline-start:18px;color:var(--ink-soft);font-size:13.5px;line-height:2;}
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .why div{border-top:2px solid var(--gold-light);padding-top:12px;}
+  .why b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px;}
+  .why span{font-size:13.5px;color:var(--ink-soft);line-height:1.8;}
+  .foot{margin-top:50px;font-size:13px;color:var(--ink-faint);}
+  .foot a{color:inherit;}
+  @media(max-width:820px){.plats,.why{grid-template-columns:1fr;} .plat{border-inline-start:0;border-top:1px solid var(--line-soft);} .plat:first-child{border-top:0;}}
+  #lp{display:none;}
+</style>
+<div class="lp" id="lp">
+  <div class="lp-top"><b>بوابة إتقان</b><a href="/auth/login.html">تسجيل الدخول</a></div>
+  <h1>ثلاث منصات لخدمة منشأتك، بحساب واحد</h1>
+  <p class="lead">بوابة إتقان تجمع منصاتنا الثلاث في مكان واحد: تطلب دراسة مشروعك، ثم تؤسس شركتك، ثم تدير خدماتها التشغيلية، وتتابع كل طلباتك من قائمة واحدة.</p>
+  <div class="cta"><a class="p" href="/auth/register.html">أنشئ حسابك مجاناً</a><a class="s" href="/auth/login.html">لدي حساب</a></div>
+  <h2>المنصات داخل البوابة</h2>
+  <p class="h2p">كل منصة تخدم مرحلة من رحلة منشأتك.</p>
+  <div class="plats">
+    <div class="plat"><img src="/assets/images/store-logo.webp" alt="شعار متجر إتقان"><div class="st">قبل أن تبدأ</div><h3>الدراسات والاستشارات</h3><div class="nm">منصة متجر إتقان</div>
+      <ul><li>دراسات الجدوى وخطط العمل</li><li>تقييم الشركات</li><li>الاستشارات الإدارية والحوكمة</li></ul></div>
+    <div class="plat"><img src="/assets/images/mubtada-logo-sm.png" alt="شعار مبتدأ"><div class="st">عند التأسيس</div><h3>تأسيس الشركات</h3><div class="nm">منصة مبتدأ</div>
+      <ul><li>تأسيس الشركات للسعوديين</li><li>الترخيص الاستثماري للمستثمر الأجنبي</li><li>متابعة كل مرحلة حتى السجل التجاري</li></ul></div>
+    <div class="plat"><img src="/assets/images/simam-logo-sm.png" alt="شعار صمّام"><div class="st">بعد التأسيس</div><h3>خدمات التشغيل</h3><div class="nm">منصة صمّام</div>
+      <ul><li>الموارد البشرية والمحاسبة</li><li>الخدمات الحكومية والامتثال</li><li>تذكير بالتزامات شركتك قبل مواعيدها</li></ul></div>
+  </div>
+  <div class="why">
+    <div><b>حساب واحد</b><span>تسجّل مرة واحدة وتدخل المنصات الثلاث دون تسجيل جديد.</span></div>
+    <div><b>طلباتك في قائمة واحدة</b><span>ترى حالة كل طلباتك من المنصات الثلاث في صفحة واحدة.</span></div>
+    <div><b>فريق واحد يتابعك</b><span>فريق إتقان نفسه يرافقك من الدراسة حتى التشغيل.</span></div>
+  </div>
+  <p class="foot">بوابة من <a href="https://www.itqanbs.sa/">إتقان لخدمات الأعمال</a></p>
+</div>
 <script>
 (async function(){
   try{
@@ -34,7 +80,7 @@
       if(p){ window.location.replace(homeForRole(p.role)); return; }
     }
   }catch(e){}
-  window.location.replace('/auth/login.html');
+  document.getElementById('lp').style.display = 'block';
 })();
 </script>
 </body>
