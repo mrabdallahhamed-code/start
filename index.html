@@ -1,89 +1,160 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="apple-mobile-web-app-title" content="بوابة إتقان">
-<meta name="application-name" content="بوابة إتقان">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>بوابة إتقان</title>
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#2E7D5B">
-<link rel="icon" type="image/png" href="/assets/icons/favicon-48.png">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/itqan.css">
-<script src="/assets/js/security.js"></script>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة إتقان: الدراسات وتأسيس الشركات وخدمات التشغيل بحساب واحد</title>
+<meta name="description" content="بوابة إتقان تجمع ثلاث منصات: متجر إتقان للدراسات والاستشارات، ومبتدأ لتأسيس الشركات، وصمّام لخدمات التشغيل. حساب واحد وطلباتك في قائمة واحدة.">
+<link rel="canonical" href="https://portal.itqanbs.sa/">
+<meta property="og:title" content="بوابة إتقان"><meta property="og:url" content="https://portal.itqanbs.sa/"><meta property="og:image" content="https://www.itqanbs.sa/assets/og-cover.jpg">
+<meta name="theme-color" content="#1E3A2F">
+<link rel="icon" href="https://www.itqanbs.sa/assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/supabaseClient.js"></script>
-<script src="/assets/js/analytics.js" defer></script>
-</head>
-<body>
 <style>
-  body{background:var(--paper);margin:0;}
-  .lp{max-width:1060px;margin:0 auto;padding:22px 20px 50px;}
-  .lp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px;}
-  .lp-top b{font-family:'Amiri',serif;font-size:22px;color:var(--green-dark);}
-  .lp-top a{color:var(--green);font-weight:700;text-decoration:none;font-size:14px;}
-  .lp h1{font-family:'Amiri',serif;font-size:clamp(28px,4.4vw,42px);color:var(--green-dark);line-height:1.4;max-width:720px;margin:0 0 12px;}
-  .lp .lead{font-size:16px;color:var(--ink-soft);line-height:1.9;max-width:640px;margin:0 0 26px;}
-  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:54px;}
-  .cta a{padding:13px 26px;border-radius:14px;font-weight:700;text-decoration:none;font-size:15px;}
-  .cta .p{background:var(--green);color:#fff;} .cta .s{border:1.5px solid var(--line);color:var(--ink);background:#fff;}
-  .lp h2{font-size:20px;color:var(--ink);margin:0 0 6px;}
-  .lp .h2p{color:var(--ink-soft);font-size:14px;margin:0 0 20px;}
-  .plats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;margin-bottom:44px;}
-  .plat{padding:26px 24px;border-inline-start:1px solid var(--line-soft);}
-  .plat:first-child{border-inline-start:0;}
-  .plat img{height:56px;width:auto;margin-bottom:14px;}
-  .plat .st{font-size:12.5px;font-weight:700;color:var(--gold-deep);}
-  .plat h3{font-size:18px;margin:4px 0 2px;color:var(--ink);}
-  .plat .nm{font-size:13px;color:var(--green);font-weight:700;margin-bottom:10px;}
-  .plat ul{margin:0;padding-inline-start:18px;color:var(--ink-soft);font-size:13.5px;line-height:2;}
-  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .why div{border-top:2px solid var(--gold-light);padding-top:12px;}
-  .why b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px;}
-  .why span{font-size:13.5px;color:var(--ink-soft);line-height:1.8;}
-  .foot{margin-top:50px;font-size:13px;color:var(--ink-faint);}
-  .foot a{color:inherit;}
-  @media(max-width:820px){.plats,.why{grid-template-columns:1fr;} .plat{border-inline-start:0;border-top:1px solid var(--line-soft);} .plat:first-child{border-top:0;}}
+:root{--g:#1E3A2F;--g2:#2A5240;--g3:#3A7A58;--gold:#B8922A;--gold2:#D4AF4E;--gold3:#F2D784;--gpale:#EAF2EE;--gtint:#F3F8F5;--t:#121E18;--t2:#2D4A38;--t3:#4B6B59;--sh2:0 20px 60px rgba(30,58,47,.14)}
+*{box-sizing:border-box}body{margin:0;font-family:"Tajawal",sans-serif;color:var(--t);background:#fff}
+.ph{position:absolute;top:0;inset-inline:0;z-index:5;padding:1.1rem 1.5rem}
+.ph .in{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.ph .br{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}
+.ph .br img{height:38px;background:#fff;border-radius:10px;padding:4px}
+.ph .lk{color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.35);padding:.55rem 1.1rem;border-radius:10px;font-size:.92rem}
+.pf{background:var(--g);color:rgba(255,255,255,.7);padding:2rem 1.5rem;font-size:.88rem}
+.pf .in{max-width:1140px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.pf a{color:#fff;text-decoration:none}
 </style>
-<div class="lp" id="lp">
-  <div class="lp-top"><b>بوابة إتقان</b><a id="topBtn" href="/auth/login.html">تسجيل الدخول</a></div>
-  <h1>ثلاث منصات لخدمة منشأتك، بحساب واحد</h1>
-  <p class="lead">بوابة إتقان تجمع منصاتنا الثلاث في مكان واحد: تطلب دراسة مشروعك، ثم تؤسس شركتك، ثم تدير خدماتها التشغيلية، وتتابع كل طلباتك من قائمة واحدة.</p>
-  <div class="cta" id="cta"><a class="p" href="/auth/register.html">أنشئ حسابك مجاناً</a><a class="s" href="/auth/login.html">لدي حساب</a></div>
-  <h2>المنصات داخل البوابة</h2>
-  <p class="h2p">كل منصة تخدم مرحلة من رحلة منشأتك.</p>
-  <div class="plats">
-    <div class="plat"><img src="/assets/images/store-logo.webp" alt="شعار متجر إتقان"><div class="st">قبل أن تبدأ</div><h3>الدراسات والاستشارات</h3><div class="nm">منصة متجر إتقان</div>
-      <ul><li>دراسات الجدوى وخطط العمل</li><li>تقييم الشركات</li><li>الاستشارات الإدارية والحوكمة</li></ul></div>
-    <div class="plat"><img src="/assets/images/mubtada-logo-sm.png" alt="شعار مبتدأ"><div class="st">عند التأسيس</div><h3>تأسيس الشركات</h3><div class="nm">منصة مبتدأ</div>
-      <ul><li>تأسيس الشركات للسعوديين</li><li>الترخيص الاستثماري للمستثمر الأجنبي</li><li>متابعة كل مرحلة حتى السجل التجاري</li></ul></div>
-    <div class="plat"><img src="/assets/images/simam-logo-sm.png" alt="شعار صمّام"><div class="st">بعد التأسيس</div><h3>خدمات التشغيل</h3><div class="nm">منصة صمّام</div>
-      <ul><li>الموارد البشرية والمحاسبة</li><li>الخدمات الحكومية والامتثال</li><li>تذكير بالتزامات شركتك قبل مواعيدها</li></ul></div>
+<style>
+.pt{--line:rgba(30,58,47,.12)}
+.pt-hero{background:var(--g);color:#fff;padding:7.5rem 1.5rem 5rem;position:relative;overflow:hidden}
+.pt-hero::after{content:"";position:absolute;inset:auto -10% -55% auto;width:620px;height:620px;border:1px solid rgba(242,215,132,.14);border-radius:50%}
+.pt-in{max-width:1140px;margin:0 auto;position:relative;z-index:1}
+.pt-hero .pt-in{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+.pt-crumb{font-size:.82rem;color:rgba(255,255,255,.6);margin-bottom:1.4rem}.pt-crumb a{color:rgba(255,255,255,.75);text-decoration:none}
+.pt-hero h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.35;font-weight:800;margin:0 0 1.1rem;color:#fff}
+.pt-hero h1 span{color:var(--gold3)}
+.pt-hero p.lead{font-size:1.08rem;line-height:1.95;color:rgba(255,255,255,.82);max-width:560px;margin:0 0 2rem}
+.pt-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.pt-btns a{padding:.95rem 1.7rem;border-radius:12px;font-weight:700;text-decoration:none;font-size:1rem}
+.pt-b1{background:var(--gold2);color:var(--g)}.pt-b1:hover{background:var(--gold3)}
+.pt-b2{border:1px solid rgba(255,255,255,.35);color:#fff}.pt-b2:hover{background:rgba(255,255,255,.08)}
+.pt-note{font-size:.85rem;color:rgba(255,255,255,.6);margin-top:1rem}
+/* مسار الرحلة: العنصر المميز للصفحة */
+.road{background:#fff;border-radius:22px;padding:1.6rem 1.6rem 1.2rem;box-shadow:0 30px 70px rgba(0,0,0,.25);color:var(--t)}
+.road-h{font-size:.85rem;color:var(--t3);margin-bottom:1rem;font-weight:500}
+.stop{display:grid;grid-template-columns:58px 1fr;gap:1rem;position:relative;padding-bottom:1.3rem}
+.stop:not(:last-child)::before{content:"";position:absolute;right:28px;top:60px;bottom:4px;border-right:2px dashed var(--gold2)}
+.stop .lg{width:58px;height:58px;border-radius:16px;background:var(--gtint);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.stop .lg img{max-width:40px;max-height:40px}
+.stop small{display:block;font-size:.78rem;color:var(--gold);font-weight:700}
+.stop b{display:block;font-size:1.05rem;margin:.1rem 0}
+.stop span{font-size:.86rem;color:var(--t3)}
+.pt-sec{padding:5rem 1.5rem}
+.pt-sec h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--g);font-weight:800;margin:0 0 .6rem}
+.pt-sec .sub{color:var(--t3);font-size:1.02rem;line-height:1.9;max-width:640px;margin:0 0 2.6rem}
+.plat-row{display:grid;grid-template-columns:120px 1fr 1.1fr auto;gap:2rem;align-items:center;padding:2rem 0;border-top:1px solid var(--line)}
+.plat-row:last-child{border-bottom:1px solid var(--line)}
+.plat-row img{width:96px;height:72px;object-fit:contain}
+.plat-row .stg{font-size:.82rem;color:var(--gold);font-weight:700}
+.plat-row h3{font-size:1.35rem;color:var(--g);margin:.2rem 0 .3rem;font-weight:800}
+.plat-row .pn{font-size:.9rem;color:var(--g3);font-weight:700}
+.plat-row ul{margin:0;padding:0;list-style:none;color:var(--t2);font-size:.95rem;line-height:2.1}
+.plat-row li::before{content:"✓";color:var(--g3);font-weight:800;margin-inline-end:.5rem}
+.plat-row .more{justify-self:start;color:var(--g);font-weight:700;text-decoration:none;font-size:.92rem;white-space:nowrap;border-bottom:1px solid var(--gold2)}
+.pt-alt{background:var(--gtint)}
+.pt-two{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:center}
+.gains{display:grid;gap:1.4rem}
+.gains div{display:grid;grid-template-columns:44px 1fr;gap:1rem}
+.gains i{font-style:normal;width:44px;height:44px;border-radius:12px;background:var(--g);color:var(--gold3);display:flex;align-items:center;justify-content:center;font-weight:800}
+.gains b{display:block;color:var(--g);font-size:1.05rem;margin-bottom:.2rem}
+.gains span{color:var(--t3);font-size:.93rem;line-height:1.8}
+.mock{background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:var(--sh2);overflow:hidden}
+.mock-top{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
+.mock-top b{color:var(--g)}.mock-top span{font-size:.8rem;color:var(--t3)}
+.mock table{width:100%;border-collapse:collapse;font-size:.88rem}
+.mock td{padding:.85rem 1.2rem;border-bottom:1px solid var(--line);text-align:start}
+.mock tr:nth-child(even) td{background:#FAFBFA}
+.tg{font-size:.75rem;padding:.2rem .6rem;border-radius:99px;font-weight:700;white-space:nowrap}
+.tg1{background:#EEF2FB;color:#2F4A86}.tg2{background:var(--gpale);color:var(--g)}.tg3{background:#FBF1DC;color:#8A6A1F}
+.ok{color:var(--g3);font-weight:700}.wt{color:#A0761C;font-weight:700}
+.pt-faq details{max-width:780px}
+.pt p,.pt li,.pt span,.pt td{text-align:start!important;text-justify:none}
+.pt-faq details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.pt-faq summary{cursor:pointer;font-weight:700;color:var(--g);font-size:1.02rem;list-style:none}
+.pt-faq summary::-webkit-details-marker{display:none}
+.pt-faq details p{color:var(--t3);line-height:1.9;margin:.7rem 0 0}
+@media(max-width:900px){.pt-hero .pt-in,.pt-two{grid-template-columns:1fr}.pt-hero{padding-top:6.5rem}.plat-row{grid-template-columns:80px 1fr;gap:1rem 1.2rem}.plat-row ul,.plat-row .more{grid-column:2}.plat-row img{width:72px;height:56px}}
+</style>
+</head><body>
+<header class="ph"><div class="in"><a class="br" href="/"><img src="https://www.itqanbs.sa/assets/logo-mark.png" alt="">بوابة إتقان</a><a class="lk" id="topBtn" href="/auth/login.html">تسجيل الدخول</a></div></header>
+<main id="main" class="pt">
+<section class="pt-hero"><div class="pt-in">
+  <div>
+    <div class="pt-crumb"><a href="https://www.itqanbs.sa/">إتقان لخدمات الأعمال</a> / بوابة إتقان</div>
+    <h1>من فكرة مشروعك إلى <span>شركة تعمل</span>، في بوابة واحدة</h1>
+    <p class="lead">بوابة إتقان تجمع ثلاث منصات تخدم منشأتك في كل مرحلة: تطلب دراسة مشروعك، ثم نؤسس شركتك، ثم ندير خدماتها التشغيلية. تسجّل مرة واحدة، وتتابع كل طلباتك من مكان واحد.</p>
+    <div class="pt-btns" id="cta"><a class="pt-b1" href="/auth/register.html">أنشئ حسابك مجاناً</a><a class="pt-b2" href="/auth/login.html">تسجيل الدخول</a></div>
+    <p class="pt-note">التسجيل مجاني، وتدفع فقط مقابل الخدمة التي تطلبها.</p>
   </div>
-  <div class="why">
-    <div><b>حساب واحد</b><span>تسجّل مرة واحدة وتدخل المنصات الثلاث دون تسجيل جديد.</span></div>
-    <div><b>طلباتك في قائمة واحدة</b><span>ترى حالة كل طلباتك من المنصات الثلاث في صفحة واحدة.</span></div>
-    <div><b>فريق واحد يتابعك</b><span>فريق إتقان نفسه يرافقك من الدراسة حتى التشغيل.</span></div>
+  <div class="road" aria-label="مراحل البوابة">
+    <div class="road-h">رحلة منشأتك داخل البوابة</div>
+    <div class="stop"><div class="lg"><img src="https://www.itqanbs.sa/assets/platforms/store-logo.webp" alt="متجر إتقان"></div><div><small>قبل أن تبدأ</small><b>الدراسات والاستشارات</b><span>منصة متجر إتقان</span></div></div>
+    <div class="stop"><div class="lg"><img src="https://www.itqanbs.sa/assets/platforms/mubtada-logo-sm.png" alt="مبتدأ"></div><div><small>عند التأسيس</small><b>تأسيس الشركات</b><span>منصة مبتدأ</span></div></div>
+    <div class="stop"><div class="lg"><img src="https://www.itqanbs.sa/assets/platforms/simam-logo-sm.png" alt="صمّام"></div><div><small>بعد التأسيس</small><b>خدمات التشغيل</b><span>منصة صمّام</span></div></div>
   </div>
-  <p class="foot">بوابة من <a href="https://www.itqanbs.sa/">إتقان لخدمات الأعمال</a></p>
-</div>
+</div></section>
+
+<section class="pt-sec"><div class="pt-in">
+  <h2>ثلاث منصات، ولكل مرحلة منصتها</h2>
+  <p class="sub">تستطيع استخدام منصة واحدة فقط، أو أن تمر بالمراحل الثلاث مع فريق إتقان نفسه.</p>
+  <div class="plat-row"><img src="https://www.itqanbs.sa/assets/platforms/store-logo.webp" alt="شعار متجر إتقان"><div><div class="stg">قبل أن تبدأ</div><h3>الدراسات والاستشارات</h3><div class="pn">منصة متجر إتقان</div></div>
+    <ul><li>دراسات الجدوى وخطط العمل</li><li>تقييم الشركات</li><li>الاستشارات الإدارية والحوكمة</li></ul><a class="more" href="https://www.itqanbs.sa/platforms/store/">عن المنصة</a></div>
+  <div class="plat-row"><img src="https://www.itqanbs.sa/assets/platforms/mubtada-logo-sm.png" alt="شعار مبتدأ"><div><div class="stg">عند التأسيس</div><h3>تأسيس الشركات</h3><div class="pn">منصة مبتدأ</div></div>
+    <ul><li>تأسيس الشركات للسعوديين</li><li>الترخيص الاستثماري للمستثمر الأجنبي</li><li>متابعة كل مرحلة حتى السجل التجاري</li></ul><a class="more" href="https://www.itqanbs.sa/platforms/mubtada/">عن المنصة</a></div>
+  <div class="plat-row"><img src="https://www.itqanbs.sa/assets/platforms/simam-logo-sm.png" alt="شعار صمّام"><div><div class="stg">بعد التأسيس</div><h3>خدمات التشغيل</h3><div class="pn">منصة صمّام</div></div>
+    <ul><li>الموارد البشرية والمحاسبة</li><li>الخدمات الحكومية والامتثال</li><li>تذكير بالتزامات شركتك قبل مواعيدها</li></ul><a class="more" href="https://www.itqanbs.sa/platforms/simam/">عن المنصة</a></div>
+</div></section>
+
+<section class="pt-sec pt-alt"><div class="pt-in pt-two">
+  <div>
+    <h2>ماذا تكسب من البوابة؟</h2>
+    <p class="sub" style="margin-bottom:2rem">بدل ثلاثة حسابات وثلاثة مواقع، مكان واحد لكل ما يخص منشأتك.</p>
+    <div class="gains">
+      <div><i>1</i><p style="margin:0"><b>حساب واحد</b><span>تسجّل مرة واحدة وتدخل المنصات الثلاث دون تسجيل جديد.</span></p></div>
+      <div><i>2</i><p style="margin:0"><b>طلباتك في قائمة واحدة</b><span>ترى حالة كل طلباتك من المنصات الثلاث في صفحة واحدة.</span></p></div>
+      <div><i>3</i><p style="margin:0"><b>فريق واحد يرافقك</b><span>الفريق الذي درس مشروعك هو من يؤسسه ويتابع تشغيله.</span></p></div>
+    </div>
+  </div>
+  <div class="mock" aria-label="مثال لصفحة طلباتي">
+    <div class="mock-top"><b>طلباتي</b><span>مثال توضيحي</span></div>
+    <table>
+      <tr><td><span class="tg tg1">الدراسات</span></td><td>دراسة جدوى مطعم</td><td class="ok">تم التسليم</td></tr>
+      <tr><td><span class="tg tg2">التأسيس</span></td><td>تأسيس شركة ذات مسؤولية محدودة</td><td class="wt">قيد التنفيذ</td></tr>
+      <tr><td><span class="tg tg3">التشغيل</span></td><td>تسجيل الموظفين في التأمينات</td><td class="wt">بانتظار اعتمادك</td></tr>
+      <tr><td><span class="tg tg3">التشغيل</span></td><td>تجديد رخصة البلدية</td><td class="ok">مكتمل</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section class="pt-sec"><div class="pt-in pt-faq">
+  <h2>أسئلة شائعة</h2>
+  <details><summary>هل أحتاج حساباً لكل منصة؟</summary><p>لا. حساب واحد في بوابة إتقان يدخلك المنصات الثلاث.</p></details>
+  <details><summary>هل التسجيل في البوابة مجاني؟</summary><p>نعم. تدفع فقط مقابل الخدمة التي تطلبها، بعد أن ترى عرض السعر وتوافق عليه.</p></details>
+  <details><summary>هل يمكنني استخدام منصة واحدة فقط؟</summary><p>نعم. اطلب دراسة فقط، أو تأسيساً فقط، أو خدمات تشغيل فقط. البوابة تعرض لك ما تستخدمه.</p></details>
+  <details><summary>لدي حساب سابق في مبتدأ أو صمّام، هل يعمل؟</summary><p>نعم. حسابك نفسه يعمل في البوابة، وطلباتك السابقة تظهر فيها.</p></details>
+</div></section>
+
+</main>
+<footer class="pf"><div class="in"><span>بوابة من <a href="https://www.itqanbs.sa/">إتقان لخدمات الأعمال</a></span><span><a href="https://wa.me/966569051686">تواصل معنا على واتساب</a></span></div></footer>
 <script>
-// الصفحة تظهر للجميع؛ من سجّل دخوله تتغير أزراره إلى «ادخل البوابة»
 (async function(){
   try{
     const { data: { session } } = await supabase.auth.getSession();
-    if(!session){ location.replace('https://www.itqanbs.sa/portal/'); return; }
+    if(!session) return;
     const p = await getCurrentProfile();
     if(!p) return;
-    location.replace(homeForRole(p.role)); return;
     const home = homeForRole(p.role);
     const t = document.getElementById('topBtn'); t.href = home; t.textContent = 'لوحتي';
-    document.getElementById('cta').innerHTML = '<a class="p" href="' + home + '">ادخل البوابة</a>';
+    document.getElementById('cta').innerHTML = '<a class="pt-b1" href="' + home + '">ادخل البوابة</a>';
   }catch(e){}
 })();
 </script>
-</body>
-</html>
+</body></html>

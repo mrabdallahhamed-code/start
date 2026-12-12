@@ -1,3 +1,5 @@
+// العنوان الرسمي للبوابة: portal.itqanbs.sa — من يفتح العنوان القديم يُحوَّل إليه بنفس الصفحة
+if(location.hostname === 'start.itqanbs.sa'){ location.replace('https://portal.itqanbs.sa' + location.pathname + location.search + location.hash); }
 // ============================================================
 // عميل Supabase + طبقة الأمان المشتركة — مبتدأ من إتقان
 // ملاحظة: مفتاح anon (publishable) علني بطبيعته؛ الحماية الفعلية في قاعدة البيانات (RLS + دوال RPC).
