@@ -121,7 +121,7 @@ function draw(){
 (async function(){
   // الزائر غير المسجّل يرى الصفحة التعريفية للبوابة بدل صفحة الدخول
   const { data: { session } } = await supabase.auth.getSession();
-  if(!session){ location.replace('/'); return; }
+  if(!session){ location.replace('https://www.itqanbs.sa/portal/'); return; }
   const profile = await requireRole(['client']);
   if(!profile) return;
   if(typeof initNotificationBell === 'function') initNotificationBell(profile.id);

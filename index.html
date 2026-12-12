@@ -75,9 +75,10 @@
 (async function(){
   try{
     const { data: { session } } = await supabase.auth.getSession();
-    if(!session) return;
+    if(!session){ location.replace('https://www.itqanbs.sa/portal/'); return; }
     const p = await getCurrentProfile();
     if(!p) return;
+    location.replace(homeForRole(p.role)); return;
     const home = homeForRole(p.role);
     const t = document.getElementById('topBtn'); t.href = home; t.textContent = 'لوحتي';
     document.getElementById('cta').innerHTML = '<a class="p" href="' + home + '">ادخل البوابة</a>';
