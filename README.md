@@ -138,7 +138,7 @@
 ### ربط مع invest.itqanbs.sa
 هذا الموقع (`start.itqanbs.sa`) **ريبو منفصل تماماً** عن `invest.itqanbs.sa` — ما عندي وصول لتعديله مباشرة. لازم تضيف يدوياً بموقع `invest.itqanbs.sa` زر/بانر واضح يوجّه لـ `start.itqanbs.sa`، مثال:
 ```html
-<a href="https://start.itqanbs.sa" class="btn gold">ابدأ التأسيس الآن</a>
+<a href="https://portal.itqanbs.sa/" class="btn gold">ابدأ التأسيس الآن</a>
 ```
 ضعه بمكان بارز بالصفحة الرئيسية (بجانب رقم الواتساب مثلاً).
 
