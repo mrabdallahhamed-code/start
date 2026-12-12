@@ -47,13 +47,12 @@
   .foot{margin-top:50px;font-size:13px;color:var(--ink-faint);}
   .foot a{color:inherit;}
   @media(max-width:820px){.plats,.why{grid-template-columns:1fr;} .plat{border-inline-start:0;border-top:1px solid var(--line-soft);} .plat:first-child{border-top:0;}}
-  #lp{display:none;}
 </style>
 <div class="lp" id="lp">
-  <div class="lp-top"><b>بوابة إتقان</b><a href="/auth/login.html">تسجيل الدخول</a></div>
+  <div class="lp-top"><b>بوابة إتقان</b><a id="topBtn" href="/auth/login.html">تسجيل الدخول</a></div>
   <h1>ثلاث منصات لخدمة منشأتك، بحساب واحد</h1>
   <p class="lead">بوابة إتقان تجمع منصاتنا الثلاث في مكان واحد: تطلب دراسة مشروعك، ثم تؤسس شركتك، ثم تدير خدماتها التشغيلية، وتتابع كل طلباتك من قائمة واحدة.</p>
-  <div class="cta"><a class="p" href="/auth/register.html">أنشئ حسابك مجاناً</a><a class="s" href="/auth/login.html">لدي حساب</a></div>
+  <div class="cta" id="cta"><a class="p" href="/auth/register.html">أنشئ حسابك مجاناً</a><a class="s" href="/auth/login.html">لدي حساب</a></div>
   <h2>المنصات داخل البوابة</h2>
   <p class="h2p">كل منصة تخدم مرحلة من رحلة منشأتك.</p>
   <div class="plats">
@@ -72,15 +71,17 @@
   <p class="foot">بوابة من <a href="https://www.itqanbs.sa/">إتقان لخدمات الأعمال</a></p>
 </div>
 <script>
+// الصفحة تظهر للجميع؛ من سجّل دخوله تتغير أزراره إلى «ادخل البوابة»
 (async function(){
   try{
     const { data: { session } } = await supabase.auth.getSession();
-    if(session){
-      const p = await getCurrentProfile();
-      if(p){ window.location.replace(homeForRole(p.role)); return; }
-    }
+    if(!session) return;
+    const p = await getCurrentProfile();
+    if(!p) return;
+    const home = homeForRole(p.role);
+    const t = document.getElementById('topBtn'); t.href = home; t.textContent = 'لوحتي';
+    document.getElementById('cta').innerHTML = '<a class="p" href="' + home + '">ادخل البوابة</a>';
   }catch(e){}
-  document.getElementById('lp').style.display = 'block';
 })();
 </script>
 </body>
