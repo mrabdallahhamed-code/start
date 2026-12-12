@@ -119,6 +119,9 @@ function draw(){
         '</td><td data-l=""><a href="' + esc(i.url) + '">فتح</a></td></tr>'; }).join('') + '</tbody></table>';
 }
 (async function(){
+  // الزائر غير المسجّل يرى الصفحة التعريفية للبوابة بدل صفحة الدخول
+  const { data: { session } } = await supabase.auth.getSession();
+  if(!session){ location.replace('/'); return; }
   const profile = await requireRole(['client']);
   if(!profile) return;
   if(typeof initNotificationBell === 'function') initNotificationBell(profile.id);
