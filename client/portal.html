@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://fpjaupjwikaaxehcqprk.supabase.co; connect-src 'self' https://fpjaupjwikaaxehcqprk.supabase.co wss://fpjaupjwikaaxehcqprk.supabase.co https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2E7D5B">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="بوابة إتقان">
+
+<title>بوابة إتقان</title>
+<link rel="stylesheet" href="../assets/css/itqan.css">
+<script src="/assets/js/security.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  body{background:var(--paper);}
+  .pt-hello{margin:4px 0 22px;}
+  .pt-hello h1{font-family:'Amiri',serif;font-size:26px;color:var(--green-dark);margin-bottom:4px;}
+  .pt-hello p{color:var(--ink-soft);font-size:13.5px;}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px;}
+  @media(max-width:860px){.svc-grid{grid-template-columns:1fr;}}
+  .svc{background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:box-shadow .25s var(--ease),border-color .25s var(--ease);}
+  .svc:hover{box-shadow:var(--shadow);border-color:var(--gold-light);}
+  .svc .step{font-size:12px;color:var(--gold-deep);font-weight:700;}
+  .svc h3{font-size:17px;color:var(--ink);}
+  .svc p{font-size:13px;color:var(--ink-soft);line-height:1.8;flex:1;}
+  .svc .go{font-size:13px;font-weight:700;color:var(--green);}
+  .req-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+  .req-head h2{font-size:18px;color:var(--ink);}
+  .flt{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-family:inherit;font-size:13px;background:var(--white);}
+  .rq{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line-soft);}
+  .rq th{font-size:12px;color:var(--ink-soft);font-weight:600;text-align:start;padding:11px 14px;background:var(--cream);border-bottom:1px solid var(--line-soft);}
+  .rq td{font-size:13.5px;padding:12px 14px;border-bottom:1px solid var(--line-soft);text-align:start;}
+  .rq tr:nth-child(even) td{background:#FCFAF5;}
+  .rq tr:last-child td{border-bottom:0;}
+  .tag{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:999px;font-weight:700;white-space:nowrap;}
+  .t-store{background:#EEF2FB;color:#2F4A86;} .t-mubtada{background:var(--green-tint);color:var(--green-dark);} .t-simam{background:var(--gold-soft);color:var(--gold-deep);}
+  .st{font-size:12.5px;font-weight:600;} .st.wait{color:var(--gold-deep);} .st.done{color:var(--green);} .st.act{color:#2F4A86;}
+  .rq a{color:var(--green);font-weight:700;text-decoration:none;font-size:13px;}
+  .empty{background:var(--white);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:26px;text-align:center;color:var(--ink-soft);font-size:13.5px;}
+  @media(max-width:640px){.rq thead{display:none;} .rq tr{display:block;border-bottom:1px solid var(--line-soft);padding:8px 0;} .rq td{display:flex;justify-content:space-between;border:0;padding:6px 14px;} .rq td::before{content:attr(data-l);color:var(--ink-faint);font-size:12px;}}
+</style>
+<script src="/assets/js/analytics.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><img src="../assets/images/mubtada-mark.png" alt="" width="34" height="36" class="brand-mark"><span class="brand-name">بوابة إتقان</span></div>
+    <nav>
+      <a href="portal.html" class="side-link active"><span class="ic">🏠</span> البوابة</a>
+      <div class="side-group-label">خدماتك</div>
+      <a href="https://store.itqanbs.sa/" class="side-link sub"><span class="ic">📊</span> الدراسات والاستشارات</a>
+      <a href="dashboard.html" class="side-link sub"><span class="ic">🏢</span> تأسيس الشركات</a>
+      <a href="https://simam.itqanbs.sa/app/" class="side-link sub" id="simamSide"><span class="ic">⚙️</span> خدمات التشغيل (صمّام)</a>
+      <div class="side-group-label">حسابي</div>
+      <a href="profile.html" class="side-link sub"><span class="ic">👤</span> بياناتي</a>
+      <a href="messages.html" class="side-link sub"><span class="ic">💬</span> الرسائل</a>
+      <a href="files.html" class="side-link sub"><span class="ic">📁</span> ملفاتي</a>
+    </nav>
+    <div class="sidebar-footer"><button class="btn ghost w-full-flush" onclick="signOut()">تسجيل الخروج</button></div>
+  </aside>
+  <div class="app-col">
+    <header class="app-topbar">
+      <a class="topbar-btn" href="https://wa.me/966569051686" target="_blank" title="تواصل معنا">💬</a>
+      <div id="notifBellContainer"></div>
+    </header>
+    <main class="app-main"><div class="app-main-inner">
+      <div class="pt-hello"><h1>أهلاً <span id="uname"></span></h1><p>كل خدمات إتقان لمنشأتك في مكان واحد، بحساب واحد.</p></div>
+      <div class="svc-grid">
+        <a class="svc" href="https://store.itqanbs.sa/">
+          <span class="step">قبل أن تبدأ</span><h3>الدراسات والاستشارات</h3>
+          <p>دراسات الجدوى، وخطط العمل، وتقييم الشركات، والاستشارات الإدارية، بعرض سعر واضح.</p>
+          <span class="go">تصفّح الخدمات</span></a>
+        <a class="svc" href="dashboard.html">
+          <span class="step">عند التأسيس</span><h3>تأسيس شركتك</h3>
+          <p>تأسيس الشركات للسعوديين والمستثمرين الأجانب، والترخيص الاستثماري، ومتابعة كل مرحلة.</p>
+          <span class="go">ابدأ أو تابع التأسيس</span></a>
+        <a class="svc" id="simamCard" href="https://simam.itqanbs.sa/">
+          <span class="step">بعد التأسيس</span><h3>خدمات التشغيل (صمّام)</h3>
+          <p>الموارد البشرية، والمحاسبة، والامتثال، والخدمات الحكومية لشركتك، مع متابعة كل طلب لحظة بلحظة.</p>
+          <span class="go" id="simamGo">تعرّف على الخدمة</span></a>
+      </div>
+      <div class="req-head"><h2>طلباتي</h2>
+        <select class="flt" id="flt" aria-label="تصفية الطلبات"><option value="">كل الخدمات</option><option value="store">الدراسات والاستشارات</option><option value="mubtada">التأسيس</option><option value="simam">التشغيل</option></select></div>
+      <div id="reqs"><div class="empty">جارٍ التحميل…</div></div>
+    </div></main>
+  </div>
+</div>
+<script src="../assets/js/supabaseClient.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script>
+const SRC = { store:['الدراسات والاستشارات','t-store'], mubtada:['التأسيس','t-mubtada'], simam:['التشغيل','t-simam'] };
+const ST = {
+  open:['بانتظار العروض','wait'], pending_admin_review:['قيد المراجعة','wait'], offer_selected:['قيد التنفيذ','act'], in_progress:['قيد التنفيذ','act'], completed:['مكتمل','done'],
+  quoted:['وصلك عرض سعر','wait'], accepted:['مقبول','done'], rejected:['مرفوض',''], cancelled:['ملغي',''],
+  new:['جديد','act'], assigned:['قيد التنفيذ','act'], pending_client_approval:['بانتظار اعتمادك','wait'], client_revision_requested:['طلبت تعديلاً','act'], awaiting_final_file:['بانتظار الملف النهائي','act'], pending_company_approval:['بانتظار اعتماد شركتك','wait'], company_rejected:['مرفوض من الشركة',''],
+  pending:['بانتظار السداد','wait'], pending_payment:['بانتظار السداد','wait'], payment_review:['مراجعة السداد','wait'], paid:['مدفوع','act'], delivered:['تم التسليم','done'], quote_sent:['وصلك عرض سعر','wait']
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items = [];
+function draw(){
+  const f = document.getElementById('flt').value;
+  const list = items.filter(i => !f || i.src === f);
+  const box = document.getElementById('reqs');
+  if(!list.length){ box.innerHTML = '<div class="empty">' + (f ? 'لا توجد طلبات في هذه الخدمة.' : 'لا توجد طلبات بعد. اختر خدمة من الأعلى لتبدأ.') + '</div>'; return; }
+  box.innerHTML = '<table class="rq"><thead><tr><th>الخدمة</th><th>الطلب</th><th>الحالة</th><th>التاريخ</th><th></th></tr></thead><tbody>' +
+    list.map(i => { const s = SRC[i.src] || ['',''], t = ST[i.status] || [i.status, ''];
+      return '<tr><td data-l="الخدمة"><span class="tag ' + s[1] + '">' + s[0] + '</span></td><td data-l="الطلب">' + esc(i.title) + (i.ref ? ' <small style="color:var(--ink-faint)">' + esc(i.ref) + '</small>' : '') +
+        '</td><td data-l="الحالة"><span class="st ' + t[1] + '">' + esc(t[0]) + '</span></td><td data-l="التاريخ">' + new Date(i.at).toLocaleDateString('ar-SA-u-ca-gregory') +
+        '</td><td data-l=""><a href="' + esc(i.url) + '">فتح</a></td></tr>'; }).join('') + '</tbody></table>';
+}
+(async function(){
+  const profile = await requireRole(['client']);
+  if(!profile) return;
+  if(typeof initNotificationBell === 'function') initNotificationBell(profile.id);
+  document.getElementById('uname').textContent = (profile.full_name || '').split(' ')[0];
+  const { data, error } = await supabase.rpc('itqan_portal');
+  if(error){ document.getElementById('reqs').innerHTML = '<div class="empty">تعذّر تحميل الطلبات. حدّث الصفحة أو راسلنا على واتساب.</div>'; return; }
+  items = (data?.items || []).sort((a,b) => new Date(b.at) - new Date(a.at));
+  if(data?.simam_member){ document.getElementById('simamCard').href = 'https://simam.itqanbs.sa/app/'; document.getElementById('simamGo').textContent = 'افتح طلبات شركتك'; }
+  draw();
+  document.getElementById('flt').addEventListener('change', draw);
+})();
+</script>
+</body>
+</html>

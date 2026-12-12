@@ -16,8 +16,66 @@ const __authStorage = {
 };
 window.setRememberMe = function(on){ try{ localStorage.setItem('mub_remember', on ? '1' : '0'); }catch(e){} };
 
+// ===== دخول موحّد لبوابة إتقان (مبتدأ + صمّام + المتجر) =====
+// الجلسة تُحفظ في كوكي على نطاق itqanbs.sa كله، فمن سجّل دخوله في أي منصة يكون داخلاً في البقية، والخروج من أي منصة خروج من الكل.
+(function(){
+  var DOMAIN = '.itqanbs.sa', P = 'isso_', CH = 3500;
+  var onDomain = /(^|\.)itqanbs\.sa$/.test(location.hostname);
+  function jar(){ var m = {}; (document.cookie || '').split('; ').forEach(function(c){ var i = c.indexOf('='); if(i > 0) m[c.slice(0, i)] = c.slice(i + 1); }); return m; }
+  function nm(k){ return P + String(k).replace(/[^a-z0-9]/gi, '_'); }
+  function put(c, persist){ document.cookie = c + '; domain=' + DOMAIN + '; path=/; secure; samesite=lax' + (persist ? '; max-age=2592000' : ''); }
+  function cget(k){
+    var m = jar(), n = nm(k), cnt = parseInt(m[n + '_n'] || '0', 10), s = '';
+    if(!cnt) return null;
+    for(var i = 0; i < cnt; i++){ if(m[n + '_' + i] == null) return null; s += m[n + '_' + i]; }
+    try{ return decodeURIComponent(s); }catch(e){ return null; }
+  }
+  function cdel(k){
+    var m = jar(), n = nm(k);
+    Object.keys(m).forEach(function(x){ if(x === n + '_n' || x.indexOf(n + '_') === 0) document.cookie = x + '=; domain=' + DOMAIN + '; path=/; max-age=0; secure; samesite=lax'; });
+  }
+  function cset(k, v, persist){
+    cdel(k);
+    var e = encodeURIComponent(v), parts = [];
+    for(var i = 0; i < e.length; i += CH) parts.push(e.slice(i, i + CH));
+    parts.forEach(function(p, i){ put(nm(k) + '_' + i + '=' + p, persist); });
+    put(nm(k) + '_n=' + parts.length, persist);
+  }
+  var shared = function(k){ return /-auth-token$/.test(k); };
+  // local: المخزن المحلي القديم للمنصة (للمفاتيح غير المشتركة، ولنقل الجلسات القديمة مرة واحدة)
+  window.itqanSSOStorage = function(local, persistFn){
+    local = local || localStorage;
+    persistFn = persistFn || function(){ return true; };
+    return {
+      getItem: function(k){
+        if(!onDomain || !shared(k)) { try{ return local.getItem(k); }catch(e){ return null; } }
+        var v = cget(k);
+        if(v == null){
+          // نقل جلسة قديمة محفوظة محلياً إلى الدخول الموحد (للمستخدمين المسجلين قبل التحديث)
+          var old = null; try{ old = localStorage.getItem(k) || sessionStorage.getItem(k); }catch(e){}
+          if(old && !localStorage.getItem('isso_moved_' + k)){
+            cset(k, old, persistFn());
+            try{ localStorage.setItem('isso_moved_' + k, '1'); localStorage.removeItem(k); sessionStorage.removeItem(k); }catch(e){}
+            return old;
+          }
+        }
+        return v;
+      },
+      setItem: function(k, v){
+        if(!onDomain || !shared(k)) { try{ local.setItem(k, v); }catch(e){} return; }
+        cset(k, v, persistFn());
+        try{ localStorage.setItem('isso_moved_' + k, '1'); localStorage.removeItem(k); sessionStorage.removeItem(k); }catch(e){}
+      },
+      removeItem: function(k){
+        try{ localStorage.removeItem(k); sessionStorage.removeItem(k); }catch(e){}
+        if(onDomain && shared(k)) cdel(k);
+      }
+    };
+  };
+})();
+
 window.supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-  auth: { storage: __authStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
+  auth: { storage: window.itqanSSOStorage(__authStorage, __rememberOn), persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
 });
 
 // مهلة الخمول (دقائق): الأدمن أقصر
@@ -51,7 +109,7 @@ async function adminMfaOk(){
 
 // صفحات معفاة من بوابة "الدولة ونوع التأسيس" — يجب أن يصلها العميل دائماً
 // حتى لو لم يُكمل اختيار الدولة/المسار بعد (صفحات البوابة نفسها، وبياناتي لتغيير الاختيار لاحقاً).
-const COUNTRY_GATE_EXEMPT = ['/client/country-select.html', '/client/path-select.html', '/client/coming-soon.html', '/client/profile.html', '/client/messages.html'];
+const COUNTRY_GATE_EXEMPT = ['/client/portal.html', '/client/country-select.html', '/client/path-select.html', '/client/coming-soon.html', '/client/profile.html', '/client/messages.html'];
 
 async function requireRole(allowedRoles){
   const profile = await getCurrentProfile();
@@ -72,7 +130,7 @@ async function requireRole(allowedRoles){
     if(!passed) return null;
   }
   if(profile.role === 'client' && window.__isGuest) showGuestBanner();
-  if(profile.role === 'client') addBottomNav();
+  if(profile.role === 'client'){ addPortalLink(); addBottomNav(); }
   enableTableCards();
   // الأدمن: خروج تلقائي دائماً. العميل: خروج عند الخمول فقط إن لم يفعّل "تذكّرني".
   if(profile.role === 'admin' || !__rememberOn()) startIdleTimer(profile.role);
@@ -127,12 +185,22 @@ async function requireFullAccount(){
 }
 
 // ---------- قائمة سفلية على الجوال (للعميل) ----------
+// رابط «بوابة إتقان» أعلى القائمة الجانبية في كل صفحات العميل
+function addPortalLink(){
+  const nav = document.querySelector('.sidebar nav');
+  if(!nav || nav.querySelector('[data-portal]') || location.pathname.endsWith('/portal.html')) return;
+  const a = document.createElement('a');
+  a.href = '/client/portal.html'; a.className = 'side-link'; a.setAttribute('data-portal', '1');
+  a.innerHTML = '<span class="ic">⬅️</span> بوابة إتقان';
+  nav.prepend(a);
+}
+
 function addBottomNav(){
   if(document.getElementById('bottomNav') || !document.querySelector('.sidebar')) return;
   const here = location.pathname.split('/').pop();
   const items = [
-    { href: 'dashboard.html', ic: '🏠', t: 'الرئيسية', match: ['dashboard.html'] },
-    { href: 'journey.html', ic: '🛤️', t: 'طلبي', match: ['journey.html', 'requests.html', 'offers.html', 'request-offers.html', 'post-incorp.html'] },
+    { href: 'portal.html', ic: '🏠', t: 'البوابة', match: ['portal.html'] },
+    { href: 'dashboard.html', ic: '🏢', t: 'التأسيس', match: ['dashboard.html', 'journey.html', 'requests.html', 'offers.html', 'request-offers.html', 'post-incorp.html'] },
     { href: 'messages.html', ic: '💬', t: 'الرسائل', match: ['messages.html'] },
     { href: 'files.html', ic: '📁', t: 'ملفاتي', match: ['files.html'] }
   ];
@@ -168,7 +236,7 @@ function enableTableCards(){
 
 function homeForRole(role){
   if(role === 'admin') return '/admin/dashboard.html';
-  return '/client/dashboard.html';
+  return '/client/portal.html';
 }
 
 async function signOut(){

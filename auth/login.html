@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 <meta name="application-name" content="مبتدأ من إتقان">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>تسجيل الدخول — مبتدأ من إتقان</title>
+<title>تسجيل الدخول — بوابة إتقان</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="/manifest.json">
@@ -27,10 +27,11 @@
 <script src="/assets/js/analytics.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="brand"><span class="brand-name">مبتدأ <small>من إتقان</small></span></div><button id="langToggleBtn" onclick="toggleLang()">EN</button></header>
+<header class="top"><div class="brand"><span class="brand-name">بوابة إتقان <small>دراسات · تأسيس · تشغيل</small></span></div><button id="langToggleBtn" onclick="toggleLang()">EN</button></header>
 <main class="mw-480">
   <img class="auth-logo" src="../assets/images/mubtada-logo.png" alt="مبتدأ من إتقان — منصة الاستثمار من إتقان" width="150" height="174">
   <h1 class="page-title txt-center" data-i18n="login_title">تسجيل الدخول</h1>
+  <p class="auth-note" style="margin:-6px 0 16px;">حساب واحد لكل خدمات إتقان: الدراسات والاستشارات، وتأسيس الشركات، وخدمات التشغيل (صمّام).</p>
   <div class="card" id="loginCard">
     <form id="loginForm" autocomplete="on" novalidate>
       <label for="email" data-i18n="login_email">البريد الإلكتروني</label>
@@ -75,7 +76,7 @@ async function afterLogin(){
     if(!(await adminMfaOk())){ window.location.replace('/auth/mfa.html?next=' + encodeURIComponent(next || '/admin/dashboard.html')); return; }
     window.location.replace(next && next.startsWith('/admin/') ? next : '/admin/dashboard.html'); return;
   }
-  window.location.replace(next && next.startsWith('/client/') ? next : '/client/dashboard.html');
+  window.location.replace(next && next.startsWith('/client/') ? next : '/client/portal.html');
 }
 
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
