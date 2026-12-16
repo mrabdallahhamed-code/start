@@ -163,8 +163,10 @@ async function enforceCountryGate(profile){
 // يبدّل رابط "بوصلة الجاهزية" بالقائمة الجانبية إلى صفحة تقييم الوضع السعودي عند الحاجة، دون لمس كل صفحة يدوياً
 function adaptSidebarForPath(path){
   if(path !== 'saudi_national') return;
-  document.querySelectorAll('a.side-link[href="assessment.html"], a.side-link[href="../assessment.html"]').forEach(a => {
-    a.setAttribute('href', a.getAttribute('href').replace('assessment.html', 'status-assessment.html'));
+  document.querySelectorAll('a.side-link').forEach(a => {
+    const h = a.getAttribute('href') || '';
+    if(!/(^|\/)assessment(\.html)?$/.test(h)) return;
+    a.setAttribute('href', h.replace(/assessment(\.html)?$/, 'status-assessment'));
     const icon = a.querySelector('.ic');
     a.innerHTML = '';
     if(icon) a.appendChild(icon);
