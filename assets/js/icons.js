@@ -41,6 +41,7 @@
     search:'<circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8"/>',
     box:'<path d="m3.5 7.5 8.5-4 8.5 4v9l-8.5 4-8.5-4v-9Z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/>',
     doc:'<path d="M6 3h8l4.5 4.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4.5h4.5M8.5 13h7M8.5 16.5h7"/>',
+    grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
     flag:'<path d="M5 21V4M5 4.5h11l-2 4 2 4H5"/>'
   };
   const MAP = {
@@ -49,7 +50,7 @@
     '✅':'check','👍':'check','📊':'chart','⚙':'gear','🎉':'star','⚠':'alert','🖨':'printer',
     '📝':'pen','✍':'pen','📩':'mail','📮':'mail','📤':'send','🌍':'globe','🔔':'bell','📞':'phone',
     '📎':'clip','💾':'save','💳':'card','⚡':'bolt','🤝':'handshake','🔍':'search','📦':'box',
-    '📜':'doc','📄':'doc','🚀':'flag'
+    '📜':'doc','📄':'doc','🚀':'flag','⬅':'grid','➡':'grid'
   };
   const DOTS = {'🟢':'#2E7D5B','🟡':'#C9A227','🔵':'#2F6FB3'};
   const FLAGS = {'🇸🇦':'SA','🇦🇪':'AE','🇧🇭':'BH','🇶🇦':'QA','🇪🇬':'EG'};
