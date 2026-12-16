@@ -12,11 +12,11 @@
 <meta name="theme-color" content="#2E7D5B">
 <link rel="icon" type="image/png" href="/assets/icons/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216g">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216h">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/config.js"></script>
-<script src="../assets/js/i18n.js?v=20261216g"></script>
+<script src="../assets/js/i18n.js?v=20261216h"></script>
 <script src="../assets/js/supabaseClient.js"></script>
 <script src="/assets/js/auth-common.js"></script>
 <style>
@@ -48,10 +48,15 @@
       <div id="msg" role="alert"></div>
     </form>
   </div>
+  <p class="foot-note" id="loginLinkWrap" style="display:none;">لديك حساب مسجّل بهذا البريد؟ <a href="#" id="loginLink">سجّل الدخول</a></p>
+  <p class="foot-note"><a href="#" id="backLink">← رجوع بدون إكمال الحساب الآن</a></p>
 </main>
 <script>
 const params = new URLSearchParams(location.search);
 const next = safeInternalPath(params.get('next') || '') || '/client/dashboard.html';
+const backTarget = next && next.startsWith('/client/') ? next : '/client/portal.html';
+document.getElementById('backLink').href = backTarget;
+document.getElementById('loginLink').href = '/auth/login.html?next=' + encodeURIComponent(backTarget);
 let mode = 'full'; // full = بريد + كلمة مرور ، password = كلمة المرور فقط (بعد تأكيد البريد)
 (async function(){
   const { data: { user } } = await supabase.auth.getUser();
@@ -69,7 +74,13 @@ document.getElementById('caForm').addEventListener('submit', async (e) => {
     const email = document.getElementById('email').value.trim().toLowerCase();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ btn.disabled = false; showMsg('msg','err', L('بريد إلكتروني غير صالح.','Invalid email.')); return; }
     const { error: e1 } = await supabase.auth.updateUser({ email }, { emailRedirectTo: location.origin + '/auth/complete-account.html?next=' + encodeURIComponent(next) });
-    if(e1){ btn.disabled = false; showMsg('msg','err', /already|registered|exists/i.test(e1.message||'') ? L('هذا البريد مسجّل مسبقاً — سجّل الدخول به بدلاً من ذلك.','This email is already registered — sign in with it instead.') : L('تعذّر حفظ البريد. حاول لاحقاً.','Could not save the email. Try later.')); return; }
+    if(e1){
+      btn.disabled = false;
+      const isDup = /already|registered|exists/i.test(e1.message||'');
+      showMsg('msg','err', isDup ? L('هذا البريد مسجّل مسبقاً — سجّل الدخول به بدلاً من ذلك.','This email is already registered — sign in with it instead.') : L('تعذّر حفظ البريد. حاول لاحقاً.','Could not save the email. Try later.'));
+      if(isDup) document.getElementById('loginLinkWrap').style.display = 'block';
+      return;
+    }
   }
   // إن كان تأكيد البريد مفعّلاً، لن تُقبل كلمة المرور قبل التأكيد
   const { error: e2 } = await supabase.auth.updateUser({ password });
@@ -83,6 +94,6 @@ document.getElementById('caForm').addEventListener('submit', async (e) => {
   setTimeout(() => window.location.replace(next), 900);
 });
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216g"></script>
+<script src="/assets/js/i18n-app.js?v=20261216h"></script>
 </body>
 </html>
