@@ -51,12 +51,17 @@
   </div>
 </main>
 <script>
-(function(){
-  if(getLang() !== 'en') return;
-  const T = {gTitle:'Continue as a guest', gSub:'No email or password — just your name and mobile number so the Itqan team can reach you. You can complete your account any time.', lName:'Full name', lPhone:'Mobile number', phoneHint:'Choose your country from the list, then type your mobile number.', guestBtn:'Start now', orSep:'or', lReg:'Create a full account', lLogin:'Sign in'};
+function applyGuestLang(){
+  const EN_T = {gTitle:'Continue as a guest', gSub:'No email or password — just your name and mobile number so the Itqan team can reach you. You can complete your account any time.', lName:'Full name', lPhone:'Mobile number', phoneHint:'Choose your country from the list, then type your mobile number.', guestBtn:'Start now', orSep:'or', lReg:'Create a full account', lLogin:'Sign in'};
+  const AR_T = {gTitle:'ابدأ كضيف', gSub:'بدون بريد أو كلمة مرور — فقط اسمك ورقم جوالك ليتواصل معك فريق إتقان. يمكنك إكمال حسابك لاحقاً في أي وقت.', lName:'الاسم الكامل', lPhone:'رقم الجوال', phoneHint:'اختر دولتك من القائمة، ثم اكتب رقم جوالك.', guestBtn:'ابدأ الآن', orSep:'أو', lReg:'إنشاء حساب كامل', lLogin:'تسجيل الدخول'};
+  const T = getLang() === 'en' ? EN_T : AR_T;
   for(const k in T){ const el = document.getElementById(k); if(el) el.textContent = T[k]; }
-  document.getElementById('lConsent').innerHTML = 'I accept the <a href="/terms.html" target="_blank" rel="noopener">Terms of Use</a> and the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and agree that the Itqan team may contact me by phone or WhatsApp about my request.';
-})();
+  document.getElementById('lConsent').innerHTML = getLang() === 'en'
+    ? 'I accept the <a href="/terms.html" target="_blank" rel="noopener">Terms of Use</a> and the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and agree that the Itqan team may contact me by phone or WhatsApp about my request.'
+    : 'أوافق على <a href="/terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وعلى تواصل فريق إتقان معي عبر الجوال أو واتساب بخصوص طلبي.';
+}
+applyGuestLang();
+document.getElementById('langToggleBtn').addEventListener('click', applyGuestLang);
 initCaptcha('captchaBox');
 document.getElementById('guestForm').addEventListener('submit', async (e) => {
   e.preventDefault();
