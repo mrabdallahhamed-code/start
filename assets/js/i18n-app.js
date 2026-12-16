@@ -256,7 +256,12 @@
     'وصلك عرض سعر': 'You received a price offer', 'مقبول': 'Accepted', 'مرفوض': 'Rejected', 'ملغي': 'Cancelled',
     'جديد': 'New', 'بانتظار اعتمادك': 'Awaiting your approval', 'طلبت تعديلاً': 'You requested a revision', 'بانتظار الملف النهائي': 'Awaiting final file',
     'بانتظار اعتماد شركتك': 'Awaiting your company’s approval', 'مرفوض من الشركة': 'Rejected by the company',
-    'بانتظار السداد': 'Awaiting payment', 'مراجعة السداد': 'Payment under review', 'مدفوع': 'Paid', 'تم التسليم': 'Delivered'
+    'بانتظار السداد': 'Awaiting payment', 'مراجعة السداد': 'Payment under review', 'مدفوع': 'Paid', 'تم التسليم': 'Delivered',
+
+    // ---------- بوصلة الجاهزية + قريباً ----------
+    'جاوب على الأسئلة اللي تنطبق عليك، واضغط "إنهاء التقييم" بالأسفل.': 'Answer the questions that apply to you, then click "Finish assessment" below.',
+    'يمكنك رفعها لاحقاً من "ملفاتي" إن أحببت.': 'You can upload these later from "My files" if you prefer.',
+    'عبر منصة مبتدأ. سجّلنا طلبك، وسنُعلمك فور الإطلاق. يمكنك بالتواصل مع فريقنا الآن إن كان لديك استفسار عاجل.': 'via the Mubtada platform. We’ve logged your request and will notify you as soon as it launches. You can contact our team now if you have an urgent question.'
   };
 
   // عناوين الصفحات: "X — إتقان" أو "X — مبتدأ من إتقان"
