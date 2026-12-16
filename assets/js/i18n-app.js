@@ -300,11 +300,23 @@
     'بوابة من': 'A portal by', 'إتقان لخدمات الأعمال': 'Itqan Business Services', 'تواصل معنا على واتساب': 'Contact us on WhatsApp',
     'لوحتي': 'My dashboard', 'مراحل البوابة': 'Portal stages', 'مثال لصفحة طلباتي': 'Example of the My Requests page',
     'متجر إتقان': 'Itqan Store', 'صمّام': 'Simam', 'شعار متجر إتقان': 'Itqan Store logo', 'شعار مبتدأ': 'Mubtada logo', 'شعار صمّام': 'Simam logo',
-    'تسجيل الدخول': 'Sign in'
+    'تسجيل الدخول': 'Sign in',
+
+    // ---------- عناوين صفحات متفرقة (tab titles) ----------
+    'قريباً': 'Coming soon', 'اختر دولة التأسيس': 'Choose your country of incorporation', 'طلب عروض': 'Request offers',
+
+    // ---------- أزرار المتابعة (السهم يُعكس اتجاهه مع اللغة) ----------
+    'تصفح متجر الدراسات ←': 'Browse the studies store →', 'اطلب خدمات ما بعد التأسيس ←': 'Request post-incorporation services →',
+    'مراجعة العرض ←': 'Review the offer →', 'الذهاب إلى صمام من إتقان ←': 'Go to Simam by Itqan →',
+    'ابدأ الآن ←': 'Start now →', 'ابدأ الطلب ←': 'Start the request →', 'اطلب العرض ←': 'Request the offer →',
+    'راسل الفريق ←': 'Message the team →', 'الرد الآن ←': 'Reply now →', 'عرض العقد ←': 'View the contract →',
+    'عرض الدفعات ←': 'View payments →', 'تابع الرحلة ←': 'Follow the journey →', 'اطلب عرض سعر ←': 'Request a price offer →',
+    'تواصل معنا على واتساب ←': 'Contact us on WhatsApp →', '← تغيير الدولة': '← Change country',
+    '🎉 الانتقال إلى صمام من إتقان لمتابعة خدماتك ←': '🎉 Go to Simam by Itqan to continue your services →'
   };
 
   // عناوين الصفحات: "X — إتقان" أو "X — مبتدأ من إتقان"
-  const TITLE_SUFFIX = [[' — مبتدأ من إتقان', ' — Mubtada by Itqan'], [' — إتقان', ' — Itqan']];
+  const TITLE_SUFFIX = [[' — مبتدأ من إتقان', ' — Mubtada by Itqan'], [' — بوابة إتقان', ' — Itqan Portal'], [' — إتقان', ' — Itqan']];
 
   const AR_RE = /[؀-ۿ]/;
   const LONG_KEYS = Object.keys(EN).filter(k => k.length >= 6).sort((a, b) => b.length - a.length);
