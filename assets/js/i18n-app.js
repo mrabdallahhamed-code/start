@@ -7,6 +7,8 @@
 // ============================================================
 (function(){
   const EN = {
+    // ---------- مؤشرات الخطوات (اختيار الدولة / نوع التأسيس) ----------
+    'الخطوة 1 من 2': 'Step 1 of 2', 'الخطوة 2 من 2': 'Step 2 of 2',
     // ---------- رحلة الطلب: حالات الصفحة الفارغة (تُضاف كاملة لمنع تداخل الترجمة الجزئية) ----------
     'ما عندك طلب تأسيس حالياً': 'You have no incorporation request yet',
     'رحلة الطلب تظهر هنا تفصيلياً أول ما ترسل طلب تأسيس وتوافق على عرض من فريق إتقان.': 'Your request journey appears here in detail as soon as you submit an incorporation request and accept an offer from the Itqan team.',
