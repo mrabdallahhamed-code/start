@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>ملف العميل — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216j">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216k">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -71,7 +71,7 @@
   </div>
 
   <div class="card">
-    <h3 class="mb-10">إجابات بوصلة الجاهزية</h3>
+    <h3 class="mb-10">إجابات تقييم الجاهزية</h3>
     <div id="assessmentAnswers"><p class="txt-soft">جارٍ التحميل...</p></div>
   </div>
 
@@ -128,7 +128,7 @@ async function init(){
 function renderAssessmentAnswers(c){
   const box = document.getElementById('assessmentAnswers');
   if(!c || !c.assessment_completed_at){
-    box.innerHTML = '<p style="font-size:13px;color:var(--danger);font-weight:700;">⚠ لم يكمل العميل بوصلة الجاهزية بعد.</p>';
+    box.innerHTML = '<p style="font-size:13px;color:var(--danger);font-weight:700;">⚠ لم يكمل العميل تقييم الجاهزية بعد.</p>';
     return;
   }
   const yn = v => v === true ? '<span class="badge ready">نعم</span>' : v === false ? '<span class="badge notready">لا</span>' : '<span class="badge pending">—</span>';
@@ -242,6 +242,6 @@ async function sendMsg(){
 
 init();
 </script>
-<script src="/assets/js/icons.js?v=20261216j"></script>
+<script src="/assets/js/icons.js?v=20261216k"></script>
 </body>
 </html>

@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
-<title>رحلة الطلب — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216j">
+<title>متابعة التنفيذ — إتقان</title>
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216k">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -56,11 +56,11 @@
     <div class="brand"><img src="../assets/images/mubtada-mark.png" alt="مبتدأ من إتقان" width="34" height="36" class="brand-mark"><span class="brand-name">مبتدأ <small>من إتقان</small></span></div>
     <nav>
       <a href="dashboard.html" class="side-link"><span class="ic">🏠</span> نظرة عامة</a>
-      <a href="assessment.html" class="side-link"><span class="ic">🧭</span> بوصلة الجاهزية</a>
+      <a href="assessment.html" class="side-link"><span class="ic">🧭</span> تقييم الجاهزية</a>
       <div class="side-group-label">الطلبات</div>
       <a href="requests.html" class="side-link sub"><span class="ic">🏢</span> طلبات التأسيس</a>
-      <a href="post-incorp.html" class="side-link sub"><span class="ic">🗂️</span> طلبات بعد التأسيس</a>
-      <a href="journey.html" class="side-link sub active"><span class="ic">🛤️</span> رحلة الطلب</a>
+      <a href="post-incorp.html" class="side-link sub"><span class="ic">🗂️</span> خدمات ما بعد التأسيس</a>
+      <a href="journey.html" class="side-link sub active"><span class="ic">🛤️</span> متابعة التنفيذ</a>
       <a href="offers.html" class="side-link sub"><span class="ic">💰</span> العروض</a>
       <a href="messages.html" class="side-link"><span class="ic">💬</span> الرسائل</a>
       <a href="profile.html" class="side-link"><span class="ic">👤</span> بياناتي</a>
@@ -79,7 +79,7 @@
     </header>
     <main class="app-main">
       <div class="app-main-inner" style="max-width:620px;">
-        <h1 class="page-title">رحلة الطلب</h1>
+        <h1 class="page-title">متابعة التنفيذ</h1>
         <div id="journeyArea"><p class="txt-soft-lg">جارٍ التحميل...</p></div>
       </div>
     </main>
@@ -87,7 +87,7 @@
 </div>
 
 <script src="../assets/js/supabaseClient.js"></script>
-<script src="../assets/js/i18n.js?v=20261216j"></script>
+<script src="../assets/js/i18n.js?v=20261216k"></script>
 <script>
 let profile;
 const statusLabels = { pending: 'لم تبدأ', in_progress: 'جاري العمل', waiting_client: 'بانتظار ردك', completed: 'مكتملة ✓' };
@@ -109,7 +109,7 @@ async function init(){
     area.innerHTML = `<div class="empty-state">
       <div class="es-ic">🧭</div>
       <h3>ما عندك طلب تأسيس حالياً</h3>
-      <p>رحلة الطلب تظهر هنا تفصيلياً أول ما ترسل طلب تأسيس وتوافق على عرض من فريق إتقان.</p>
+      <p>متابعة التنفيذ تظهر هنا تفصيلياً أول ما ترسل طلب تأسيس وتوافق على عرض من فريق إتقان.</p>
       <a class="btn gold" href="dashboard.html">ابدأ طلب التأسيس</a>
     </div>`;
     return;
@@ -253,7 +253,7 @@ async function downloadDoc(filePath){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216j"></script>
-<script src="/assets/js/icons.js?v=20261216j"></script>
+<script src="/assets/js/i18n-app.js?v=20261216k"></script>
+<script src="/assets/js/icons.js?v=20261216k"></script>
 </body>
 </html>

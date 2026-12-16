@@ -24,9 +24,9 @@
     'اختر إحدى خدمات إتقان بالأعلى (الدراسات، التأسيس، أو التشغيل) لتبدأ أول طلب لك.': 'Pick one of Itqan’s services above (studies, incorporation, or operations) to start your first request.',
     // ---------- مؤشرات الخطوات (اختيار الدولة / نوع التأسيس) ----------
     'الخطوة 1 من 2': 'Step 1 of 2', 'الخطوة 2 من 2': 'Step 2 of 2',
-    // ---------- رحلة الطلب: حالات الصفحة الفارغة (تُضاف كاملة لمنع تداخل الترجمة الجزئية) ----------
+    // ---------- متابعة التنفيذ: حالات الصفحة الفارغة (تُضاف كاملة لمنع تداخل الترجمة الجزئية) ----------
     'ما عندك طلب تأسيس حالياً': 'You have no incorporation request yet',
-    'رحلة الطلب تظهر هنا تفصيلياً أول ما ترسل طلب تأسيس وتوافق على عرض من فريق إتقان.': 'Your request journey appears here in detail as soon as you submit an incorporation request and accept an offer from the Itqan team.',
+    'متابعة التنفيذ تظهر هنا تفصيلياً أول ما ترسل طلب تأسيس وتوافق على عرض من فريق إتقان.': 'Execution tracking appears here in detail as soon as you submit an incorporation request and accept an offer from the Itqan team.',
     'ابدأ طلب التأسيس': 'Start the incorporation request',
     'رحلتك تبدأ بعد اختيار العرض': 'Your journey starts once you choose an offer',
     'أرسلنا لك طلبك وبانتظار موافقتك على أحد العروض الواردة. بعد الموافقة، تظهر لك هنا كل مراحل التنفيذ أولاً بأول.': 'We sent your request and are waiting for you to accept one of the offers received. Once you accept, every execution stage will appear here step by step.',
@@ -35,9 +35,9 @@
     'فريق إتقان بيجهّز مراحل تنفيذ طلبك الآن، وبمجرد ما تبدأ راح تشوف كل خطوة وحالتها هنا أولاً بأول.': 'The Itqan team is preparing your request’s execution stages now, and once they start you’ll see every step and its status here.',
     // ---------- عام / القائمة الجانبية ----------
     'مبتدأ': 'Mubtada', 'من إتقان': 'by Itqan', 'مبتدأ من إتقان': 'Mubtada by Itqan',
-    'لوحة العميل': 'Dashboard', 'نظرة عامة': 'Overview', 'بوصلة الجاهزية': 'Readiness Compass', 'تقييم الوضع': 'Status Assessment',
-    'الطلبات': 'Requests', 'طلبات التأسيس': 'Incorporation Requests', 'طلبات بعد التأسيس': 'Post-Incorporation Requests',
-    'خدمات ما بعد التأسيس': 'Post-Incorporation Services', 'رحلة الطلب': 'Request Journey', 'بياناتي': 'My Profile',
+    'لوحة العميل': 'Dashboard', 'نظرة عامة': 'Overview', 'تقييم الجاهزية': 'Readiness Assessment', 'تقييم الوضع': 'Status Assessment',
+    'الطلبات': 'Requests', 'طلبات التأسيس': 'Incorporation Requests',
+    'خدمات ما بعد التأسيس': 'Post-Incorporation Services', 'متابعة التنفيذ': 'Execution Tracking', 'بياناتي': 'My Profile',
     'الرسائل': 'Messages', 'ملفاتي': 'My Files', 'العروض': 'Offers', 'تسجيل الخروج': 'Sign out',
     'الإشعارات': 'Notifications', 'لا توجد إشعارات.': 'No notifications.',
     'جارٍ التحميل...': 'Loading...', 'إرسال': 'Send', 'حفظ': 'Save', 'إلغاء': 'Cancel', 'تأكيد': 'Confirm',
@@ -63,7 +63,7 @@
     'ضيف': 'Guest',
     // ---------- تحسينات الواجهة (نوفمبر 2026) ----------
     'خطوتك التالية': 'Your next step', 'رحلة تأسيس شركتك': 'Your company setup journey',
-    'ابدأ ببوصلة الجاهزية': 'Start with the Readiness Compass', 'أسئلة قصيرة (دقيقتان) نعرف منها وضعك ونجهّز لك الطريق الأنسب للتأسيس.': 'A few short questions (2 minutes) so we understand your situation and prepare the best path for you.',
+    'ابدأ بتقييم الجاهزية': 'Start the Readiness Assessment', 'أسئلة قصيرة (دقيقتان) نعرف منها وضعك ونجهّز لك الطريق الأنسب للتأسيس.': 'A few short questions (2 minutes) so we understand your situation and prepare the best path for you.',
     'ابدأ الآن': 'Start now', 'أخبرنا عن شركتك': 'Tell us about your company', 'سؤالان فقط، ثم يجهّز لك فريق إتقان عرض سعر التأسيس.': 'Just two questions, then the Itqan team prepares your quote.',
     'ابدأ الطلب': 'Start request', 'اطلب عرض سعر التأسيس': 'Request an incorporation quote', 'أجب عن بعض الأسئلة عن نشاطك، ويجهّز لك فريق إتقان عرضاً مخصصاً.': 'Answer a few questions about your business and the Itqan team will prepare a tailored offer.',
     'اطلب العرض': 'Request quote', 'فريق إتقان يجهّز عرضك': 'The Itqan team is preparing your offer',
@@ -256,7 +256,7 @@
     'هل أنت مقيم بالمملكة أم خارجها؟': 'Are you resident in the Kingdom or outside it?', 'اختر...': 'Choose...',
 
     // ---------- طلبات التأسيس ----------
-    '+ طلب عرض سعر جديد': '+ New quote request', 'فضلاً أكمل بوصلة الجاهزية أولاً للحصول على عروض.': 'Please complete the Readiness Compass first to get offers.',
+    '+ طلب عرض سعر جديد': '+ New quote request', 'فضلاً أكمل تقييم الجاهزية أولاً للحصول على عروض.': 'Please complete the Readiness Assessment first to get offers.',
     'ما عندك أي طلب تأسيس حالياً.': 'You have no incorporation requests yet.', 'قيد المراجعة — فريق إتقان يجهّز عرضك': 'Under review — the Itqan team is preparing your offer',
     'وصلك عرض — بانتظار موافقتك': 'Offer received — awaiting your approval', 'تم اختيار عرض': 'Offer selected', 'مكتمل': 'Completed', 'ملغى': 'Cancelled',
     '· تاريخ الطلب:': '· Request date:', 'عرض العروض': 'View offers', 'تعديل الطلب': 'Edit request',

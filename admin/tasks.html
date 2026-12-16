@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>مهام اليوم — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216j">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216k">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -129,7 +129,7 @@ async function init(){
 
   // 8) ضيوف جدد يمكن التواصل معهم
   groups.push({ key:'guests', ic:'👋', title:'ضيوف جدد (آخر 7 أيام) — تواصل معهم', urgent:false, items: clients.filter(c => c.profiles?.is_guest && daysAgo(c.created_at) <= 7).map(c => ({
-    t: nameOf[c.id], sub: c.assessment_completed_at ? 'أكمل بوصلة الجاهزية' : 'لم يكمل بوصلة الجاهزية بعد', when: c.created_at,
+    t: nameOf[c.id], sub: c.assessment_completed_at ? 'أكمل تقييم الجاهزية' : 'لم يكمل تقييم الجاهزية بعد', when: c.created_at,
     href: phoneOf[c.id] ? 'https://wa.me/' + String(phoneOf[c.id]).replace(/\D/g, '') : 'client-detail.html?id=' + c.id, btn: phoneOf[c.id] ? 'واتساب' : 'الملف', ext: !!phoneOf[c.id]
   })) });
 
@@ -151,6 +151,6 @@ async function init(){
 }
 init();
 </script>
-<script src="/assets/js/icons.js?v=20261216j"></script>
+<script src="/assets/js/icons.js?v=20261216k"></script>
 </body>
 </html>

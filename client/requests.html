@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>طلبات التأسيس — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216j">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216k">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -26,11 +26,11 @@
     <div class="brand"><img src="../assets/images/mubtada-mark.png" alt="مبتدأ من إتقان" width="34" height="36" class="brand-mark"><span class="brand-name">مبتدأ <small>من إتقان</small></span></div>
     <nav>
       <a href="dashboard.html" class="side-link"><span class="ic">🏠</span> نظرة عامة</a>
-      <a href="assessment.html" class="side-link"><span class="ic">🧭</span> بوصلة الجاهزية</a>
+      <a href="assessment.html" class="side-link"><span class="ic">🧭</span> تقييم الجاهزية</a>
       <div class="side-group-label">الطلبات</div>
       <a href="requests.html" class="side-link sub active"><span class="ic">🏢</span> طلبات التأسيس</a>
-      <a href="post-incorp.html" class="side-link sub"><span class="ic">🗂️</span> طلبات بعد التأسيس</a>
-      <a href="journey.html" class="side-link sub"><span class="ic">🛤️</span> رحلة الطلب</a>
+      <a href="post-incorp.html" class="side-link sub"><span class="ic">🗂️</span> خدمات ما بعد التأسيس</a>
+      <a href="journey.html" class="side-link sub"><span class="ic">🛤️</span> متابعة التنفيذ</a>
       <a href="offers.html" class="side-link sub"><span class="ic">💰</span> العروض</a>
       <a href="profile.html" class="side-link"><span class="ic">👤</span> بياناتي</a>
       <a href="messages.html" class="side-link"><span class="ic">💬</span> الرسائل</a>
@@ -76,7 +76,7 @@ async function init(){
 
 function handleNewRequestClick(){
   if(clientPath === 'saudi_national'){ window.location.href = 'status-assessment.html'; return; }
-  if(!assessmentDone){ alert('فضلاً أكمل بوصلة الجاهزية أولاً للحصول على عروض.'); return; }
+  if(!assessmentDone){ alert('فضلاً أكمل تقييم الجاهزية أولاً للحصول على عروض.'); return; }
   window.location.href = 'request-offers.html';
 }
 
@@ -114,7 +114,7 @@ async function loadRequests(){
       <p style="font-size:14px;margin-bottom:4px;"><strong>${esc(statusMap[r.status] || r.status)}</strong></p>
       <p class="hint mb-12">${subLine} · تاريخ الطلب: ${esc(new Date(r.created_at).toLocaleDateString('ar-SA'))}</p>
       <a href="offers.html?request_id=${esc(r.id)}" class="btn ghost btn-sm-flush">عرض العروض</a>
-      <a href="journey.html?request_id=${esc(r.id)}" class="btn ghost btn-sm-flush">رحلة الطلب</a>
+      <a href="journey.html?request_id=${esc(r.id)}" class="btn ghost btn-sm-flush">متابعة التنفيذ</a>
       ${canEdit ? `<a href="${editHref}" class="btn gold btn-sm-flush">تعديل الطلب</a>` : ''}
       ${simamReady ? `<button onclick="goToSimam('${esc(r.id)}')" class="btn gold btn-sm-flush">🎉 الانتقال إلى صمام من إتقان لمتابعة خدماتك ←</button>` : ''}
     </div>`;
@@ -141,7 +141,7 @@ async function goToSimam(requestId){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216j"></script>
-<script src="/assets/js/icons.js?v=20261216j"></script>
+<script src="/assets/js/i18n-app.js?v=20261216k"></script>
+<script src="/assets/js/icons.js?v=20261216k"></script>
 </body>
 </html>
