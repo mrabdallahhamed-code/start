@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>طلب عروض — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217b">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -46,26 +46,40 @@
       <div id="notifBellContainer"></div>
     </header>
     <main class="app-main">
-      <div class="app-main-inner mw-560">
+      <div class="app-main-inner">
         <p class="foot-note" style="margin:0 0 14px;"><a href="requests.html">← رجوع لطلبات التأسيس</a></p>
         <h1 class="page-title" id="pageTitle">أخبرنا أكثر عن طلبك</h1>
         <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:20px;" id="pageSub">
           هذه الأسئلة تساعد فريق إتقان على تقديم عرض دقيق لحالتك — لا حاجة لرفع أي مستندات الآن.
         </p>
+        <div class="page-grid">
+        <div class="page-main">
         <div class="card" id="formArea">
           <p style="text-align:center;color:var(--ink-soft);">جارٍ التحميل...</p>
         </div>
-        <div class="card" style="margin-top:16px;background:#FFF8E8;border:1px solid #F0E0B0;">
+        </div>
+        <aside class="page-aside">
+        <div class="aside-card">
+          <h3>📋 ماذا يحدث بعد الإرسال؟</h3>
+          <ol class="aside-steps">
+            <li><div><strong>مراجعة طلبك</strong>يدرس فريق إتقان إجاباتك وحالتك.</div></li>
+            <li><div><strong>عرض سعر مخصص</strong>يصلك عرض بالتكلفة والمدة، مع إشعار فوري.</div></li>
+            <li><div><strong>قرارك</strong>تقبل وتوقّع إلكترونياً، أو تستفسر قبل القرار.</div></li>
+          </ol>
+        </div>
+        <div class="aside-card" style="background:#FFF8E8;border:1px solid #F0E0B0;">
           <h3 style="margin-bottom:6px;font-size:15px;">📊 تحتاج دراسة جدوى قبل التأسيس؟</h3>
           <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;line-height:1.8;">إتقان توفّر دراسات جدوى ودراسات متخصصة عبر متجرها الإلكتروني، لمساعدتك على اتخاذ قرار التأسيس بثقة قبل أن تمضي قدماً.</p>
           <a href="https://store.itqanbs.sa/?src=mubtada" target="_blank" rel="noopener" class="btn ghost btn-sm m-0">تصفح متجر الدراسات ←</a>
+        </div>
+        </aside>
         </div>
       </div>
     </main>
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217b"></script>
 <script src="/assets/js/stepper.js"></script>
 <script>
 let profile, isReady;
@@ -324,7 +338,7 @@ async function submitNotReady(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261217a"></script>
-<script src="/assets/js/icons.js?v=20261217a"></script>
+<script src="/assets/js/i18n-app.js?v=20261217b"></script>
+<script src="/assets/js/icons.js?v=20261217b"></script>
 </body>
 </html>

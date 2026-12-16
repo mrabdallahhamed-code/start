@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>بياناتي — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217b">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -46,8 +46,11 @@
       <div id="notifBellContainer"></div>
     </header>
     <main class="app-main">
-      <div class="app-main-inner" style="max-width:520px;">
+      <div class="app-main-inner">
         <h1 class="page-title">بياناتي</h1>
+        <div class="two-col">
+        <div>
+        <h2 class="section-title">البيانات الشخصية</h2>
         <div class="card">
           <label>الاسم الكامل</label>
           <input id="full_name">
@@ -64,7 +67,9 @@
           <div id="msg"></div>
         </div>
 
-        <h2 class="page-title" style="font-size:17px;margin-top:28px;">الدولة ونوع التأسيس</h2>
+        </div>
+        <div>
+        <h2 class="section-title">الدولة ونوع التأسيس</h2>
         <div class="card">
           <label>دولة التأسيس</label>
           <select id="country">
@@ -85,12 +90,14 @@
           <button class="btn ghost" onclick="saveCountryPath()">حفظ</button>
           <div id="cpMsg"></div>
         </div>
+        </div>
+        </div>
       </div>
     </main>
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217b"></script>
 <script>
 let profile;
 
@@ -146,8 +153,8 @@ async function saveProfile(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261217a"></script>
+<script src="/assets/js/i18n-app.js?v=20261217b"></script>
 <script src="/assets/js/phone-input.js"></script>
-<script src="/assets/js/icons.js?v=20261217a"></script>
+<script src="/assets/js/icons.js?v=20261217b"></script>
 </body>
 </html>

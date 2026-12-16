@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>الرسائل — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217b">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -54,8 +54,10 @@
       <div id="notifBellContainer"></div>
     </header>
     <main class="app-main">
-      <div class="app-main-inner" style="max-width:640px;">
+      <div class="app-main-inner">
         <h1 class="page-title">الرسائل مع فريق إتقان</h1>
+        <div class="page-grid">
+          <div class="page-main">
         <div class="card">
           <div class="msg-thread" id="msgThread"><p class="txt-soft">جارٍ التحميل...</p></div>
           <div class="msg-input-row">
@@ -63,13 +65,28 @@
             <button class="btn gold" style="margin:0;padding:12px 22px;" onclick="sendMsg()">إرسال</button>
           </div>
         </div>
+          </div>
+          <aside class="page-aside">
+          <div class="aside-card">
+            <h3>🔔 متى يصلك الرد؟</h3>
+            <p>يصلك إشعار في المنصة فور رد فريق إتقان، ويمكنك متابعة المحادثة من أي جهاز.</p>
+            <p>تريد إرسال مستند؟ ارفعه من «ملفاتي» ليُحفظ في ملفك ويراه الفريق مباشرة.</p>
+            <a href="files.html" class="btn ghost">ملفاتي</a>
+          </div>
+          <div class="aside-card help">
+            <h3>📞 تفضّل واتساب؟</h3>
+            <p>يمكنك التواصل مع فريق إتقان مباشرة عبر واتساب.</p>
+            <a href="https://wa.me/966569051686" target="_blank" rel="noopener" class="btn gold">فتح واتساب</a>
+          </div>
+          </aside>
+        </div>
       </div>
     </main>
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
-<script src="../assets/js/i18n.js?v=20261217a"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217b"></script>
+<script src="../assets/js/i18n.js?v=20261217b"></script>
 <script>
 let profile;
 
@@ -108,7 +125,7 @@ async function sendMsg(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261217a"></script>
-<script src="/assets/js/icons.js?v=20261217a"></script>
+<script src="/assets/js/i18n-app.js?v=20261217b"></script>
+<script src="/assets/js/icons.js?v=20261217b"></script>
 </body>
 </html>

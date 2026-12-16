@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>العروض — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217b">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -87,13 +87,34 @@
           <a href="offers.html" class="active" aria-current="page">العروض</a>
           <a href="journey.html">متابعة التنفيذ</a>
         </nav>
-        <div class="card" id="offersArea"><p class="txt-soft-lg">جارٍ التحميل...</p></div>
+        <div class="page-grid">
+          <div class="page-main">
+            <div id="offersArea"><p class="txt-soft-lg">جارٍ التحميل...</p></div>
+          </div>
+          <aside class="page-aside">
+          <div class="aside-card">
+            <h3>🛤️ كيف تسير رحلتك</h3>
+            <ol class="aside-steps">
+              <li><div><strong>الطلب</strong>تخبرنا عن نشاطك ووضعك في دقائق.</div></li>
+              <li><div><strong>العرض</strong>يصلك عرض سعر واضح بالمدة والتكلفة.</div></li>
+              <li><div><strong>التوقيع</strong>تقبل العرض وتوقّع إلكترونياً من أي مكان.</div></li>
+              <li><div><strong>التنفيذ</strong>نتولى الإجراءات وتتابع كل مرحلة لحظة بلحظة.</div></li>
+            </ol>
+          </div>
+          <div class="aside-card help">
+            <h3>💬 فريق إتقان معك</h3>
+            <p>عندك سؤال عن الإجراءات أو المستندات أو العرض؟ فريقنا يتابع طلبك ويرد عليك هنا أو عبر واتساب.</p>
+            <a href="messages.html" class="btn gold">راسل الفريق</a>
+            <a href="https://wa.me/966569051686" target="_blank" rel="noopener" class="btn ghost">واتساب</a>
+          </div>
+          </aside>
+        </div>
       </div>
     </main>
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217b"></script>
 <script>
 let profile, activeRequest;
 
@@ -303,7 +324,7 @@ async function confirmAcceptWithSignature(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261217a"></script>
-<script src="/assets/js/icons.js?v=20261217a"></script>
+<script src="/assets/js/i18n-app.js?v=20261217b"></script>
+<script src="/assets/js/icons.js?v=20261217b"></script>
 </body>
 </html>
