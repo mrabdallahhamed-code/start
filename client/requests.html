@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>طلبات التأسيس — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216p">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -60,7 +60,7 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261216p"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
 <script>
 let profile, assessmentDone, clientPath;
 const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
@@ -115,7 +115,7 @@ async function loadRequests(){
     return `
     <div class="list-item-card">
       <p style="font-size:14px;margin-bottom:4px;"><strong>${esc(statusMap[r.status] || r.status)}</strong></p>
-      <p class="hint mb-12">${subLine} · تاريخ الطلب: ${esc(new Date(r.created_at).toLocaleDateString('ar-SA'))}</p>
+      <p class="hint mb-12">${subLine} · تاريخ الطلب: ${esc(fmtDate(r.created_at))}</p>
       <a href="offers.html?request_id=${esc(r.id)}" class="btn ghost btn-sm-flush">عرض العروض</a>
       <a href="journey.html?request_id=${esc(r.id)}" class="btn ghost btn-sm-flush">متابعة التنفيذ</a>
       ${canEdit ? `<a href="${editHref}" class="btn gold btn-sm-flush">تعديل الطلب</a>` : ''}
@@ -144,7 +144,7 @@ async function goToSimam(requestId){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216p"></script>
-<script src="/assets/js/icons.js?v=20261216p"></script>
+<script src="/assets/js/i18n-app.js?v=20261217a"></script>
+<script src="/assets/js/icons.js?v=20261217a"></script>
 </body>
 </html>

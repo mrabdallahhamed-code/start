@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>ملفاتي — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216p">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -71,7 +71,7 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261216p"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
 <script>
 let profile;
 
@@ -92,7 +92,7 @@ async function loadDocs(){
   body.innerHTML = data.map(d => `
     <tr>
       <td>${esc(d.doc_type)}</td>
-      <td>${esc(new Date(d.uploaded_at).toLocaleDateString('ar-SA'))}</td>
+      <td>${esc(fmtDate(d.uploaded_at))}</td>
       <td>${statusMap[d.status] || esc(d.status)}</td>
     </tr>`).join('');
 }
@@ -122,7 +122,7 @@ async function uploadDoc(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216p"></script>
-<script src="/assets/js/icons.js?v=20261216p"></script>
+<script src="/assets/js/i18n-app.js?v=20261217a"></script>
+<script src="/assets/js/icons.js?v=20261217a"></script>
 </body>
 </html>

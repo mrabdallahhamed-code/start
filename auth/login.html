@@ -12,12 +12,12 @@
 <meta name="theme-color" content="#2E7D5B">
 <link rel="icon" type="image/png" href="/assets/icons/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216p">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/config.js"></script>
-<script src="../assets/js/i18n.js?v=20261216p"></script>
-<script src="../assets/js/supabaseClient.js?v=20261216p"></script>
+<script src="../assets/js/i18n.js?v=20261217a"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
 <script src="/assets/js/auth-common.js"></script>
 <style>
   #langToggleBtn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--white);font-size:11px;font-weight:800;cursor:pointer;color:var(--green-dark);letter-spacing:.5px;}
@@ -27,7 +27,7 @@
 <script src="/assets/js/analytics.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="brand"><span class="brand-name">بوابة إتقان <small>دراسات · تأسيس · تشغيل</small></span></div><button id="langToggleBtn" onclick="toggleLang()">EN</button></header>
+<header class="top"><div class="brand"><span class="brand-name" data-i18n-html="brand_portal">بوابة إتقان <small>دراسات · تأسيس · تشغيل</small></span></div><button id="langToggleBtn" onclick="toggleLang()">EN</button></header>
 <main class="mw-480">
   <img class="auth-logo" src="../assets/images/itqan-mark.png" alt="بوابة إتقان" style="width:96px">
   <h1 class="page-title txt-center" data-i18n="login_title">تسجيل الدخول</h1>
@@ -130,6 +130,6 @@ document.getElementById('forgotBtn').addEventListener('click', async () => {
 // إن كان مسجّلاً أصلاً
 (async () => { const { data: { session } } = await supabase.auth.getSession(); if(session) afterLogin(); })();
 </script>
-<script src="/assets/js/icons.js?v=20261216p"></script>
+<script src="/assets/js/icons.js?v=20261217a"></script>
 </body>
 </html>

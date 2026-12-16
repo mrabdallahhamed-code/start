@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>لوحة العميل — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216p">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -124,8 +124,8 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261216p"></script>
-<script src="../assets/js/i18n.js?v=20261216p"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
+<script src="../assets/js/i18n.js?v=20261217a"></script>
 <script>
 let profile, clientRow;
 
@@ -178,14 +178,14 @@ async function showMainContent(){
   if(isSaudiPath){
     if(!latestRequest) stageText = 'بانتظار طلب تأسيس';
     else if(latestRequest.status === 'pending_admin_review') stageText = 'قيد المراجعة';
-    else if(latestRequest.status === 'open' && !hasAccepted) stageText = 'بانتظار عروض';
+    else if(latestRequest.status === 'open' && !hasAccepted) stageText = totalOffers ? 'وصلك عرض' : 'بانتظار عروض';
     else if(hasAccepted && latestRequest.status !== 'completed') stageText = 'قيد التنفيذ';
     else if(latestRequest.status === 'completed') stageText = 'مكتمل ✓';
   } else {
     if(!clientRow?.assessment_completed_at) stageText = 'قبل التقييم';
     else if(!latestRequest) stageText = 'بانتظار طلب عروض';
     else if(latestRequest.status === 'pending_admin_review') stageText = 'قيد المراجعة';
-    else if(latestRequest.status === 'open' && !hasAccepted) stageText = 'بانتظار عروض';
+    else if(latestRequest.status === 'open' && !hasAccepted) stageText = totalOffers ? 'وصلك عرض' : 'بانتظار عروض';
     else if(hasAccepted && latestRequest.status !== 'completed') stageText = 'قيد التنفيذ';
     else if(latestRequest.status === 'completed') stageText = 'مكتمل ✓';
   }
@@ -217,6 +217,7 @@ async function showMainContent(){
   const startDate = latestRequest ? new Date(latestRequest.created_at) : new Date(profile.created_at || Date.now());
   const days = Math.max(0, Math.floor((Date.now() - startDate.getTime()) / (1000*60*60*24)));
   document.getElementById('statDays').textContent = days;
+  if(days === 0){ const d = document.getElementById('statDays'); d.textContent = 'اليوم'; d.classList.add('small'); document.querySelector('#statDays + .l').textContent = 'بداية طلبك'; }
 
   renderNextStep({ requests, latestRequest, isSaudiPath, hasAccepted, totalOffers });
   loadRecentMsgs();
@@ -298,7 +299,7 @@ async function renderNextStep({ latestRequest, isSaudiPath, hasAccepted, totalOf
       const cls = !started ? '' : (i < reached ? 'done' : (i === reached ? 'now' : ''));
       return `<li class="${cls}"><span class="dot">${i < reached && started ? '✓' : i + 1}</span><span class="lbl">${esc(m)}</span></li>`;
     }).join('')}</ol>
-    ${stages.length ? `<p class="hint mt-10">مراحل التنفيذ: ${esc(done)} من ${esc(stages.length)} مكتملة${current ? ' — الحالية: ' + esc(current.stage_name) : ''}</p>` : ''}`;
+    ${stages.length ? `<p class="hint mt-10">${uiLangEn() ? 'Execution stages: ' + esc(done) + ' of ' + esc(stages.length) + ' completed' + (current ? ' — current: ' + esc((window.trApp || (x => x))(current.stage_name)) : '') : 'مراحل التنفيذ: ' + esc(done) + ' من ' + esc(stages.length) + ' مكتملة' + (current ? ' — الحالية: ' + esc(current.stage_name) : '')}</p>` : ''}`;
   pc.style.display = 'block';
 }
 
@@ -312,7 +313,7 @@ async function loadRecentMsgs(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216p"></script>
-<script src="/assets/js/icons.js?v=20261216p"></script>
+<script src="/assets/js/i18n-app.js?v=20261217a"></script>
+<script src="/assets/js/icons.js?v=20261217a"></script>
 </body>
 </html>

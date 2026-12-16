@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>طلب عروض — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216p">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -65,7 +65,7 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261216p"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
 <script src="/assets/js/stepper.js"></script>
 <script>
 let profile, isReady;
@@ -91,12 +91,27 @@ async function init(){
     document.getElementById('pageSub').textContent = 'لديك حتى ساعتين من وقت التقديم لتعديل طلبك، طالما ما وصلك عرض بعد.';
   }
 
-  const { data: client } = await supabase.from('clients').select('readiness_status').eq('id', profile.id).single();
+  const { data: client } = await supabase.from('clients').select('readiness_status, activity_type, preferred_company_country, foreign_company_country').eq('id', profile.id).single();
   isReady = client?.readiness_status === 'ready';
 
   document.getElementById('formArea').innerHTML = isReady ? readyFormHtml() : notReadyFormHtml();
   if(existingRequest) prefillForm();
+  else prefillFromAssessment(client);
+  if(new URLSearchParams(location.search).get('from') === 'assessment'){
+    const n = document.createElement('div');
+    n.className = 'msg ok mb-12';
+    n.textContent = '✓ حفظنا تقييم الجاهزية. بقيت خطوة أخيرة: أسئلة قصيرة عن طلبك، ثم يجهّز لك فريق إتقان عرض السعر.';
+    document.getElementById('formArea').before(n);
+  }
   makeStepper(document.getElementById('formArea'), { perStep: 2, draftKey: 'req_offers_' + (isReady ? 'ready' : 'nr'), editing: !!existingRequest });
+}
+
+// لا نسأل العميل مرة ثانية عما أجاب عنه في تقييم الجاهزية
+function prefillFromAssessment(c){
+  if(!c) return;
+  const set = (id, v) => { const el = document.getElementById(id); if(el && v && !el.value){ el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); } };
+  set(isReady ? 'activity_type' : 'nr_activity_type', c.activity_type);
+  if(!isReady) set('nr_target_nationality', c.preferred_company_country || c.foreign_company_country);
 }
 
 function prefillForm(){
@@ -309,7 +324,7 @@ async function submitNotReady(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216p"></script>
-<script src="/assets/js/icons.js?v=20261216p"></script>
+<script src="/assets/js/i18n-app.js?v=20261217a"></script>
+<script src="/assets/js/icons.js?v=20261217a"></script>
 </body>
 </html>

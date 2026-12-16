@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>اختر دولة التأسيس — مبتدأ من إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216p">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -23,6 +23,12 @@
   .country-card:hover{border-color:var(--green-dark);box-shadow:var(--shadow);}
   .country-card:last-child:nth-child(odd){grid-column:1/-1;}
   .country-card.disabled{opacity:.55;}
+  .country-card{font-family:inherit;color:inherit;width:100%;position:relative;}
+  .country-tag{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line-soft);color:var(--ink-soft);}
+  .country-card.is-live{border-color:var(--green);box-shadow:0 0 0 3px var(--green-tint);}
+  .country-card.is-live .country-tag{background:var(--green-tint);color:var(--green-dark);}
+  .country-card.is-live:last-child:nth-child(odd), .country-card.is-live{grid-column:1/-1;}
+  .country-card.is-soon .country-name{color:var(--ink-soft);}
   .country-flag{font-size:34px;margin-bottom:8px;}
   .country-name{font-weight:700;font-size:15px;color:var(--ink);}
   .country-note{font-size:11.5px;color:var(--ink-soft);margin-top:4px;}
@@ -46,7 +52,7 @@
   <div id="msg" role="alert" class="mt-14"></div>
   <p class="foot-note"><a href="#" id="logout">تسجيل الخروج</a></p>
 </main>
-<script src="../assets/js/supabaseClient.js?v=20261216p"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
 <script>
 const COUNTRIES = [
   { code:'SA', flag:'🇸🇦', name:'السعودية' },
@@ -59,10 +65,11 @@ let profile;
 document.getElementById('logout').addEventListener('click', e => { e.preventDefault(); signOut(); });
 
 document.getElementById('grid').innerHTML = COUNTRIES.map(c => `
-  <div class="country-card" data-code="${esc(c.code)}">
+  <button type="button" class="country-card${c.code === 'SA' ? ' is-live' : ' is-soon'}" data-code="${esc(c.code)}">
     <div class="country-flag">${c.flag}</div>
     <div class="country-name">${esc(c.name)}</div>
-  </div>`).join('');
+    <span class="country-tag">${c.code === 'SA' ? 'متاح الآن' : 'قريباً'}</span>
+  </button>`).join('');
 
 document.querySelectorAll('.country-card').forEach(el => el.addEventListener('click', () => chooseCountry(el.dataset.code)));
 
@@ -83,7 +90,7 @@ async function init(){
 }
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216p"></script>
-<script src="/assets/js/icons.js?v=20261216p"></script>
+<script src="/assets/js/i18n-app.js?v=20261217a"></script>
+<script src="/assets/js/icons.js?v=20261217a"></script>
 </body>
 </html>

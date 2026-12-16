@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 <title>متابعة التنفيذ — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216p">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -89,8 +89,8 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261216p"></script>
-<script src="../assets/js/i18n.js?v=20261216p"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
+<script src="../assets/js/i18n.js?v=20261217a"></script>
 <script>
 let profile;
 const statusLabels = { pending: 'لم تبدأ', in_progress: 'جاري العمل', waiting_client: 'بانتظار ردك', completed: 'مكتملة ✓' };
@@ -175,7 +175,7 @@ async function loadStages(requestId, area, contractDurationDays){
   let summaryHtml = `
     <div class="journey-summary">
       <div class="pct">${esc(pct)}%</div>
-      <div class="sub">${esc(completedCount)} من ${esc(stages.length)} مراحل مكتملة${pct===100?' — تهانينا، رحلتك اكتملت! 🎉':''}</div>
+      <div class="sub" data-no-i18n>${uiLangEn() ? esc(completedCount) + ' of ' + esc(stages.length) + ' stages completed' + (pct===100 ? ' — congratulations, your journey is complete!' : '') : esc(completedCount) + ' من ' + esc(stages.length) + ' مراحل مكتملة' + (pct===100 ? ' — تهانينا، رحلتك اكتملت! 🎉' : '')}</div>
       <div class="journey-progress-track"><div class="journey-progress-fill" style="width:${esc(pct)}%"></div></div>
       ${durationLine ? `<div style="margin-top:12px;font-size:12.5px;opacity:.95;">${esc(durationLine)}</div>` : ''}
     </div>
@@ -256,7 +256,7 @@ async function downloadDoc(filePath){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216p"></script>
-<script src="/assets/js/icons.js?v=20261216p"></script>
+<script src="/assets/js/i18n-app.js?v=20261217a"></script>
+<script src="/assets/js/icons.js?v=20261217a"></script>
 </body>
 </html>

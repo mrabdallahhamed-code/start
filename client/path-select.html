@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>نوع التأسيس — مبتدأ من إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216p">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -54,7 +54,7 @@
   <div id="msg" role="alert" class="mt-14"></div>
   <p class="foot-note"><a href="country-select.html">← تغيير الدولة</a></p>
 </main>
-<script src="../assets/js/supabaseClient.js?v=20261216p"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
 <script>
 let profile;
 document.getElementById('cardForeign').addEventListener('click', () => choosePath('foreign_investment'));
@@ -64,7 +64,10 @@ async function choosePath(path){
   const msg = document.getElementById('msg');
   const { error } = await supabase.from('clients').update({ incorporation_path: path }).eq('id', profile.id);
   if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); return; }
-  window.location.replace('dashboard.html');
+  // الخطوة التالية مباشرة بدل المرور باللوحة: من أكمل التقييم يذهب للوحته، ومن لم يكمله يبدأه فوراً
+  const done = window.__clientMeta && window.__clientMeta.assessment_completed_at;
+  if(done) window.location.replace('dashboard.html');
+  else window.location.replace(path === 'saudi_national' ? 'status-assessment.html' : 'assessment.html');
 }
 
 async function init(){
@@ -75,7 +78,7 @@ async function init(){
 }
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216p"></script>
-<script src="/assets/js/icons.js?v=20261216p"></script>
+<script src="/assets/js/i18n-app.js?v=20261217a"></script>
+<script src="/assets/js/icons.js?v=20261217a"></script>
 </body>
 </html>

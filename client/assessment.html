@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>تقييم الجاهزية — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216p">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261217a">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -68,7 +68,7 @@
           <div class="gc-icon">🧭</div>
           <div class="gc-step">الخطوة التالية في رحلتك</div>
           <h2>تقييم الجاهزية</h2>
-          <p>جاوب على الأسئلة اللي تنطبق عليك — تستغرق دقيقتين فقط، وتساعد فريق إتقان يجهّز لك الطريق الأنسب للتأسيس.</p>
+          <p>أجب عن الأسئلة التي تنطبق عليك — دقيقتان فقط تساعدان فريق إتقان على تحديد الطريق الأنسب لتأسيس شركتك.</p>
           <ul class="guided-points">
             <li><span class="gp-dot">✓</span> لا توجد إجابات خاطئة — فقط أخبرنا بوضعك الحالي</li>
             <li><span class="gp-dot">✓</span> يمكنك تعديل إجاباتك لاحقاً من هذه الصفحة</li>
@@ -88,7 +88,7 @@
 
           <div class="q-group is-hidden" id="noCompanySection">
             <div class="q-label">من أي دولة تفضل أن تكون شركتك الخارجية؟</div>
-            <p style="font-size:12px;color:var(--ink-soft);margin-bottom:10px;">بما إنك لا تملك شركة خارجية حالياً، سيقوم فريق إتقان بتوفير شركة مناسبة لك.</p>
+            <p style="font-size:12px;color:var(--ink-soft);margin-bottom:10px;">بما أنك لا تملك شركة خارجية حالياً، سيوفّر لك فريق إتقان شركة مناسبة.</p>
             <input id="preferredCountry" placeholder="مثال: الإمارات، مصر، بريطانيا...">
 
             <div class="q-label mt-18">ما هو نوع النشاط المطلوب؟</div>
@@ -150,7 +150,7 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261216p"></script>
+<script src="../assets/js/supabaseClient.js?v=20261217a"></script>
 <script>
 let profile;
 let hasForeign = null;
@@ -270,12 +270,13 @@ async function finish(){
     }
   }
 
-  window.location.href = 'dashboard.html';
+  // نكمل الرحلة مباشرة: بعد التقييم يأتي طلب العرض (بدل العودة للوحة ثم الضغط مجدداً)
+  window.location.href = 'request-offers.html?from=assessment';
 }
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216p"></script>
-<script src="/assets/js/icons.js?v=20261216p"></script>
+<script src="/assets/js/i18n-app.js?v=20261217a"></script>
+<script src="/assets/js/icons.js?v=20261217a"></script>
 </body>
 </html>

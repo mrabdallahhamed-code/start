@@ -148,7 +148,7 @@ async function requireRole(allowedRoles){
 // بوابة إجبارية بعد الدخول: الدولة ثم (إن كانت السعودية) نوع التأسيس. غير نهائية — يمكن تغييرها لاحقاً من "بياناتي".
 window.__clientMeta = null;
 async function enforceCountryGate(profile){
-  const { data: clientRow } = await supabase.from('clients').select('country, incorporation_path').eq('id', profile.id).maybeSingle();
+  const { data: clientRow } = await supabase.from('clients').select('country, incorporation_path, assessment_completed_at').eq('id', profile.id).maybeSingle();
   window.__clientMeta = clientRow || {};
   const path = pagePath();
   const exempt = COUNTRY_GATE_EXEMPT.some(p => path.endsWith(p));
@@ -179,18 +179,91 @@ function adaptSidebarForPath(path){
 function showGuestBanner(){
   if(document.getElementById('guestBanner')) return;
   if(pagePath().endsWith('/auth/complete-account.html')) return;
+  try{ if(sessionStorage.getItem('guestBannerHidden') === '1') return; }catch(e){}
   const b = document.createElement('div');
-  b.id = 'guestBanner'; b.className = 'guest-banner';
-  b.innerHTML = '<span>👋 أنت تستخدم المنصة كضيف. أكمل حسابك ببريدك وكلمة مرور حتى لا تفقد بياناتك وتتمكن من الدخول من أي جهاز.</span>' +
-    '<a class="btn gold btn-xs" href="/auth/complete-account.html?next=' + encodeURIComponent(location.pathname + location.search) + '">إكمال الحساب</a>';
-  const host = document.querySelector('.app-col') || document.querySelector('main') || document.body;
+  b.id = 'guestBanner'; b.className = 'guest-banner'; b.setAttribute('role', 'status');
+  b.innerHTML = '<span class="gb-text"><strong>حساب ضيف</strong> — أضف بريدك وكلمة مرور لحفظ طلباتك والدخول من أي جهاز.</span>' +
+    '<a class="btn gold btn-xs" href="/auth/complete-account.html?next=' + encodeURIComponent(location.pathname + location.search) + '">إكمال الحساب</a>' +
+    '<button type="button" class="gb-close" aria-label="إخفاء">×</button>';
+  b.querySelector('.gb-close').addEventListener('click', () => { b.remove(); try{ sessionStorage.setItem('guestBannerHidden', '1'); }catch(e){} });
+  const host = document.querySelector('.app-main-inner') || document.querySelector('main') || document.body;
   host.insertBefore(b, host.firstChild);
 }
+
+// ---------- حقل رفع الملفات بزر عربي/إنجليزي بدل الزر الافتراضي للمتصفح ----------
+// الحقل الأصلي يبقى كما هو (نفس id والأحداث)، فقط نخفيه ونعرض زراً واضحاً واسم الملف المختار
+function enhanceFileInputs(root){
+  (root || document).querySelectorAll('input[type="file"]:not([data-fx])').forEach(inp => {
+    if(inp.closest('label')) return; // حقول موضوعة أصلاً داخل زر مخصص
+    inp.dataset.fx = '1';
+    const en = uiLangEn();
+    const box = document.createElement('label');
+    box.className = 'file-pick';
+    const id = inp.id || ('f' + Math.random().toString(36).slice(2, 8));
+    inp.id = id; box.htmlFor = id;
+    box.innerHTML = `<span class="fp-btn">${en ? 'Choose file' : 'اختر ملفاً'}</span><span class="fp-name">${en ? 'PDF, image or Word — up to 10 MB' : 'PDF أو صورة أو Word — حتى 10 ميجا'}</span>`;
+    inp.parentNode.insertBefore(box, inp);
+    box.appendChild(inp);
+    inp.classList.add('fp-input');
+    inp.addEventListener('change', () => {
+      const n = inp.files && inp.files[0] ? inp.files[0].name : '';
+      box.querySelector('.fp-name').textContent = n || (en ? 'No file chosen' : 'لم يُختر ملف');
+      box.classList.toggle('has-file', !!n);
+    });
+  });
+}
+(function(){
+  const run = () => enhanceFileInputs();
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(run, 60); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+// ---------- تنسيق الأرقام والعملة والمدد والتواريخ حسب لغة العميل ----------
+// أرقام لاتينية في اللغتين (الأوضح في المبالغ والعقود)، مع فواصل الآلاف
+function uiLangEn(){ try{ return localStorage.getItem('itqan_lang') === 'en'; }catch(e){ return false; } }
+function fmtNum(n){ const v = Number(n); return isFinite(v) ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(n ?? '—'); }
+function fmtMoney(n){ if(n === null || n === undefined || n === '') return '—'; return uiLangEn() ? 'SAR ' + fmtNum(n) : fmtNum(n) + ' ر.س'; }
+function fmtDays(n){
+  const v = Number(n); if(!isFinite(v) || v <= 0) return '—';
+  if(uiLangEn()) return v + (v === 1 ? ' day' : ' days');
+  if(v === 1) return 'يوم واحد'; if(v === 2) return 'يومان'; if(v >= 3 && v <= 10) return v + ' أيام'; return v + ' يوماً';
+}
+function fmtDate(d){
+  if(!d) return '—'; const t = new Date(d); if(isNaN(t)) return '—';
+  return t.toLocaleDateString(uiLangEn() ? 'en-GB' : 'ar-SA-u-nu-latn-ca-gregory', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+// ---------- نافذة حوار موحّدة (بديل alert) ----------
+// uiDialog({ title, text, primary: { label, href | onClick }, secondary: { label } })
+function uiDialog(o){
+  const old = document.getElementById('uiDialog'); if(old) old.remove();
+  const w = document.createElement('div');
+  w.id = 'uiDialog'; w.className = 'ui-dialog-wrap';
+  w.innerHTML = `<div class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="uiDlgT">
+      ${o.icon ? `<div class="ui-dialog-ic">${o.icon}</div>` : ''}
+      <h3 id="uiDlgT">${esc(o.title || '')}</h3>
+      ${o.text ? `<p>${esc(o.text)}</p>` : ''}
+      <div class="ui-dialog-actions">
+        ${o.primary ? (o.primary.href ? `<a class="btn gold" href="${esc(o.primary.href)}">${esc(o.primary.label)}</a>` : `<button type="button" class="btn gold" data-act="p">${esc(o.primary.label)}</button>`) : ''}
+        <button type="button" class="btn ghost" data-act="c">${esc((o.secondary && o.secondary.label) || 'إغلاق')}</button>
+      </div></div>`;
+  const close = () => w.remove();
+  w.addEventListener('click', (e) => { if(e.target === w || e.target.dataset.act === 'c') close(); if(e.target.dataset.act === 'p'){ close(); o.primary.onClick && o.primary.onClick(); } });
+  document.addEventListener('keydown', function k(e){ if(e.key === 'Escape'){ close(); document.removeEventListener('keydown', k); } });
+  document.body.appendChild(w);
+  const btn = w.querySelector('.btn.gold, .btn'); if(btn) btn.focus();
+}
+
 async function requireFullAccount(){
   if(window.__isGuest === undefined) await getCurrentProfile();
   if(!window.__isGuest) return true;
-  alert('لقبول العرض والتوقيع، أكمل حسابك أولاً ببريدك الإلكتروني وكلمة مرور — بياناتك وطلباتك ستبقى كما هي.');
-  window.location.href = '/auth/complete-account.html?next=' + encodeURIComponent(location.pathname + location.search);
+  uiDialog({
+    icon: '✍️',
+    title: 'خطوة واحدة قبل التوقيع',
+    text: 'التوقيع على العرض يحتاج حساباً موثّقاً ببريدك الإلكتروني. أضف بريدك وكلمة مرور (أقل من دقيقة) — طلبك وكل بياناتك تبقى كما هي، وتعود لهذه الصفحة مباشرة.',
+    primary: { label: 'إكمال الحساب والمتابعة', href: '/auth/complete-account.html?next=' + encodeURIComponent(location.pathname + location.search) },
+    secondary: { label: 'لاحقاً' }
+  });
   return false;
 }
 
