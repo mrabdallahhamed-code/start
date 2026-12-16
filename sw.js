@@ -1,5 +1,5 @@
 // Service Worker — يفعّل "إضافة للشاشة الرئيسية"، ويضمن أن الصفحات تظهر بآخر نسخة دائماً
-const CACHE_NAME = 'itqan-shell-v2';
+const CACHE_NAME = 'itqan-shell-v3';
 
 self.addEventListener('install', () => { self.skipWaiting(); });
 
@@ -18,8 +18,15 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if(req.method !== 'GET') return;
   const isPage = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
-  if(isPage){
-    event.respondWith(fetch(req, { cache: 'no-cache' }).catch(() => caches.match(req)));
+  const url = new URL(req.url);
+  if(isPage && url.origin === self.location.origin){
+    // رابط فريد لكل طلب يتجاوز نسخة الخادم الوسيط (CDN) المخزّنة حتى 10 دقائق
+    url.searchParams.set('__fresh', Date.now().toString(36));
+    event.respondWith(
+      fetch(url.toString(), { cache: 'no-store', credentials: 'same-origin', redirect: 'follow' })
+        .then(r => r.ok ? r : fetch(req))
+        .catch(() => fetch(req).catch(() => caches.match(req)))
+    );
     return;
   }
   event.respondWith(fetch(req).catch(() => caches.match(req)));
