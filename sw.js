@@ -1,17 +1,26 @@
-// Service Worker بسيط — يفعّل خاصية "إضافة للشاشة الرئيسية" على أندرويد/كروم
-const CACHE_NAME = 'itqan-shell-v1';
+// Service Worker — يفعّل "إضافة للشاشة الرئيسية"، ويضمن أن الصفحات تظهر بآخر نسخة دائماً
+const CACHE_NAME = 'itqan-shell-v2';
 
-self.addEventListener('install', (event) => {
-  self.skipWaiting();
-});
+self.addEventListener('install', () => { self.skipWaiting(); });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-// شبكة أولاً، بدون تخزين مؤقت معقد — يضمن المحتوى دايماً محدث
+// الصفحات (HTML): نتحقق دائماً من الخادم متجاوزين ذاكرة المتصفح المؤقتة،
+// حتى يرى العميل أي تحديث فور نشره دون انتظار أو مسح ذاكرة.
+// بقية الملفات (CSS/JS/صور): الشبكة أولاً بالسلوك المعتاد (مرقّمة بإصدار).
 self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
-  );
+  const req = event.request;
+  if(req.method !== 'GET') return;
+  const isPage = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+  if(isPage){
+    event.respondWith(fetch(req, { cache: 'no-cache' }).catch(() => caches.match(req)));
+    return;
+  }
+  event.respondWith(fetch(req).catch(() => caches.match(req)));
 });
