@@ -7,6 +7,15 @@
 // ============================================================
 (function(){
   const EN = {
+    // ---------- رحلة الطلب: حالات الصفحة الفارغة (تُضاف كاملة لمنع تداخل الترجمة الجزئية) ----------
+    'ما عندك طلب تأسيس حالياً': 'You have no incorporation request yet',
+    'رحلة الطلب تظهر هنا تفصيلياً أول ما ترسل طلب تأسيس وتوافق على عرض من فريق إتقان.': 'Your request journey appears here in detail as soon as you submit an incorporation request and accept an offer from the Itqan team.',
+    'ابدأ طلب التأسيس': 'Start the incorporation request',
+    'رحلتك تبدأ بعد اختيار العرض': 'Your journey starts once you choose an offer',
+    'أرسلنا لك طلبك وبانتظار موافقتك على أحد العروض الواردة. بعد الموافقة، تظهر لك هنا كل مراحل التنفيذ أولاً بأول.': 'We sent your request and are waiting for you to accept one of the offers received. Once you accept, every execution stage will appear here step by step.',
+    'عرض العروض الواردة': 'View the offers received',
+    'مراحل التنفيذ بتظهر هنا قريباً': 'Execution stages will appear here soon',
+    'فريق إتقان بيجهّز مراحل تنفيذ طلبك الآن، وبمجرد ما تبدأ راح تشوف كل خطوة وحالتها هنا أولاً بأول.': 'The Itqan team is preparing your request’s execution stages now, and once they start you’ll see every step and its status here.',
     // ---------- عام / القائمة الجانبية ----------
     'مبتدأ': 'Mubtada', 'من إتقان': 'by Itqan', 'مبتدأ من إتقان': 'Mubtada by Itqan',
     'لوحة العميل': 'Dashboard', 'نظرة عامة': 'Overview', 'بوصلة الجاهزية': 'Readiness Compass', 'تقييم الوضع': 'Status Assessment',
