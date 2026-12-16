@@ -218,6 +218,24 @@ function enhanceFileInputs(root){
   let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(run, 60); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 
+// ---------- زر الرجوع في صفحات العرض والعقد ----------
+// يرجع للصفحة السابقة إن أتى العميل منها، وإلا يذهب للصفحة الصحيحة حسب دوره (عميل/أدمن)
+// حتى لو فُتح العرض من رابط مباشر أو بعد التوقيع.
+(function(){
+  function setup(){
+    document.querySelectorAll('a.doc-back').forEach(a => {
+      if(a.dataset.ready) return; a.dataset.ready = '1';
+      a.addEventListener('click', (e) => {
+        let sameSite = false;
+        try{ sameSite = document.referrer && new URL(document.referrer).origin === location.origin && !/\/auth\//.test(new URL(document.referrer).pathname); }catch(x){}
+        if(sameSite && history.length > 1){ e.preventDefault(); history.back(); }
+      });
+      getCurrentProfile().then(p => { if(p && p.role === 'admin' && a.dataset.adminHref) a.href = a.dataset.adminHref; }).catch(() => {});
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
+})();
+
 // ---------- تنسيق الأرقام والعملة والمدد والتواريخ حسب لغة العميل ----------
 // أرقام لاتينية في اللغتين (الأوضح في المبالغ والعقود)، مع فواصل الآلاف
 function uiLangEn(){ try{ return localStorage.getItem('itqan_lang') === 'en'; }catch(e){ return false; } }

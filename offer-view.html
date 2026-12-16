@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>عرض سعر — إتقان</title>
-<link rel="stylesheet" href="assets/css/itqan.css?v=20261217b">
+<link rel="stylesheet" href="assets/css/itqan.css?v=20261217c">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -58,7 +58,7 @@
 <header class="top"><div class="brand"><img src="assets/images/logo.jpeg" alt="إتقان"></div></header>
 <main>
   <div class="print-actions">
-    <button class="btn ghost" onclick="history.back()">→ رجوع</button>
+    <a class="doc-back" href="/client/offers" data-admin-href="/admin/requests">العودة إلى العروض</a>
     <button class="btn gold" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
   </div>
 
@@ -67,7 +67,7 @@
   </div>
 </main>
 
-<script src="assets/js/supabaseClient.js?v=20261217b"></script>
+<script src="assets/js/supabaseClient.js?v=20261217c"></script>
 <script>
 const offerId = new URLSearchParams(window.location.search).get('id');
 const money = n => (n || 0).toLocaleString('ar-SA');
@@ -185,7 +185,7 @@ async function downloadAttachment(path){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261217b"></script>
-<script src="/assets/js/icons.js?v=20261217b"></script>
+<script src="/assets/js/i18n-app.js?v=20261217c"></script>
+<script src="/assets/js/icons.js?v=20261217c"></script>
 </body>
 </html>

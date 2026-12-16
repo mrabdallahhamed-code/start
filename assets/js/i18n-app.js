@@ -127,6 +127,7 @@
     'ماذا يحدث بعد الإرسال؟': 'What happens after you submit?', 'مراجعة طلبك': 'Request review', 'يدرس فريق إتقان إجاباتك وحالتك.': 'The Itqan team reviews your answers and situation.',
     'عرض سعر مخصص': 'Tailored quote', 'يصلك عرض بالتكلفة والمدة، مع إشعار فوري.': 'You receive an offer with cost and timeline, with an instant notification.', 'قرارك': 'Your decision',
     'تقبل وتوقّع إلكترونياً، أو تستفسر قبل القرار.': 'Accept and sign electronically, or ask questions first.',
+    'العودة إلى العروض': 'Back to offers', 'العودة إلى خدمات ما بعد التأسيس': 'Back to post-incorporation services',
     // ---------- رسائل الملفات ----------
     'لم يتم اختيار ملف': 'No file selected', 'حجم الملف أكبر من المسموح (': 'File is larger than allowed (', 'ميجا)': 'MB)',
     'نوع الملف غير مسموح. المسموح: PDF أو صورة (JPG/PNG) أو Word': 'File type not allowed. Allowed: PDF, image (JPG/PNG) or Word',
