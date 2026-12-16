@@ -24,7 +24,7 @@ self.addEventListener('fetch', (event) => {
     url.searchParams.set('__fresh', Date.now().toString(36));
     event.respondWith(
       fetch(url.toString(), { cache: 'no-store', credentials: 'same-origin', redirect: 'follow' })
-        .then(r => r.ok ? r : fetch(req))
+        .then(r => (r.ok && !r.redirected) ? r : fetch(req))
         .catch(() => fetch(req).catch(() => caches.match(req)))
     );
     return;
