@@ -261,7 +261,46 @@
     // ---------- بوصلة الجاهزية + قريباً ----------
     'جاوب على الأسئلة اللي تنطبق عليك، واضغط "إنهاء التقييم" بالأسفل.': 'Answer the questions that apply to you, then click "Finish assessment" below.',
     'يمكنك رفعها لاحقاً من "ملفاتي" إن أحببت.': 'You can upload these later from "My files" if you prefer.',
-    'عبر منصة مبتدأ. سجّلنا طلبك، وسنُعلمك فور الإطلاق. يمكنك بالتواصل مع فريقنا الآن إن كان لديك استفسار عاجل.': 'via the Mubtada platform. We’ve logged your request and will notify you as soon as it launches. You can contact our team now if you have an urgent question.'
+    'عبر منصة مبتدأ. سجّلنا طلبك، وسنُعلمك فور الإطلاق. يمكنك بالتواصل مع فريقنا الآن إن كان لديك استفسار عاجل.': 'via the Mubtada platform. We’ve logged your request and will notify you as soon as it launches. You can contact our team now if you have an urgent question.',
+
+    // ---------- بوابة إتقان (portal.html) — تتمة الشريط الجانبي ----------
+    'خدماتك': 'Your services', 'حسابي': 'My account', 'تأسيس الشركات': 'Company formation',
+
+    // ---------- الصفحة الرئيسية index.html ----------
+    'بوابة إتقان: الدراسات وتأسيس الشركات وخدمات التشغيل بحساب واحد': 'Itqan Portal: studies, company formation and operations in one account',
+    'من فكرة مشروعك إلى': 'From your business idea to', 'شركة تعمل': 'a running company', '، في بوابة واحدة': ', in one portal',
+    'بوابة إتقان تجمع ثلاث منصات تخدم منشأتك في كل مرحلة: تطلب دراسة مشروعك، ثم نؤسس شركتك، ثم ندير خدماتها التشغيلية. تسجّل مرة واحدة، وتتابع كل طلباتك من مكان واحد.': 'The Itqan Portal brings three platforms together to serve your business at every stage: request a study for your project, then we incorporate your company, then we run its operations. Sign up once, and track every request in one place.',
+    'أنشئ حسابك مجاناً': 'Create your free account', 'التسجيل مجاني، وتدفع فقط مقابل الخدمة التي تطلبها.': 'Registration is free — you only pay for the service you request.',
+    'رحلة منشأتك داخل البوابة': 'Your company’s journey through the portal', 'خدمات التشغيل': 'Operations services',
+    'ثلاث منصات، ولكل مرحلة منصتها': 'Three platforms, one for every stage',
+    'تستطيع استخدام منصة واحدة فقط، أو أن تمر بالمراحل الثلاث مع فريق إتقان نفسه.': 'Use a single platform on its own, or move through all three stages with the same Itqan team.',
+    'دراسات الجدوى وخطط العمل': 'Feasibility studies and business plans', 'تقييم الشركات': 'Company valuation', 'الاستشارات الإدارية والحوكمة': 'Management and governance consulting',
+    'ادخل المنصة': 'Open the platform', 'تأسيس الشركات للسعوديين': 'Company formation for Saudis', 'الترخيص الاستثماري للمستثمر الأجنبي': 'Investment licensing for foreign investors',
+    'متابعة كل مرحلة حتى السجل التجاري': 'Tracking every stage through to the commercial registration',
+    'الموارد البشرية والمحاسبة': 'HR and accounting', 'الخدمات الحكومية والامتثال': 'Government services and compliance',
+    'تذكير بالتزامات شركتك قبل مواعيدها': 'Reminders for your company’s obligations before they’re due',
+    'ماذا تكسب من البوابة؟': 'What do you gain from the portal?', 'بدل ثلاثة حسابات وثلاثة مواقع، مكان واحد لكل ما يخص منشأتك.': 'Instead of three accounts and three websites, one place for everything your business needs.',
+    'حساب واحد': 'One account', 'تسجّل مرة واحدة وتدخل المنصات الثلاث دون تسجيل جديد.': 'Sign up once and access all three platforms without registering again.',
+    'طلباتك في قائمة واحدة': 'All your requests in one list', 'ترى حالة كل طلباتك من المنصات الثلاث في صفحة واحدة.': 'See the status of every request from all three platforms on one page.',
+    'فريق واحد يرافقك': 'One team with you throughout', 'الفريق الذي درس مشروعك هو من يؤسسه ويتابع تشغيله.': 'The same team that studied your project incorporates it and runs its operations.',
+    'مثال توضيحي': 'Illustrative example', 'الدراسات': 'Studies', 'دراسة جدوى مطعم': 'Restaurant feasibility study',
+    'تأسيس شركة ذات مسؤولية محدودة': 'LLC incorporation', 'تسجيل الموظفين في التأمينات': 'Registering employees for social insurance', 'تجديد رخصة البلدية': 'Renewing the municipal license',
+    'منصات أخرى من إتقان': 'Other Itqan platforms', 'منصات مستقلة لاحتياجات مختلفة، تفتح في موقعها الخاص.': 'Independent platforms for different needs, each opening on its own site.',
+    'استرداد': 'Estirdad', 'تحصيل الديون المتعثرة عبر مكاتب معتمدة.': 'Collecting overdue debts through accredited collection offices.',
+    'سوق الأفندي': 'Al Afandi Marketplace', 'بيع المنشآت والشراكة والاستثمار، وركن الأسر المنتجة.': 'Buying and selling businesses, partnerships and investment, plus Rukn for home-based businesses.',
+    'وثيق': 'Wathiq', 'إدارة مكاتب المحاماة: القضايا والجلسات والموكلون.': 'Law-firm management: cases, sessions and clients.',
+    'أسئلة شائعة': 'Frequently asked questions', 'هل أحتاج حساباً لكل منصة؟': 'Do I need a separate account for each platform?',
+    'لا. حساب واحد في بوابة إتقان يدخلك المنصات الثلاث.': 'No. One Itqan Portal account gives you access to all three platforms.',
+    'هل التسجيل في البوابة مجاني؟': 'Is registering on the portal free?',
+    'نعم. تدفع فقط مقابل الخدمة التي تطلبها، بعد أن ترى عرض السعر وتوافق عليه.': 'Yes. You only pay for the service you request, after you see and accept the price offer.',
+    'هل يمكنني استخدام منصة واحدة فقط؟': 'Can I use just one platform?',
+    'نعم. اطلب دراسة فقط، أو تأسيساً فقط، أو خدمات تشغيل فقط. البوابة تعرض لك ما تستخدمه.': 'Yes. Request only a study, only incorporation, or only operations services — the portal only shows you what you use.',
+    'لدي حساب سابق في مبتدأ أو صمّام، هل يعمل؟': 'I already have an account on Mubtada or Simam — will it work?',
+    'نعم. حسابك نفسه يعمل في البوابة، وطلباتك السابقة تظهر فيها.': 'Yes. The same account works on the portal, and your previous requests appear there.',
+    'بوابة من': 'A portal by', 'إتقان لخدمات الأعمال': 'Itqan Business Services', 'تواصل معنا على واتساب': 'Contact us on WhatsApp',
+    'لوحتي': 'My dashboard', 'مراحل البوابة': 'Portal stages', 'مثال لصفحة طلباتي': 'Example of the My Requests page',
+    'متجر إتقان': 'Itqan Store', 'صمّام': 'Simam', 'شعار متجر إتقان': 'Itqan Store logo', 'شعار مبتدأ': 'Mubtada logo', 'شعار صمّام': 'Simam logo',
+    'تسجيل الدخول': 'Sign in'
   };
 
   // عناوين الصفحات: "X — إتقان" أو "X — مبتدأ من إتقان"
