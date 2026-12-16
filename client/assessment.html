@@ -64,9 +64,20 @@
       <div id="notifBellContainer"></div>
     </header>
     <main class="app-main">
-      <div class="app-main-inner mw-560">
-        <h1 class="page-title">بوصلة الجاهزية</h1>
-        <p style="font-size:13px;color:var(--ink-soft);margin-bottom:20px;margin-top:-14px;">جاوب على الأسئلة اللي تنطبق عليك، واضغط "إنهاء التقييم" بالأسفل.</p>
+      <div class="app-main-inner">
+      <div class="guided-layout">
+        <div class="guided-context">
+          <div class="gc-icon">🧭</div>
+          <div class="gc-step">الخطوة التالية في رحلتك</div>
+          <h2>بوصلة الجاهزية</h2>
+          <p>جاوب على الأسئلة اللي تنطبق عليك — تستغرق دقيقتين فقط، وتساعد فريق إتقان يجهّز لك الطريق الأنسب للتأسيس.</p>
+          <ul class="guided-points">
+            <li><span class="gp-dot">✓</span> لا توجد إجابات خاطئة — فقط أخبرنا بوضعك الحالي</li>
+            <li><span class="gp-dot">✓</span> يمكنك تعديل إجاباتك لاحقاً من هذه الصفحة</li>
+            <li><span class="gp-dot">✓</span> بعدها نجهّز لك عرض سعر مخصصاً للتأسيس</li>
+          </ul>
+          <div class="guided-track"><span class="done"></span><span class="done"></span><span class="now"></span></div>
+        </div>
 
         <div class="card">
           <div class="q-group">
@@ -135,6 +146,7 @@
           <button class="btn gold" style="width:100%;margin-top:22px;" onclick="finish()">إنهاء التقييم</button>
           <div id="msg"></div>
         </div>
+      </div>
       </div>
     </main>
   </div>

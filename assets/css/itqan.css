@@ -359,3 +359,31 @@ tbody tr:not(:last-child) td{border-bottom:1px solid var(--line-soft);}
   table.cardify td:not([data-label]){flex-wrap:wrap;gap:6px;}
 }
 .task-group,#tasks,#summary{width:100%;}
+
+/* ---------- تخطيط الخطوات الموجّهة (بوصلة الجاهزية وما شابهها): لوحة سياق + بطاقة، بدل بطاقة وحيدة في صفحة فارغة ---------- */
+.guided-layout{display:grid; grid-template-columns:minmax(260px,340px) 1fr; gap:48px; align-items:start; max-width:980px;}
+.guided-context{position:sticky; top:96px; padding-top:4px;}
+.guided-context .gc-icon{
+  width:72px; height:72px; border-radius:20px; display:flex; align-items:center; justify-content:center;
+  font-size:32px; background:linear-gradient(135deg, var(--green-tint) 0%, var(--gold-soft) 100%);
+  box-shadow:var(--shadow-sm); margin-bottom:20px;
+}
+.guided-context .gc-step{font-size:12px; font-weight:700; letter-spacing:.3px; color:var(--gold-deep); margin-bottom:8px;}
+.guided-context h2{font-family:'Amiri',serif; font-weight:700; font-size:23px; color:var(--green-dark); margin-bottom:12px; line-height:1.5;}
+.guided-context p{font-size:14px; color:var(--ink-soft); line-height:1.85; margin-bottom:22px;}
+.guided-points{list-style:none; display:flex; flex-direction:column; gap:16px;}
+.guided-points li{display:flex; gap:12px; align-items:flex-start; font-size:13.5px; color:var(--ink); line-height:1.6;}
+.guided-points li .gp-dot{
+  flex-shrink:0; width:22px; height:22px; border-radius:50%; background:var(--green-tint2); color:var(--green-dark);
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-top:1px;
+}
+.guided-track{display:flex; gap:6px; margin-top:28px;}
+.guided-track span{flex:1; height:4px; border-radius:4px; background:var(--line);}
+.guided-track span.done{background:var(--green);}
+.guided-track span.now{background:var(--gold);}
+@media(max-width:860px){
+  .guided-layout{grid-template-columns:1fr; gap:24px;}
+  .guided-context{position:static; display:flex; flex-direction:column;}
+  .guided-context .gc-icon{margin-bottom:14px;}
+  .guided-points{display:none;}
+}
