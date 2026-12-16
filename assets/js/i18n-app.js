@@ -236,7 +236,27 @@
     'يوم عمل تقريباً': 'working days approx.', 'ثالثاً: الرسوم الحكومية التقديرية': 'Third: Estimated government fees', 'رابعاً: المقابل المالي': 'Fourth: Fees',
     'أتعاب': 'Fees', '(غير شامل ضريبة القيمة المضافة)': '(excluding VAT)',
     '% على الخدمات المحاسبية والموارد البشرية والدعم التشغيلي بعد اكتمال التأسيس.': '% on accounting, HR and operational support services after incorporation.',
-    'تحميل الملف المرفق': 'Download attachment', 'تم اعتماد العرض': 'Offer accepted', 'بانتظار اعتماد العميل': 'Awaiting client approval'
+    'تحميل الملف المرفق': 'Download attachment', 'تم اعتماد العرض': 'Offer accepted', 'بانتظار اعتماد العميل': 'Awaiting client approval',
+
+    // ---------- بوابة إتقان (portal.html) ----------
+    'بوابة إتقان': 'Itqan Portal', 'البوابة': 'Portal', 'أهلاً': 'Welcome',
+    'البوابة تجمع منصات إتقان الثلاث بحساب واحد: متجر إتقان للدراسات، ومبتدأ للتأسيس، وصمّام للتشغيل.': 'The portal brings Itqan’s three platforms together in one account: Itqan Store for studies, Mubtada for incorporation, and Simam for operations.',
+    'منصة متجر إتقان': 'Itqan Store platform', 'قبل أن تبدأ': 'Before you start', 'الدراسات والاستشارات': 'Studies & consulting',
+    'دراسات الجدوى، وخطط العمل، وتقييم الشركات، والاستشارات الإدارية، بعرض سعر واضح.': 'Feasibility studies, business plans, company valuation and management consulting, with a clear price offer.',
+    'تصفّح الخدمات': 'Browse services', 'منصة مبتدأ': 'Mubtada platform', 'عند التأسيس': 'At incorporation', 'تأسيس شركتك': 'Incorporate your company',
+    'تأسيس الشركات للسعوديين والمستثمرين الأجانب، والترخيص الاستثماري، ومتابعة كل مرحلة.': 'Company formation for Saudis and foreign investors, investment licensing, and tracking every stage.',
+    'ابدأ أو تابع التأسيس': 'Start or continue incorporation', 'منصة صمّام': 'Simam platform', 'بعد التأسيس': 'After incorporation', 'خدمات التشغيل (صمّام)': 'Operations services (Simam)',
+    'الموارد البشرية، والمحاسبة، والامتثال، والخدمات الحكومية لشركتك، مع متابعة كل طلب لحظة بلحظة.': 'HR, accounting, compliance and government services for your company, with live tracking of every request.',
+    'تعرّف على الخدمة': 'Learn about the service', 'افتح طلبات شركتك': 'Open your company requests',
+    'طلباتي': 'My requests', 'تصفية الطلبات': 'Filter requests', 'كل الخدمات': 'All services', 'التأسيس': 'Incorporation', 'التشغيل': 'Operations',
+    'الطلب': 'Request', 'الحالة': 'Status', 'التاريخ': 'Date', 'فتح': 'Open',
+    'لا توجد طلبات في هذه الخدمة.': 'No requests for this service.', 'لا توجد طلبات بعد. اختر خدمة من الأعلى لتبدأ.': 'No requests yet. Choose a service above to get started.',
+    'تعذّر تحميل الطلبات. حدّث الصفحة أو راسلنا على واتساب.': 'Couldn’t load your requests. Refresh the page or message us on WhatsApp.', 'جارٍ التحميل…': 'Loading…',
+    'بانتظار العروض': 'Awaiting offers', 'قيد المراجعة': 'Under review', 'قيد التنفيذ': 'In progress', 'مكتمل': 'Completed',
+    'وصلك عرض سعر': 'You received a price offer', 'مقبول': 'Accepted', 'مرفوض': 'Rejected', 'ملغي': 'Cancelled',
+    'جديد': 'New', 'بانتظار اعتمادك': 'Awaiting your approval', 'طلبت تعديلاً': 'You requested a revision', 'بانتظار الملف النهائي': 'Awaiting final file',
+    'بانتظار اعتماد شركتك': 'Awaiting your company’s approval', 'مرفوض من الشركة': 'Rejected by the company',
+    'بانتظار السداد': 'Awaiting payment', 'مراجعة السداد': 'Payment under review', 'مدفوع': 'Paid', 'تم التسليم': 'Delivered'
   };
 
   // عناوين الصفحات: "X — إتقان" أو "X — مبتدأ من إتقان"
