@@ -334,11 +334,17 @@ tbody tr:not(:last-child) td{border-bottom:1px solid var(--line-soft);}
 .phone-field .phone-local{flex:1;min-width:0;margin:0;text-align:left;direction:ltr;}
 
 /* ---------- الصفحات الفارغة ---------- */
-.empty-state{text-align:center;padding:32px 18px;}
-.empty-state .es-ic{font-size:40px;margin-bottom:8px;}
-.empty-state h3{font-size:16px;margin:0 0 6px;color:var(--ink);}
-.empty-state p{font-size:13.5px;color:var(--ink-soft);margin:0 auto 14px;max-width:420px;line-height:1.8;}
+.empty-state{text-align:center;padding:48px 24px;border:1.5px dashed var(--line);border-radius:var(--radius);background:var(--paper);}
+.empty-state .es-ic{
+  width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;
+  font-size:32px;background:linear-gradient(135deg, var(--green-tint) 0%, var(--gold-soft) 100%);
+  box-shadow:var(--shadow-sm);margin:0 auto 16px;
+}
+.empty-state h3{font-family:'Amiri',serif;font-weight:700;font-size:18px;margin:0 0 8px;color:var(--green-dark);}
+.empty-state p{font-size:13.5px;color:var(--ink-soft);margin:0 auto 16px;max-width:400px;line-height:1.8;}
 .empty-state .btn{margin:0;}
+/* حالة فارغة نصية بسيطة بلا أيقونة مخصصة (ترقية لعناصر .empty القديمة) */
+.empty{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:13.5px;border:1.5px dashed var(--line);border-radius:var(--radius);background:var(--paper);}
 
 /* ---------- مهام اليوم (الأدمن) ---------- */
 .tasks-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}

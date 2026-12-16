@@ -7,6 +7,18 @@
 // ============================================================
 (function(){
   const EN = {
+    // ---------- اللوحة التوضيحية (بوصلة الجاهزية / تقييم الوضع) ----------
+    'الخطوة التالية في رحلتك': 'The next step in your journey',
+    'لا توجد إجابات خاطئة — فقط أخبرنا بوضعك الحالي': 'There are no wrong answers — just tell us your current situation',
+    'يمكنك تعديل إجاباتك لاحقاً من هذه الصفحة': 'You can update your answers later from this page',
+    'بعدها نجهّز لك عرض سعر مخصصاً للتأسيس': 'After that, we’ll prepare a custom incorporation quote for you',
+    'سؤالان فقط — أقل من دقيقتين': 'Just two questions — under two minutes',
+    'يمكنك تعديل إجاباتك لاحقاً خلال ساعتين من التقديم': 'You can update your answers later, within two hours of submitting',
+    // ---------- بوابة إتقان: حالة عدم وجود طلبات ----------
+    'لا توجد طلبات في هذه الخدمة': 'No requests in this service',
+    'جرّب تصفية أخرى من القائمة أعلاه، أو ابدأ طلباً جديداً من إحدى الخدمات بالأعلى.': 'Try a different filter above, or start a new request from one of the services above.',
+    'لا توجد طلبات بعد': 'No requests yet',
+    'اختر إحدى خدمات إتقان بالأعلى (الدراسات، التأسيس، أو التشغيل) لتبدأ أول طلب لك.': 'Pick one of Itqan’s services above (studies, incorporation, or operations) to start your first request.',
     // ---------- مؤشرات الخطوات (اختيار الدولة / نوع التأسيس) ----------
     'الخطوة 1 من 2': 'Step 1 of 2', 'الخطوة 2 من 2': 'Step 2 of 2',
     // ---------- رحلة الطلب: حالات الصفحة الفارغة (تُضاف كاملة لمنع تداخل الترجمة الجزئية) ----------

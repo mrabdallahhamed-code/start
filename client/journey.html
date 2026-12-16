@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 <title>رحلة الطلب — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216c">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216d">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -47,10 +47,6 @@
   .note-box{background:var(--white); border:1px solid #E8C77A; border-radius:10px; padding:12px 14px; margin-top:10px; font-size:13px;}
   .doc-row{display:flex; justify-content:space-between; align-items:center; font-size:12.5px; padding:6px 0; border-bottom:1px solid var(--line-soft);}
   .upload-row{margin-top:10px;}
-  .journey-empty{text-align:center; padding:56px 24px; border:1.5px dashed var(--line); border-radius:var(--radius); background:var(--paper);}
-  .journey-empty .je-icon{width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(135deg, var(--green-tint) 0%, var(--gold-soft) 100%);box-shadow:var(--shadow-sm);margin:0 auto 18px;}
-  .journey-empty h2{font-family:'Amiri',serif;font-weight:700;font-size:19px;color:var(--green-dark);margin-bottom:8px;}
-  .journey-empty p{font-size:13.5px;color:var(--ink-soft);line-height:1.8;max-width:360px;margin:0 auto 18px;}
 </style>
 <script src="/assets/js/analytics.js" defer></script>
 </head>
@@ -91,7 +87,7 @@
 </div>
 
 <script src="../assets/js/supabaseClient.js"></script>
-<script src="../assets/js/i18n.js?v=20261216c"></script>
+<script src="../assets/js/i18n.js?v=20261216d"></script>
 <script>
 let profile;
 const statusLabels = { pending: 'لم تبدأ', in_progress: 'جاري العمل', waiting_client: 'بانتظار ردك', completed: 'مكتملة ✓' };
@@ -110,9 +106,9 @@ async function init(){
   if(reqErr) throw new Error('فشل جلب الطلب: ' + reqErr.message);
 
   if(!requests || !requests.length){
-    area.innerHTML = `<div class="journey-empty">
-      <div class="je-icon">🧭</div>
-      <h2>ما عندك طلب تأسيس حالياً</h2>
+    area.innerHTML = `<div class="empty-state">
+      <div class="es-ic">🧭</div>
+      <h3>ما عندك طلب تأسيس حالياً</h3>
       <p>رحلة الطلب تظهر هنا تفصيلياً أول ما ترسل طلب تأسيس وتوافق على عرض من فريق إتقان.</p>
       <a class="btn gold" href="dashboard.html">ابدأ طلب التأسيس</a>
     </div>`;
@@ -123,9 +119,9 @@ async function init(){
   const acceptedOffer = offers && offers.find(o => o.status === 'accepted');
 
   if(!acceptedOffer){
-    area.innerHTML = `<div class="journey-empty">
-      <div class="je-icon">💰</div>
-      <h2>رحلتك تبدأ بعد اختيار العرض</h2>
+    area.innerHTML = `<div class="empty-state">
+      <div class="es-ic">💰</div>
+      <h3>رحلتك تبدأ بعد اختيار العرض</h3>
       <p>أرسلنا لك طلبك وبانتظار موافقتك على أحد العروض الواردة. بعد الموافقة، تظهر لك هنا كل مراحل التنفيذ أولاً بأول.</p>
       <a class="btn gold" href="offers.html">عرض العروض الواردة</a>
     </div>`;
@@ -145,9 +141,9 @@ async function loadStages(requestId, area, contractDurationDays){
   const { data: stages, error } = await supabase.from('request_stages').select('*').eq('request_id', requestId).order('stage_order');
   if(error){ area.innerHTML = `<p class="msg err">${esc(friendlyError(error))}</p>`; return; }
   if(!stages || !stages.length){
-    area.innerHTML = `<div class="journey-empty">
-      <div class="je-icon">⏳</div>
-      <h2>مراحل التنفيذ بتظهر هنا قريباً</h2>
+    area.innerHTML = `<div class="empty-state">
+      <div class="es-ic">⏳</div>
+      <h3>مراحل التنفيذ بتظهر هنا قريباً</h3>
       <p>فريق إتقان بيجهّز مراحل تنفيذ طلبك الآن، وبمجرد ما تبدأ راح تشوف كل خطوة وحالتها هنا أولاً بأول.</p>
     </div>`;
     return;
@@ -257,6 +253,6 @@ async function downloadDoc(filePath){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216c"></script>
+<script src="/assets/js/i18n-app.js?v=20261216d"></script>
 </body>
 </html>

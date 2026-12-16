@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="بوابة إتقان">
 
 <title>بوابة إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216c">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216d">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -96,8 +96,8 @@
   </div>
 </div>
 <script src="../assets/js/supabaseClient.js"></script>
-<script src="../assets/js/i18n.js?v=20261216c"></script>
-<script src="/assets/js/i18n-app.js?v=20261216c"></script>
+<script src="../assets/js/i18n.js?v=20261216d"></script>
+<script src="/assets/js/i18n-app.js?v=20261216d"></script>
 <script>
 const SRC = { store:['الدراسات والاستشارات','t-store'], mubtada:['التأسيس','t-mubtada'], simam:['التشغيل','t-simam'] };
 const ST = {
@@ -112,7 +112,12 @@ function draw(){
   const f = document.getElementById('flt').value;
   const list = items.filter(i => !f || i.src === f);
   const box = document.getElementById('reqs');
-  if(!list.length){ box.innerHTML = '<div class="empty">' + (f ? 'لا توجد طلبات في هذه الخدمة.' : 'لا توجد طلبات بعد. اختر خدمة من الأعلى لتبدأ.') + '</div>'; return; }
+  if(!list.length){
+    box.innerHTML = f
+      ? '<div class="empty-state"><div class="es-ic">🔍</div><h3>لا توجد طلبات في هذه الخدمة</h3><p>جرّب تصفية أخرى من القائمة أعلاه، أو ابدأ طلباً جديداً من إحدى الخدمات بالأعلى.</p></div>'
+      : '<div class="empty-state"><div class="es-ic">📋</div><h3>لا توجد طلبات بعد</h3><p>اختر إحدى خدمات إتقان بالأعلى (الدراسات، التأسيس، أو التشغيل) لتبدأ أول طلب لك.</p></div>';
+    return;
+  }
   box.innerHTML = '<table class="rq"><thead><tr><th>الخدمة</th><th>الطلب</th><th>الحالة</th><th>التاريخ</th><th></th></tr></thead><tbody>' +
     list.map(i => { const s = SRC[i.src] || ['',''], t = ST[i.status] || [i.status, ''];
       return '<tr><td data-l="الخدمة"><span class="tag ' + s[1] + '">' + s[0] + '</span></td><td data-l="الطلب">' + esc(i.title) + (i.ref ? ' <small style="color:var(--ink-faint)">' + esc(i.ref) + '</small>' : '') +

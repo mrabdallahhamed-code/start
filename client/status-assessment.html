@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>تقييم الوضع — مبتدأ من إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216c">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216d">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -51,15 +51,29 @@
       <div id="notifBellContainer"></div>
     </header>
     <main class="app-main">
-      <div class="app-main-inner mw-560">
-        <h1 class="page-title" id="pageTitle">تقييم الوضع</h1>
-        <p id="pageSub" style="font-size:13px;color:var(--ink-soft);margin-top:-8px;margin-bottom:16px;">أجب على سؤالين فقط، وسنجهّز لك عرض سعر التأسيس.</p>
-        <div class="card" id="formArea"></div>
-  <div class="card" style="margin-top:16px;background:#FFF8E8;border:1px solid #F0E0B0;">
-    <h3 style="margin-bottom:6px;font-size:15px;">📊 تحتاج دراسة جدوى قبل التأسيس؟</h3>
-    <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;line-height:1.8;">إتقان توفّر دراسات جدوى ودراسات متخصصة عبر متجرها الإلكتروني، لمساعدتك على اتخاذ قرار التأسيس بثقة قبل أن تمضي قدماً.</p>
-    <a href="https://store.itqanbs.sa/?src=mubtada" target="_blank" rel="noopener" class="btn ghost btn-sm m-0">تصفح متجر الدراسات ←</a>
-  </div>
+      <div class="app-main-inner">
+      <div class="guided-layout">
+        <div class="guided-context">
+          <div class="gc-icon">📋</div>
+          <div class="gc-step">الخطوة التالية في رحلتك</div>
+          <h2 id="pageTitle">تقييم الوضع</h2>
+          <p id="pageSub">أجب على سؤالين فقط، وسنجهّز لك عرض سعر التأسيس.</p>
+          <ul class="guided-points">
+            <li><span class="gp-dot">✓</span> سؤالان فقط — أقل من دقيقتين</li>
+            <li><span class="gp-dot">✓</span> يمكنك تعديل إجاباتك لاحقاً خلال ساعتين من التقديم</li>
+            <li><span class="gp-dot">✓</span> بعدها نجهّز لك عرض سعر مخصصاً للتأسيس</li>
+          </ul>
+          <div class="guided-track"><span class="done"></span><span class="done"></span><span class="now"></span></div>
+        </div>
+        <div>
+          <div class="card" id="formArea"></div>
+          <div class="card" style="margin-top:16px;background:#FFF8E8;border:1px solid #F0E0B0;">
+            <h3 style="margin-bottom:6px;font-size:15px;">📊 تحتاج دراسة جدوى قبل التأسيس؟</h3>
+            <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;line-height:1.8;">إتقان توفّر دراسات جدوى ودراسات متخصصة عبر متجرها الإلكتروني، لمساعدتك على اتخاذ قرار التأسيس بثقة قبل أن تمضي قدماً.</p>
+            <a href="https://store.itqanbs.sa/?src=mubtada" target="_blank" rel="noopener" class="btn ghost btn-sm m-0">تصفح متجر الدراسات ←</a>
+          </div>
+        </div>
+      </div>
       </div>
     </main>
   </div>
@@ -181,6 +195,6 @@ async function submit(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216c"></script>
+<script src="/assets/js/i18n-app.js?v=20261216d"></script>
 </body>
 </html>
