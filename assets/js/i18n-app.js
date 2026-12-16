@@ -135,7 +135,7 @@
 
     // ---------- لوحة العميل ----------
     'مرحباً بك،': 'Welcome,', 'هذه لوحتك الخاصة من فريق إتقان — تابع حالة ملفك وطلباتك من مكان واحد': 'Your personal dashboard from the Itqan team — follow your file and requests in one place',
-    'مرحباً': 'Hello', '👋 — هذه لوحتك الخاصة من فريق إتقان': '👋 — this is your personal dashboard from the Itqan team',
+    'مرحباً،': 'Hello,',
     // ---------- خطوتك التالية (لوحة العميل) — نسخة منقّحة ----------
     'دقيقتان من الأسئلة تكفي لنحدد مسار التأسيس الأنسب لحالتك بدقة.': 'Two minutes of questions are enough for us to pinpoint the right incorporation path for your case.',
     'سؤالان مباشران، ثم يجهّز لك فريق إتقان عرض سعر تأسيس مخصصاً.': 'Two direct questions, then the Itqan team prepares a custom incorporation quote for you.',

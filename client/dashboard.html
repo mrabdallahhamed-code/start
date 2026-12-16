@@ -15,13 +15,16 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>لوحة العميل — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216f">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216g">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   body{background:var(--paper);}
-  .hero-greeting{font-size:13.5px; color:var(--ink-soft); margin-bottom:14px;}
-  .hero-greeting b{color:var(--ink);font-weight:700;}
+  .dash-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:18px; flex-wrap:wrap;}
+  .dash-head h1.page-title{margin:0;}
+  @media(max-width:480px){.dash-head{flex-direction:column; align-items:flex-start; gap:4px;}}
+  .dash-head .hero-greeting{font-size:13px; color:var(--ink-soft); margin:0;}
+  .dash-head .hero-greeting b{color:var(--ink);font-weight:700;}
 
   /* ---------- بطاقة الرحلة الموحّدة: الخطوة التالية + شريط المراحل في جسم واحد بدل بطاقتين منفصلتين ---------- */
   .journey-card{border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow); margin-bottom:24px;}
@@ -101,7 +104,10 @@
       <div class="app-main-inner">
 
         <div id="mainContent">
-          <p class="hero-greeting">مرحباً <b id="uname">...</b> 👋 — هذه لوحتك الخاصة من فريق إتقان</p>
+          <div class="dash-head">
+            <h1 class="page-title">نظرة عامة</h1>
+            <p class="hero-greeting">مرحباً، <b id="uname">...</b></p>
+          </div>
 
           <div class="journey-card">
             <div class="next-step" id="nextStep" style="display:none;"></div>
@@ -130,7 +136,7 @@
 </div>
 
 <script src="../assets/js/supabaseClient.js"></script>
-<script src="../assets/js/i18n.js?v=20261216f"></script>
+<script src="../assets/js/i18n.js?v=20261216g"></script>
 <script>
 let profile, clientRow;
 
@@ -318,6 +324,6 @@ async function loadRecentMsgs(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216f"></script>
+<script src="/assets/js/i18n-app.js?v=20261216g"></script>
 </body>
 </html>
