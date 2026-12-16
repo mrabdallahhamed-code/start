@@ -15,16 +15,11 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>لوحة العميل — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216i">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216j">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   body{background:var(--paper);}
-  .dash-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:18px; flex-wrap:wrap;}
-  .dash-head h1.page-title{margin:0;}
-  @media(max-width:480px){.dash-head{flex-direction:column; align-items:flex-start; gap:4px;}}
-  .dash-head .hero-greeting{font-size:13px; color:var(--ink-soft); margin:0;}
-  .dash-head .hero-greeting b{color:var(--ink);font-weight:700;}
 
   /* ---------- بطاقة الرحلة الموحّدة: الخطوة التالية + شريط المراحل في جسم واحد بدل بطاقتين منفصلتين ---------- */
   .journey-card{border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow); margin-bottom:24px;}
@@ -104,10 +99,7 @@
       <div class="app-main-inner">
 
         <div id="mainContent">
-          <div class="dash-head">
-            <h1 class="page-title">نظرة عامة</h1>
-            <p class="hero-greeting">مرحباً، <b id="uname">...</b></p>
-          </div>
+          <h1 class="page-title">نظرة عامة</h1>
 
           <div class="journey-card">
             <div class="next-step" id="nextStep" style="display:none;"></div>
@@ -136,7 +128,7 @@
 </div>
 
 <script src="../assets/js/supabaseClient.js"></script>
-<script src="../assets/js/i18n.js?v=20261216i"></script>
+<script src="../assets/js/i18n.js?v=20261216j"></script>
 <script>
 let profile, clientRow;
 
@@ -167,7 +159,6 @@ async function init(){
 
 async function showMainContent(){
   document.getElementById('mainContent').style.display = 'block';
-  document.getElementById('uname').textContent = profile.full_name;
 
   const { data: allRequests } = await supabase.from('service_requests').select('id, status, created_at').eq('client_id', profile.id).order('created_at', {ascending:false});
   const requests = allRequests || [];
@@ -324,6 +315,7 @@ async function loadRecentMsgs(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216i"></script>
+<script src="/assets/js/i18n-app.js?v=20261216j"></script>
+<script src="/assets/js/icons.js?v=20261216j"></script>
 </body>
 </html>

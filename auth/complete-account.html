@@ -12,11 +12,11 @@
 <meta name="theme-color" content="#2E7D5B">
 <link rel="icon" type="image/png" href="/assets/icons/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216i">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216j">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/config.js"></script>
-<script src="../assets/js/i18n.js?v=20261216i"></script>
+<script src="../assets/js/i18n.js?v=20261216j"></script>
 <script src="../assets/js/supabaseClient.js"></script>
 <script src="/assets/js/auth-common.js"></script>
 <style>
@@ -25,12 +25,17 @@
   .consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;line-height:1.7;}
   .consent input{width:auto;margin-top:5px;}
   .pw-hint{font-size:12px;color:var(--ink-soft);margin-top:6px;}
+  .ca-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg, var(--green-tint) 0%, var(--gold-soft) 100%);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:var(--shadow-sm);}
+  .ca-icon svg{width:26px;height:26px;stroke:var(--green-dark);}
+  .ca-switch{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--ink-soft);margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft);}
+  .ca-switch a{font-weight:700;}
 </style>
 <script src="/assets/js/analytics.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="brand"><span class="brand-name">مبتدأ <small>من إتقان</small></span></div><button id="langToggleBtn" onclick="toggleLang()">EN</button></header>
+<header class="top"><div class="brand"><img src="../assets/images/mubtada-mark.png" alt="مبتدأ من إتقان" width="30" height="32" class="brand-mark"><span class="brand-name">مبتدأ <small>من إتقان</small></span></div><button id="langToggleBtn" onclick="toggleLang()">EN</button></header>
 <main class="mw-480">
+  <div class="ca-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path><path d="M19 15a2 2 0 0 0 .4 1.1l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a2 2 0 0 0-2.2-.4 2 2 0 0 0-1.2 1.8V21a2 2 0 1 1-4 0v-.2a2 2 0 0 0-1.3-1.8 2 2 0 0 0-2.2.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A2 2 0 0 0 3 14.9V15a2 2 0 1 1 0-4v-.2a2 2 0 0 0-.4-1.1l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a2 2 0 0 0 2.2.4H8a2 2 0 0 0 1.2-1.8V5a2 2 0 1 1 4 0v.2a2 2 0 0 0 1.2 1.8 2 2 0 0 0 2.2-.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a2 2 0 0 0-.4 2.1v.1a2 2 0 0 0 1.8 1.2H21a2 2 0 1 1 0 4h-.2a2 2 0 0 0-1.8 1.2Z"></path></svg></div>
   <h1 class="page-title txt-center">إكمال الحساب</h1>
   <p class="txt-soft-lg txt-center mb-12">أضف بريدك الإلكتروني وكلمة مرور. كل بياناتك وطلباتك الحالية تبقى كما هي، وستتمكن من الدخول من أي جهاز.</p>
   <div class="card">
@@ -46,10 +51,10 @@
       <p class="pw-hint">10 أحرف على الأقل، وتشمل حرفاً كبيراً وصغيراً ورقماً ورمزاً.</p>
       <button class="btn gold" type="submit" id="caBtn">حفظ وإكمال الحساب</button>
       <div id="msg" role="alert"></div>
+      <p class="ca-switch">لديك حساب مسجّل بالفعل؟ <a href="#" id="loginLink">سجّل الدخول</a></p>
     </form>
   </div>
-  <p class="foot-note" id="loginLinkWrap" style="display:none;">لديك حساب مسجّل بهذا البريد؟ <a href="#" id="loginLink">سجّل الدخول</a></p>
-  <p class="foot-note"><a href="#" id="backLink">← رجوع بدون إكمال الحساب الآن</a></p>
+  <p class="foot-note"><a href="#" id="backLink">تخطّي الآن، وأكمل الحساب لاحقاً ←</a></p>
 </main>
 <script>
 const params = new URLSearchParams(location.search);
@@ -78,7 +83,6 @@ document.getElementById('caForm').addEventListener('submit', async (e) => {
       btn.disabled = false;
       const isDup = /already|registered|exists/i.test(e1.message||'');
       showMsg('msg','err', isDup ? L('هذا البريد مسجّل مسبقاً — سجّل الدخول به بدلاً من ذلك.','This email is already registered — sign in with it instead.') : L('تعذّر حفظ البريد. حاول لاحقاً.','Could not save the email. Try later.'));
-      if(isDup) document.getElementById('loginLinkWrap').style.display = 'block';
       return;
     }
   }
@@ -94,6 +98,6 @@ document.getElementById('caForm').addEventListener('submit', async (e) => {
   setTimeout(() => window.location.replace(next), 900);
 });
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216i"></script>
+<script src="/assets/js/i18n-app.js?v=20261216j"></script>
 </body>
 </html>
