@@ -15,27 +15,57 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>طلب عروض — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216h">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261216i">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="brand"><img src="../assets/images/mubtada-mark.png" alt="مبتدأ من إتقان" width="34" height="36" class="brand-mark"><span class="brand-name">مبتدأ <small>من إتقان</small></span></div></header>
-<main class="mw-560">
-  <h1 class="page-title" id="pageTitle">أخبرنا أكثر عن طلبك</h1>
-  <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:20px;" id="pageSub">
-    هذه الأسئلة تساعد فريق إتقان على تقديم عرض دقيق لحالتك — لا حاجة لرفع أي مستندات الآن.
-  </p>
-  <div class="card" id="formArea">
-    <p style="text-align:center;color:var(--ink-soft);">جارٍ التحميل...</p>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><img src="../assets/images/mubtada-mark.png" alt="مبتدأ من إتقان" width="34" height="36" class="brand-mark"><span class="brand-name">مبتدأ <small>من إتقان</small></span></div>
+    <nav>
+      <a href="dashboard.html" class="side-link"><span class="ic">🏠</span> نظرة عامة</a>
+      <a href="assessment.html" class="side-link"><span class="ic">🧭</span> بوصلة الجاهزية</a>
+      <div class="side-group-label">الطلبات</div>
+      <a href="requests.html" class="side-link sub active"><span class="ic">🏢</span> طلبات التأسيس</a>
+      <a href="post-incorp.html" class="side-link sub"><span class="ic">🗂️</span> طلبات بعد التأسيس</a>
+      <a href="journey.html" class="side-link sub"><span class="ic">🛤️</span> رحلة الطلب</a>
+      <a href="offers.html" class="side-link sub"><span class="ic">💰</span> العروض</a>
+      <a href="profile.html" class="side-link"><span class="ic">👤</span> بياناتي</a>
+      <a href="messages.html" class="side-link"><span class="ic">💬</span> الرسائل</a>
+      <a href="files.html" class="side-link"><span class="ic">📁</span> ملفاتي</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn ghost w-full-flush" onclick="signOut()">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <div class="app-col">
+    <header class="app-topbar">
+      <a class="topbar-btn" href="https://wa.me/966569051686" target="_blank" title="تواصل معنا">💬</a>
+      <button class="topbar-btn" id="langToggleBtn" onclick="toggleLang()">EN</button>
+      <div id="notifBellContainer"></div>
+    </header>
+    <main class="app-main">
+      <div class="app-main-inner mw-560">
+        <p class="foot-note" style="margin:0 0 14px;"><a href="requests.html">← رجوع لطلبات التأسيس</a></p>
+        <h1 class="page-title" id="pageTitle">أخبرنا أكثر عن طلبك</h1>
+        <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:20px;" id="pageSub">
+          هذه الأسئلة تساعد فريق إتقان على تقديم عرض دقيق لحالتك — لا حاجة لرفع أي مستندات الآن.
+        </p>
+        <div class="card" id="formArea">
+          <p style="text-align:center;color:var(--ink-soft);">جارٍ التحميل...</p>
+        </div>
+        <div class="card" style="margin-top:16px;background:#FFF8E8;border:1px solid #F0E0B0;">
+          <h3 style="margin-bottom:6px;font-size:15px;">📊 تحتاج دراسة جدوى قبل التأسيس؟</h3>
+          <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;line-height:1.8;">إتقان توفّر دراسات جدوى ودراسات متخصصة عبر متجرها الإلكتروني، لمساعدتك على اتخاذ قرار التأسيس بثقة قبل أن تمضي قدماً.</p>
+          <a href="https://store.itqanbs.sa/?src=mubtada" target="_blank" rel="noopener" class="btn ghost btn-sm m-0">تصفح متجر الدراسات ←</a>
+        </div>
+      </div>
+    </main>
   </div>
-  <div class="card" style="margin-top:16px;background:#FFF8E8;border:1px solid #F0E0B0;">
-    <h3 style="margin-bottom:6px;font-size:15px;">📊 تحتاج دراسة جدوى قبل التأسيس؟</h3>
-    <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;line-height:1.8;">إتقان توفّر دراسات جدوى ودراسات متخصصة عبر متجرها الإلكتروني، لمساعدتك على اتخاذ قرار التأسيس بثقة قبل أن تمضي قدماً.</p>
-    <a href="https://store.itqanbs.sa/?src=mubtada" target="_blank" rel="noopener" class="btn ghost btn-sm m-0">تصفح متجر الدراسات ←</a>
-  </div>
-</main>
+</div>
 
 <script src="../assets/js/supabaseClient.js"></script>
 <script src="/assets/js/stepper.js"></script>
@@ -215,7 +245,7 @@ async function submitReady(){
 // ---------- استبيان العميل غير الجاهز (سنوفر له شركة عبر الاستحواذ) ----------
 function notReadyFormHtml(){
   return `
-    <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px;">بما إن ملفك لسا غير جاهز، هذي الأسئلة تساعدنا نوجّهك لعرض متخصص بالاستحواذ على شركة مناسبة لك.</p>
+    <p style="font-size:13px;color:var(--ink-soft);margin-bottom:14px;">بما أن ملفك غير جاهز بعد، تساعدنا هذه الأسئلة على توجيهك لعرض متخصص بالاستحواذ على شركة مناسبة لك.</p>
 
     <label>ما نوع النشاط المطلوب؟</label>
     <select id="nr_activity_type">
@@ -281,6 +311,6 @@ async function submitNotReady(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261216h"></script>
+<script src="/assets/js/i18n-app.js?v=20261216i"></script>
 </body>
 </html>

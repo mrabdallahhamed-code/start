@@ -7,6 +7,9 @@
 // ============================================================
 (function(){
   const EN = {
+    // ---------- روابط رجوع (طلب العروض وما شابه) ----------
+    '← رجوع لطلبات التأسيس': '← Back to incorporation requests',
+
     // ---------- اللوحة التوضيحية (بوصلة الجاهزية / تقييم الوضع) ----------
     'الخطوة التالية في رحلتك': 'The next step in your journey',
     'لا توجد إجابات خاطئة — فقط أخبرنا بوضعك الحالي': 'There are no wrong answers — just tell us your current situation',
@@ -247,7 +250,7 @@
     'مقيم داخل المملكة': 'Resident inside the Kingdom', 'مقيم خارج المملكة': 'Resident outside the Kingdom',
     'هل يملك المدير العام بالشركة الأم صلاحيات تأسيس شركة بالخارج؟': 'Does the general manager of the parent company have authority to set up a company abroad?',
     'الرجاء تعبئة الحقول الأساسية على الأقل': 'Please fill in at least the main fields', 'الرجاء تعبئة كل الحقول': 'Please fill in all fields',
-    'بما إن ملفك لسا غير جاهز، هذي الأسئلة تساعدنا نوجّهك لعرض متخصص بالاستحواذ على شركة مناسبة لك.': 'Since your file is not ready yet, these questions help us direct you to a specialised offer to acquire a suitable company.',
+    'بما أن ملفك غير جاهز بعد، تساعدنا هذه الأسئلة على توجيهك لعرض متخصص بالاستحواذ على شركة مناسبة لك.': 'Since your file is not ready yet, these questions help us direct you to a specialised offer to acquire a suitable company.',
     'ما جنسية المنشأة المطلوب الاستحواذ عليها؟': 'What is the nationality of the company you want to acquire?', 'مثال: الإمارات، مصر، بريطانيا...': 'e.g. UAE, Egypt, UK...',
     'هل ترغب أن يكون لديك شركاء أم ملكية كاملة 100%؟': 'Do you want partners or 100% full ownership?', 'ملكية كاملة 100%': '100% full ownership', 'وجود شركاء': 'With partners',
     'هل أنت مقيم بالمملكة أم خارجها؟': 'Are you resident in the Kingdom or outside it?', 'اختر...': 'Choose...',
