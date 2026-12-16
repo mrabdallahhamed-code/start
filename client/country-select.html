@@ -26,14 +26,22 @@
   .country-flag{font-size:34px;margin-bottom:8px;}
   .country-name{font-weight:700;font-size:15px;color:var(--ink);}
   .country-note{font-size:11.5px;color:var(--ink-soft);margin-top:4px;}
+  .onb-head{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:6px;}
+  .onb-icon{margin-bottom:0;}
+  .onb-track{max-width:220px;margin:18px auto 0;}
 </style>
 <script src="/assets/js/analytics.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="brand"><span class="brand-name">مبتدأ <small>من إتقان</small></span></div></header>
 <main class="mw-560">
+  <div class="onb-head">
+    <div class="gc-icon onb-icon">🌍</div>
+    <div class="gc-step">الخطوة 1 من 2</div>
+  </div>
   <h1 class="page-title txt-center">في أي دولة ترغب بتأسيس شركتك؟</h1>
   <p style="font-size:13.5px;color:var(--ink-soft);text-align:center;margin-top:6px;">يمكنك تغيير هذا الاختيار لاحقاً من صفحة «بياناتي».</p>
+  <div class="guided-track onb-track"><span class="now"></span><span></span></div>
   <div class="country-grid" id="grid"></div>
   <div id="msg" role="alert" class="mt-14"></div>
   <p class="foot-note"><a href="#" id="logout">تسجيل الخروج</a></p>
