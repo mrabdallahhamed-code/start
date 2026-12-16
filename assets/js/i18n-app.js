@@ -136,6 +136,18 @@
     // ---------- لوحة العميل ----------
     'مرحباً بك،': 'Welcome,', 'هذه لوحتك الخاصة من فريق إتقان — تابع حالة ملفك وطلباتك من مكان واحد': 'Your personal dashboard from the Itqan team — follow your file and requests in one place',
     'مرحباً': 'Hello', '👋 — هذه لوحتك الخاصة من فريق إتقان': '👋 — this is your personal dashboard from the Itqan team',
+    // ---------- خطوتك التالية (لوحة العميل) — نسخة منقّحة ----------
+    'دقيقتان من الأسئلة تكفي لنحدد مسار التأسيس الأنسب لحالتك بدقة.': 'Two minutes of questions are enough for us to pinpoint the right incorporation path for your case.',
+    'سؤالان مباشران، ثم يجهّز لك فريق إتقان عرض سعر تأسيس مخصصاً.': 'Two direct questions, then the Itqan team prepares a custom incorporation quote for you.',
+    'بضعة أسئلة عن نشاطك التجاري تكفي ليجهّز لك فريق إتقان عرضاً دقيقاً.': 'A few questions about your business activity are enough for the Itqan team to prepare an accurate quote.',
+    'فريق إتقان يراجع طلبك الآن': 'The Itqan team is reviewing your request now',
+    'لا إجراء مطلوب منك حالياً — سنرسل إشعاراً فور جهوزية عرضك، عادةً خلال يومي عمل.': 'No action is needed from you right now — we’ll notify you as soon as your quote is ready, usually within two business days.',
+    'راجع تفاصيل العرض والسعر، وإن ناسبك اعتمده ووقّعه إلكترونياً في دقائق.': 'Review the offer details and price, and if it suits you, accept and sign it electronically in minutes.',
+    'فريق إتقان بحاجة لردّك': 'The Itqan team needs your response',
+    'عقدك جاهز للتوقيع': 'Your contract is ready to sign',
+    'راجع بنود العقد ووقّعه إلكترونياً لنبدأ تنفيذ إجراءات التأسيس فوراً.': 'Review the contract terms and sign it electronically so we can start the incorporation procedures right away.',
+    'بعد السداد، اضغط «أبلغنا بالسداد» في صفحة العروض ليؤكد فريق إتقان الاستلام.': 'After payment, click "Let us know you’ve paid" on the offers page so the Itqan team can confirm receipt.',
+    'فريق إتقان يعمل على إجراءات تأسيس شركتك رسمياً. تابع كل مرحلة أولاً بأول.': 'The Itqan team is officially processing your company’s incorporation. Follow every stage step by step.',
     'مرحلتك الحالية': 'Current stage', 'عدد الطلبات': 'Requests', 'عدد العروض': 'Offers', 'يوم منذ بداية الطلب': 'days since the request started',
     '💬 آخر رسائل من فريق إتقان': '💬 Latest messages from the Itqan team', 'فتح كل الرسائل والرد': 'Open all messages and reply',
     'بانتظار طلب تأسيس': 'Awaiting an incorporation request', 'قبل التقييم': 'Before assessment', 'بانتظار عروض': 'Awaiting offers', 'بانتظار طلب عروض': 'Awaiting a quote request',
