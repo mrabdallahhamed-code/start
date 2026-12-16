@@ -1,5 +1,11 @@
 // العنوان الرسمي للبوابة: portal.itqanbs.sa — من يفتح العنوان القديم يُحوَّل إليه بنفس الصفحة
 if(location.hostname === 'start.itqanbs.sa'){ location.replace('https://portal.itqanbs.sa' + location.pathname + location.search + location.hash); }
+// المسار بصيغته الكاملة (.html) حتى مع الروابط النظيفة في شريط العنوان
+function pagePath(){
+  let p = location.pathname;
+  if(p.endsWith('/')) p += 'index';
+  return /\.[a-z0-9]+$/i.test(p.split('/').pop()) ? p : p + '.html';
+}
 // ============================================================
 // عميل Supabase + طبقة الأمان المشتركة — مبتدأ من إتقان
 // ملاحظة: مفتاح anon (publishable) علني بطبيعته؛ الحماية الفعلية في قاعدة البيانات (RLS + دوال RPC).
@@ -144,7 +150,7 @@ window.__clientMeta = null;
 async function enforceCountryGate(profile){
   const { data: clientRow } = await supabase.from('clients').select('country, incorporation_path').eq('id', profile.id).maybeSingle();
   window.__clientMeta = clientRow || {};
-  const path = location.pathname;
+  const path = pagePath();
   const exempt = COUNTRY_GATE_EXEMPT.some(p => path.endsWith(p));
   if(exempt){ adaptSidebarForPath(window.__clientMeta.incorporation_path); return true; }
   if(!window.__clientMeta.country){ window.location.replace('/client/country-select.html'); return false; }
@@ -170,7 +176,7 @@ function adaptSidebarForPath(path){
 // الضيف يستخدم المنصة كاملة، لكن قبول العروض والتوقيع على العقود يتطلب إكمال الحساب (بريد + كلمة مرور)
 function showGuestBanner(){
   if(document.getElementById('guestBanner')) return;
-  if(location.pathname.endsWith('/auth/complete-account.html')) return;
+  if(pagePath().endsWith('/auth/complete-account.html')) return;
   const b = document.createElement('div');
   b.id = 'guestBanner'; b.className = 'guest-banner';
   b.innerHTML = '<span>👋 أنت تستخدم المنصة كضيف. أكمل حسابك ببريدك وكلمة مرور حتى لا تفقد بياناتك وتتمكن من الدخول من أي جهاز.</span>' +
@@ -190,7 +196,7 @@ async function requireFullAccount(){
 // رابط «بوابة إتقان» أعلى القائمة الجانبية في كل صفحات العميل
 function addPortalLink(){
   const nav = document.querySelector('.sidebar nav');
-  if(!nav || nav.querySelector('[data-portal]') || location.pathname.endsWith('/portal.html')) return;
+  if(!nav || nav.querySelector('[data-portal]') || pagePath().endsWith('/portal.html')) return;
   const a = document.createElement('a');
   a.href = '/client/portal.html'; a.className = 'side-link'; a.setAttribute('data-portal', '1');
   a.innerHTML = '<span class="ic">⬅️</span> بوابة إتقان';
@@ -199,7 +205,7 @@ function addPortalLink(){
 
 function addBottomNav(){
   if(document.getElementById('bottomNav') || !document.querySelector('.sidebar')) return;
-  const here = location.pathname.split('/').pop();
+  const here = pagePath().split('/').pop();
   const items = [
     { href: 'portal.html', ic: '🏠', t: 'البوابة', match: ['portal.html'] },
     { href: 'dashboard.html', ic: '🏢', t: 'التأسيس', match: ['dashboard.html', 'journey.html', 'requests.html', 'offers.html', 'request-offers.html', 'post-incorp.html'] },

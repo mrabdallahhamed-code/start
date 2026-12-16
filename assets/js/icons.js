@@ -7,6 +7,25 @@
 // لا يمس: حقول الإدخال، ورسائل المستخدمين (عنصر عليه data-no-icons).
 // ============================================================
 (function(){
+  // ---------- روابط نظيفة بدون .html في شريط العنوان ----------
+  try{
+    const p = location.pathname;
+    if(/\.html$/.test(p)){
+      const clean = p.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+      history.replaceState(history.state, '', clean + location.search + location.hash);
+    }
+  }catch(e){}
+  function cleanLinks(root){
+    if(!root || !root.querySelectorAll) return;
+    const list = root.tagName === 'A' ? [root] : root.querySelectorAll('a[href]');
+    list.forEach(a => {
+      const h = a.getAttribute('href');
+      if(!h || /^(https?:|mailto:|tel:|#|javascript:)/i.test(h) && !h.startsWith(location.origin)) return;
+      const m = h.match(/^([^?#]*?)(\/index)?\.html([?#].*)?$/);
+      if(m) a.setAttribute('href', (m[1] + (m[2] ? '/' : '')) + (m[3] || ''));
+    });
+  }
+  window.__itqanCleanLinks = cleanLinks;
   // أيقونات Lucide (رخصة ISC) — مجموعة احترافية موحّدة
   const P = {
     'home':'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
@@ -107,6 +126,7 @@
   }
   function walk(root){
     if(!root) return;
+    if(root.nodeType === 1) cleanLinks(root);
     if(root.nodeType === 3){ processText(root); return; }
     if(root.nodeType !== 1 || skip(root)) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
