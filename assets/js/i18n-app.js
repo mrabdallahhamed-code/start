@@ -135,6 +135,7 @@
 
     // ---------- لوحة العميل ----------
     'مرحباً بك،': 'Welcome,', 'هذه لوحتك الخاصة من فريق إتقان — تابع حالة ملفك وطلباتك من مكان واحد': 'Your personal dashboard from the Itqan team — follow your file and requests in one place',
+    'مرحباً': 'Hello', '👋 — هذه لوحتك الخاصة من فريق إتقان': '👋 — this is your personal dashboard from the Itqan team',
     'مرحلتك الحالية': 'Current stage', 'عدد الطلبات': 'Requests', 'عدد العروض': 'Offers', 'يوم منذ بداية الطلب': 'days since the request started',
     '💬 آخر رسائل من فريق إتقان': '💬 Latest messages from the Itqan team', 'فتح كل الرسائل والرد': 'Open all messages and reply',
     'بانتظار طلب تأسيس': 'Awaiting an incorporation request', 'قبل التقييم': 'Before assessment', 'بانتظار عروض': 'Awaiting offers', 'بانتظار طلب عروض': 'Awaiting a quote request',
