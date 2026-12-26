@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>لوحة العميل — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261226c">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261226d">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -96,56 +96,56 @@
       <div class="app-main-inner">
 
         <div id="mainContent">
-          <h1 class="page-title">نظرة عامة</h1>
-
-          <div class="journey-card">
-            <div class="next-step" id="nextStep" style="display:none;"></div>
-            <div class="card progress-card" id="progressCard" style="display:none;"></div>
-          </div>
-
-          <div class="stats-row" id="statsRow" style="display:none;">
-            <div class="stat-box"><div class="n small" id="statStage">—</div><div class="l">مرحلتك الحالية</div></div>
-            <div class="stat-box"><div class="n" id="statRequests">0</div><div class="l">عدد الطلبات</div></div>
-            <div class="stat-box"><div class="n" id="statOffers">0</div><div class="l">عدد العروض</div></div>
-            <div class="stat-box"><div class="n" id="statDays">0</div><div class="l">يوم منذ بداية الطلب</div></div>
-          </div>
-
-          <div class="card" id="postIncorpCta" style="display:none;background:var(--green-tint);"></div>
-
-          <div class="page-grid">
-          <div class="page-main">
-          <div class="card">
-            <h3 class="mb-12">💬 آخر رسائل من فريق إتقان</h3>
-            <div id="recentMsgs" data-no-icons><p class="txt-soft">جارٍ التحميل...</p></div>
-            <a href="messages.html" class="btn ghost" style="margin-top:12px;padding:8px 16px;font-size:12.5px;">فتح كل الرسائل والرد</a>
-          </div>
-          </div>
-          <aside class="page-aside">
-            <div class="aside-card">
-              <h3>⚡ وصول سريع</h3>
-              <div class="quick-links">
-                <a href="offers.html"><span class="ql-ic">💰</span>العروض</a>
-                <a href="journey.html"><span class="ql-ic">🛤️</span>متابعة التنفيذ</a>
-                <a href="files.html"><span class="ql-ic">📁</span>ملفاتي</a>
-                <a href="profile.html"><span class="ql-ic">👤</span>بياناتي</a>
+          <h1 class="page-title sr-only">نظرة عامة</h1>
+          <section class="cc-hero" id="ccHero" aria-live="polite">
+            <div class="cc-hero-text">
+              <div class="cc-hello"><span>مرحباً</span> <span id="ccName" data-no-i18n></span></div>
+              <div class="cc-kicker">خطوتك التالية</div>
+              <h2 id="ccHeadline">جارٍ تجهيز لوحتك…</h2>
+              <p id="ccSub"></p>
+              <div class="cc-actions">
+                <a id="ccCta" class="btn gold" href="#" style="display:none;"></a>
+                <a href="messages.html" class="btn cc-glass">راسل فريق إتقان</a>
+              </div>
+              <div class="cc-chips" id="ccChips"></div>
+            </div>
+            <div class="cc-ring" id="ccRing" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><defs><linearGradient id="ccg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset=".5" stop-color="#2DD4BF"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs>
+                <circle cx="60" cy="60" r="52" class="cc-ring-bg"/><circle cx="60" cy="60" r="52" class="cc-ring-fg" id="ccRingFg"/></svg>
+              <div class="cc-ring-val"><strong id="ccPct">0%</strong><span>من رحلة التأسيس</span></div>
+            </div>
+          </section>
+          <div class="card" id="postIncorpCta" style="display:none;"></div>
+          <div class="cc-grid">
+            <div class="cc-main">
+              <div class="card cc-journey">
+                <div class="cc-card-head"><h3>رحلتك خطوة بخطوة</h3><a href="journey.html" class="cc-link">التفاصيل الكاملة</a></div>
+                <ol class="cc-timeline" id="ccTimeline"></ol>
+              </div>
+              <div class="card">
+                <div class="cc-card-head"><h3>آخر رسائل فريق إتقان</h3><a href="messages.html" class="cc-link">كل الرسائل</a></div>
+                <div id="recentMsgs" data-no-icons><p class="txt-soft">جارٍ التحميل...</p></div>
               </div>
             </div>
-            <div class="aside-card help">
-              <h3>💬 فريق إتقان معك</h3>
-              <p>عندك سؤال عن الإجراءات أو المستندات أو العرض؟ فريقنا يتابع طلبك ويرد عليك هنا أو عبر واتساب.</p>
-              <a href="https://wa.me/966569051686" target="_blank" rel="noopener" class="btn gold">تواصل عبر واتساب</a>
-            </div>
-          </aside>
+            <aside class="cc-side">
+              <div class="card cc-offer" id="ccOffer"></div>
+              <div class="card cc-docs" id="ccDocs"></div>
+              <div class="aside-card help">
+                <h3>فريق إتقان معك</h3>
+                <p>مستشار مخصص يتابع طلبك ويرد على أسئلتك عن الإجراءات والمستندات والعرض.</p>
+                <a href="messages.html" class="btn gold">راسل الفريق</a>
+                <a href="https://wa.me/966569051686" target="_blank" rel="noopener" class="btn ghost">واتساب</a>
+              </div>
+            </aside>
           </div>
         </div>
-
       </div>
     </main>
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261226c"></script>
-<script src="../assets/js/i18n.js?v=20261226c"></script>
+<script src="../assets/js/supabaseClient.js?v=20261226d"></script>
+<script src="../assets/js/i18n.js?v=20261226d"></script>
 <script>
 let profile, clientRow;
 
@@ -176,77 +176,77 @@ async function init(){
 
 async function showMainContent(){
   document.getElementById('mainContent').style.display = 'block';
-
+  const first = (profile.full_name || '').trim().split(/\s+/)[0] || '';
+  document.getElementById('ccName').textContent = first;
   const { data: allRequests } = await supabase.from('service_requests').select('id, status, created_at').eq('client_id', profile.id).order('created_at', {ascending:false});
   const requests = allRequests || [];
   const latestRequest = requests[0] || null;
-  document.getElementById('statRequests').textContent = requests.length;
-  // لا نعرض صف الأرقام قبل وجود طلب فعلي — عرض "0" على عميل جديد يوحي بعطل لا بلوحة فارغة طبيعياً
-  if(latestRequest) document.getElementById('statsRow').style.display = 'grid';
-
-  let totalOffers = 0, hasAccepted = false;
-  if(requests.length){
-    const { data: offers } = await supabase.from('offers').select('id, status, request_id').in('request_id', requests.map(r => r.id));
-    totalOffers = offers ? offers.length : 0;
-    hasAccepted = offers ? offers.some(o => o.status === 'accepted') : false;
+  let offers = [], totalOffers = 0, hasAccepted = false;
+  if(latestRequest){
+    const { data } = await supabase.from('offers').select('id, status, request_id, price, duration_days').in('request_id', requests.map(r => r.id));
+    offers = data || [];
+    totalOffers = offers.length;
+    hasAccepted = offers.some(o => o.status === 'accepted');
   }
-  document.getElementById('statOffers').textContent = totalOffers;
-
-  // مرحلة العميل الحالية (مسار الاستثمار الأجنبي يمر بتقييم الجاهزية أولاً، والمسار السعودي يبدأ مباشرة بطلب التأسيس)
   const isSaudiPath = clientRow?.incorporation_path === 'saudi_national';
   let stageText = isSaudiPath ? 'بانتظار طلب تأسيس' : 'قبل التقييم';
-  if(isSaudiPath){
-    if(!latestRequest) stageText = 'بانتظار طلب تأسيس';
-    else if(latestRequest.status === 'pending_admin_review') stageText = 'قيد المراجعة';
-    else if(latestRequest.status === 'open' && !hasAccepted) stageText = totalOffers ? 'وصلك عرض' : 'بانتظار عروض';
-    else if(hasAccepted && latestRequest.status !== 'completed') stageText = 'قيد التنفيذ';
-    else if(latestRequest.status === 'completed') stageText = 'مكتمل ✓';
-  } else {
-    if(!clientRow?.assessment_completed_at) stageText = 'قبل التقييم';
-    else if(!latestRequest) stageText = 'بانتظار طلب عروض';
-    else if(latestRequest.status === 'pending_admin_review') stageText = 'قيد المراجعة';
-    else if(latestRequest.status === 'open' && !hasAccepted) stageText = totalOffers ? 'وصلك عرض' : 'بانتظار عروض';
-    else if(hasAccepted && latestRequest.status !== 'completed') stageText = 'قيد التنفيذ';
-    else if(latestRequest.status === 'completed') stageText = 'مكتمل ✓';
-  }
-  document.getElementById('statStage').textContent = stageText;
-
-  // تأسيسك اكتمل؟ نوجّهك مباشرة لخدمات ما بعد التأسيس (الموارد البشرية، المحاسبة، التسويق...)، ثم إلى صمام من إتقان بعد قبول عرضها
+  if(!isSaudiPath && !clientRow?.assessment_completed_at) stageText = 'قبل التقييم';
+  else if(!latestRequest) stageText = isSaudiPath ? 'بانتظار طلب تأسيس' : 'بانتظار طلب عروض';
+  else if(latestRequest.status === 'pending_admin_review') stageText = 'قيد المراجعة';
+  else if(latestRequest.status === 'completed') stageText = 'مكتمل ✓';
+  else if(hasAccepted) stageText = 'قيد التنفيذ';
+  else if(latestRequest.status === 'open') stageText = totalOffers ? 'وصلك عرض' : 'بانتظار عروض';
+  // شرائح معلومات سريعة داخل الواجهة
+  const startDate = latestRequest ? new Date(latestRequest.created_at) : new Date(profile.created_at || Date.now());
+  const days = Math.max(0, Math.floor((Date.now() - startDate.getTime()) / 864e5));
+  const chips = [['المرحلة', stageText]];
+  if(latestRequest) chips.push(['منذ البدء', days === 0 ? 'اليوم' : fmtDays(days)]);
+  chips.push(['المسار', isSaudiPath ? 'تأسيس سعودي' : 'استثمار أجنبي']);
+  document.getElementById('ccChips').innerHTML = chips.map(([k, v]) => `<span class="cc-chip"><em>${esc(k)}</em>${esc(v)}</span>`).join('');
+  // بطاقة ما بعد التأسيس
   if(latestRequest && latestRequest.status === 'completed'){
     const { data: piReq } = await supabase.from('post_incorp_requests').select('status').eq('client_id', profile.id).order('created_at', {ascending:false}).limit(1).maybeSingle();
     const cta = document.getElementById('postIncorpCta');
-    cta.style.display = 'block';
-    if(!piReq){
-      cta.innerHTML = `<h3 class="mb-6">🎉 تهانينا، اكتمل تأسيس شركتك!</h3>
-        <p class="txt-body mb-12">تحتاج دعماً في الموارد البشرية أو المحاسبة أو التسويق أو غيرها بعد التأسيس؟ أخبرنا باحتياجك وسنجهّز لك عرضاً مخصصاً.</p>
-        <a href="post-incorp.html" class="btn gold btn-md m-0">اطلب خدمات ما بعد التأسيس ←</a>`;
-    } else if(piReq.status === 'quoted'){
-      cta.innerHTML = `<h3 class="mb-6">📩 وصلك عرض لخدمات ما بعد التأسيس</h3>
-        <p class="txt-body mb-12">راجع العرض ووافق عليه للمتابعة — بعد القبول يصبح بإمكانك الدخول إلى منصة صمام من إتقان لمتابعة خدماتك.</p>
-        <a href="post-incorp.html" class="btn gold btn-md m-0">مراجعة العرض ←</a>`;
-    } else if(piReq.status === 'accepted'){
-      cta.innerHTML = `<h3 class="mb-6">🎉 خدماتك بعد التأسيس جاهزة</h3>
-        <p class="txt-body mb-12">يمكنك الآن الدخول إلى منصة صمام من إتقان لمتابعة خدماتك أولاً بأول.</p>
-        <a href="post-incorp.html" class="btn gold btn-md m-0">الذهاب إلى صمام من إتقان ←</a>`;
-    } else {
-      cta.style.display = 'none';
-    }
+    const map = !piReq ? ['تهانينا، اكتمل تأسيس شركتك!', 'تحتاج دعماً في الموارد البشرية أو المحاسبة أو التسويق بعد التأسيس؟ أخبرنا باحتياجك وسنجهّز لك عرضاً.', 'اطلب خدمات ما بعد التأسيس']
+      : piReq.status === 'quoted' ? ['وصلك عرض لخدمات ما بعد التأسيس', 'راجع العرض ووافق عليه للمتابعة عبر منصة صمام من إتقان.', 'مراجعة العرض']
+      : piReq.status === 'accepted' ? ['خدماتك بعد التأسيس جاهزة', 'يمكنك الآن متابعة خدماتك أولاً بأول عبر منصة صمام من إتقان.', 'الذهاب إلى صمام من إتقان'] : null;
+    if(map){ cta.className = 'card cc-banner'; cta.innerHTML = `<div><h3>${esc(map[0])}</h3><p>${esc(map[1])}</p></div><a href="post-incorp.html" class="btn gold">${esc(map[2])} ←</a>`; cta.style.display = 'flex'; }
   }
-
-  // عدد الأيام منذ بداية الطلب (أو منذ التسجيل لو ما فيه طلب)
-  const startDate = latestRequest ? new Date(latestRequest.created_at) : new Date(profile.created_at || Date.now());
-  const days = Math.max(0, Math.floor((Date.now() - startDate.getTime()) / (1000*60*60*24)));
-  document.getElementById('statDays').textContent = days;
-  if(days === 0){ const d = document.getElementById('statDays'); d.textContent = 'اليوم'; d.classList.add('small'); document.querySelector('#statDays + .l').textContent = 'بداية طلبك'; }
-
+  renderOffer(offers, latestRequest);
+  renderDocs();
   renderNextStep({ requests, latestRequest, isSaudiPath, hasAccepted, totalOffers });
   loadRecentMsgs();
 }
-
+function renderOffer(offers, latestRequest){
+  const box = document.getElementById('ccOffer');
+  const o = offers.find(x => x.status === 'accepted') || offers[0];
+  if(!o){
+    box.innerHTML = `<div class="cc-card-head"><h3>عرض السعر</h3></div>
+      <div class="cc-empty"><strong>${latestRequest ? 'عرضك قيد التجهيز' : 'لم يصدر عرض بعد'}</strong><span>${latestRequest ? 'يجهّز فريق إتقان عرضاً بسعر ومدة واضحين، وسيصلك إشعار فور جهوزيته.' : 'بعد إرسال طلبك يصلك عرض بسعر ومدة واضحين قبل أي التزام.'}</span></div>`;
+    return;
+  }
+  const accepted = o.status === 'accepted';
+  box.innerHTML = `<div class="cc-card-head"><h3>عرض السعر</h3><span class="badge ${accepted ? 'badge-success' : ''}">${accepted ? 'معتمد ✓' : 'بانتظار قرارك'}</span></div>
+    <div class="cc-price">${esc(fmtMoney(o.price))}</div>
+    <div class="cc-kv"><span>مدة التنفيذ المتوقعة</span><strong>${esc(fmtDays(o.duration_days))}</strong></div>
+    <a href="offers.html" class="btn ${accepted ? 'ghost' : 'gold'} w-full-flush">${accepted ? 'العقد والدفعات' : 'مراجعة العرض والتوقيع'}</a>`;
+}
+async function renderDocs(){
+  const box = document.getElementById('ccDocs');
+  const { count } = await supabase.from('documents').select('id', { count:'exact', head:true }).eq('client_id', profile.id);
+  const n = count || 0;
+  box.innerHTML = `<div class="cc-card-head"><h3>ملفاتك</h3><a href="files.html" class="cc-link">${n ? 'إدارة الملفات' : 'رفع ملف'}</a></div>
+    <div class="cc-docs-n"><strong>${esc(fmtNum(n))}</strong><span>${n ? 'ملفات محفوظة بأمان في حسابك' : 'لا توجد ملفات بعد — ارفع جواز السفر أو السجل عند طلبها'}</span></div>`;
+}
+const MILESTONE_INFO = {
+  'الجاهزية':'تقييم سريع لحالتك ومسار التأسيس الأنسب', 'الطلب':'تفاصيل نشاطك والشركة المطلوبة',
+  'العرض':'سعر ومدة واضحان قبل أي التزام', 'التوقيع':'اعتماد العرض وتوقيع العقد إلكترونياً',
+  'التنفيذ':'إصدار التراخيص والسجل التجاري', 'التأسيس ✓':'شركتك جاهزة لبدء العمل'
+};
+const ST_LABEL = { completed:'مكتملة', in_progress:'جاري العمل', waiting_client:'بانتظارك', not_started:'لم تبدأ', pending:'لم تبدأ' };
 // ---------- «خطوتك التالية» + شريط التقدّم ----------
 // تُحسب لكل عميل من بياناته الحالية، فتظهر للعملاء القدامى والجدد بنفس الطريقة
 async function renderNextStep({ latestRequest, isSaudiPath, hasAccepted, totalOffers }){
-  const box = document.getElementById('nextStep');
   let step = null, stages = [];
   const startLink = isSaudiPath ? 'status-assessment.html' : 'assessment.html';
 
@@ -285,55 +285,55 @@ async function renderNextStep({ latestRequest, isSaudiPath, hasAccepted, totalOf
     }
   }
 
-  if(step){
-    box.className = 'next-step' + (step.urgent ? ' urgent' : '') + (step.calm ? ' calm' : '');
-    box.innerHTML = `<div class="next-step-ic">${icon(step.icon)}</div>
-      <div class="next-step-body"><div class="next-step-kicker">خطوتك التالية</div><h2>${esc(step.title)}</h2><p>${esc(step.text)}</p></div>
-      <a class="btn ${step.calm ? 'ghost' : 'gold'} next-step-btn" href="${esc(step.link)}">${esc(step.btn)} ←</a>`;
-    box.style.display = 'flex';
-  }
 
-  // شريط التقدّم في رحلة التأسيس
-  const pc = document.getElementById('progressCard');
+  // ----- الواجهة الرئيسية -----
+  const hl = document.getElementById('ccHeadline'), sub = document.getElementById('ccSub'), cta = document.getElementById('ccCta');
+  const hero = document.getElementById('ccHero');
+  if(step){
+    hl.textContent = step.title; sub.textContent = step.text;
+    cta.textContent = step.btn + ' ←'; cta.href = step.link; cta.style.display = '';
+    hero.classList.toggle('is-urgent', !!step.urgent);
+  } else {
+    hl.textContent = 'اكتمل تأسيس شركتك 🎉'; sub.textContent = 'شركتك جاهزة لبدء العمل. فريق إتقان يرافقك أيضاً في خدمات ما بعد التأسيس.';
+    cta.textContent = 'خدمات ما بعد التأسيس ←'; cta.href = 'post-incorp.html'; cta.style.display = '';
+  }
   const milestones = isSaudiPath
     ? ['الطلب', 'العرض', 'التوقيع', 'التنفيذ', 'التأسيس ✓']
     : ['الجاهزية', 'الطلب', 'العرض', 'التنفيذ', 'التأسيس ✓'];
-  // reached = عدد المحطات المكتملة؛ المحطة التالية هي الحالية
   let reached = 0;
-  if(isSaudiPath){
-    if(latestRequest) reached = 1;
-    if(totalOffers) reached = 2;
-    if(hasAccepted) reached = 3;
-  } else {
-    if(clientRow?.assessment_completed_at) reached = 1;
-    if(latestRequest) reached = 2;
-    if(hasAccepted) reached = 3;
-  }
-  if(latestRequest && latestRequest.status === 'completed') reached = milestones.length;
-  const started = true;
+  if(isSaudiPath){ if(latestRequest) reached = 1; if(totalOffers) reached = 2; if(hasAccepted) reached = 3; }
+  else { if(clientRow?.assessment_completed_at) reached = 1; if(latestRequest) reached = 2; if(hasAccepted) reached = 3; }
+  const completed = latestRequest && latestRequest.status === 'completed';
+  if(completed) reached = milestones.length;
   const done = stages.filter(x => x.status === 'completed').length;
-  const stagePct = stages.length ? Math.round(done / stages.length * 100) : 0;
-  const current = stages.find(x => x.status !== 'completed');
-  pc.innerHTML = `<div class="progress-head"><h3>رحلة تأسيس شركتك</h3>${stages.length ? `<span class="progress-pct">${esc(stagePct)}%</span>` : ''}</div>
-    <ol class="milestones">${milestones.map((m, i) => {
-      const cls = !started ? '' : (i < reached ? 'done' : (i === reached ? 'now' : ''));
-      return `<li class="${cls}"><span class="dot">${i < reached && started ? '✓' : i + 1}</span><span class="lbl">${esc(m)}</span></li>`;
-    }).join('')}</ol>
-    ${stages.length ? `<p class="hint mt-10">${uiLangEn() ? 'Execution stages: ' + esc(done) + ' of ' + esc(stages.length) + ' completed' + (current ? ' — current: ' + esc((window.trApp || (x => x))(current.stage_name)) : '') : 'مراحل التنفيذ: ' + esc(done) + ' من ' + esc(stages.length) + ' مكتملة' + (current ? ' — الحالية: ' + esc(current.stage_name) : '')}</p>` : ''}`;
-  pc.style.display = 'block';
+  const stageFrac = stages.length ? done / stages.length : 0;
+  const pct = completed ? 100 : Math.round(((reached + (reached === 3 ? stageFrac : 0)) / milestones.length) * 100);
+  document.getElementById('ccPct').textContent = fmtNum(pct) + '%';
+  const C = 2 * Math.PI * 52, fg = document.getElementById('ccRingFg');
+  fg.style.strokeDasharray = C; fg.style.strokeDashoffset = C;
+  requestAnimationFrame(() => setTimeout(() => { fg.style.strokeDashoffset = C * (1 - pct / 100); }, 60));
+  const tr = window.trApp || (x => x);
+  document.getElementById('ccTimeline').innerHTML = milestones.map((m, i) => {
+    const st = i < reached ? 'done' : (i === reached ? 'now' : 'next');
+    const isExec = m === 'التنفيذ';
+    const subs = isExec && stages.length ? `<ul class="cc-sub">${stages.map(x => `<li class="s-${esc(x.status)}"><span>${esc(tr(x.stage_name))}</span><em>${esc(ST_LABEL[x.status] || x.status)}</em></li>`).join('')}</ul>` : '';
+    const act = st === 'now' && step ? `<a class="cc-step-btn" href="${esc(step.link)}">${esc(step.btn)} ←</a>` : '';
+    return `<li class="cc-ms ${st}"><span class="cc-dot">${st === 'done' ? '✓' : esc(fmtNum(i + 1))}</span>
+      <div class="cc-ms-body"><div class="cc-ms-top"><strong>${esc(m)}</strong><span class="cc-state">${st === 'done' ? 'تمت' : st === 'now' ? 'الآن' : 'قادمة'}</span></div>
+      <p>${esc(MILESTONE_INFO[m] || '')}</p>${subs}${act}</div></li>`;
+  }).join('');
 }
-
 async function loadRecentMsgs(){
   const { data, error } = await supabase.from('admin_messages').select('*').eq('recipient_id', profile.id).order('created_at', {ascending:false}).limit(3);
   const box = document.getElementById('recentMsgs');
   if(error){ box.innerHTML = `<p class="msg err">${esc(friendlyError(error))}</p>`; return; }
   if(!data || !data.length){ box.innerHTML = '<p class="txt-soft">لا توجد رسائل حتى الآن. عندك سؤال؟ اكتب لنا وسيرد عليك فريق إتقان في أقرب وقت.</p>'; return; }
-  box.innerHTML = data.map(m => `<div style="font-size:13px;padding:9px 12px;border-radius:10px;margin-bottom:6px;background:${m.sender_id===profile.id?'var(--green-tint)':'var(--paper)'};border:1px solid var(--line-soft);">${esc(m.message)}</div>`).join('');
+  box.innerHTML = data.map(m => `<a class="cc-msg" href="messages.html"><span class="cc-av">${m.sender_id===profile.id ? 'أنت' : 'إ'}</span><div class="cc-msg-b"><div class="cc-msg-meta"><strong>${m.sender_id===profile.id ? 'أنت' : 'فريق إتقان'}</strong><span>${esc(fmtDate(m.created_at))}</span></div><p data-no-i18n>${esc(m.message)}</p></div></a>`).join('');
 }
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261226c"></script>
-<script src="/assets/js/icons.js?v=20261226c"></script>
+<script src="/assets/js/i18n-app.js?v=20261226d"></script>
+<script src="/assets/js/icons.js?v=20261226d"></script>
 </body>
 </html>
