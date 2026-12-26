@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;900&display=swap');
 :root{
   --green:#2E7D5B; --green-dark:#1E4D38; --green-light:#3F9B72; --green-tint:#EAF6F0; --green-tint2:#D9EFE4;
   --gold:#D4A94E; --gold-soft:#FBF1DC; --gold-deep:#B8862A; --gold-light:#E8C878;
@@ -504,3 +504,135 @@ html[dir="ltr"] .doc-back{direction:ltr;}
 @media print{.doc-back{display:none !important;}}
 .doc-back::before{content:"→";font-size:15px;line-height:1;}
 html[dir="ltr"] .doc-back::before{content:"←";}
+
+/* =====================================================================
+   تصميم مبتدأ 2 (ديسمبر 2026) — هوية عالمية راقية للمستثمرين
+   خط واجهة حديث ودولي، خلفية نظيفة محايدة، قائمة جانبية داكنة مميزة،
+   بطاقات هادئة، أزرار واضحة. هذه الطبقة تُطبَّق فوق ما سبق في كل الصفحات.
+   ===================================================================== */
+:root{
+  --brand-900:#0A2E23; --brand-800:#0E3B2E; --brand-700:#13513F; --brand-600:#17694F; --brand-500:#1E8462;
+  --green:#17855F; --green-dark:#0E3B2E; --green-light:#22A174; --green-tint:#E8F5EF; --green-tint2:#D3ECE0;
+  --gold:#C9A14A; --gold-light:#E2C377; --gold-deep:#9C7A2E; --gold-soft:#FAF3E2;
+  --ink:#121C17; --ink-soft:#56645C; --ink-faint:#8D9A93;
+  --line:#E3E8E5; --line-soft:#EEF2EF; --paper:#F6F8F7; --cream:#FBFCFB;
+  --radius:18px; --radius-sm:10px; --radius-lg:24px;
+  --shadow-sm:0 1px 2px rgba(10,46,35,.04), 0 2px 8px rgba(10,46,35,.04);
+  --shadow:0 2px 4px rgba(10,46,35,.04), 0 12px 28px rgba(10,46,35,.07);
+  --shadow-lg:0 4px 8px rgba(10,46,35,.05), 0 24px 48px rgba(10,46,35,.12);
+  --font-ui:'IBM Plex Sans Arabic','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+body{
+  font-family:var(--font-ui); color:var(--ink); line-height:1.7; letter-spacing:0;
+  background-color:#F4F6F5;
+  background-image:radial-gradient(1200px 420px at 100% -10%, rgba(30,132,98,.08), transparent 60%),
+                   radial-gradient(900px 380px at 0% 0%, rgba(201,161,74,.07), transparent 60%);
+  background-repeat:no-repeat; background-size:100% 520px; background-attachment:scroll;
+}
+input,select,textarea,button{font-family:inherit;}
+
+/* العناوين: خط واجهة حديث بدل الخط الكتابي (الشعار يبقى بخطه) */
+h1,h2,h3,h4,h1.page-title,.page-title,.stat-box .n,.gate-card h2,.hero-card h1,.next-step h2,.guided-context h2{font-family:var(--font-ui) !important;letter-spacing:-.2px;}
+h1.page-title,.page-title{font-size:26px;font-weight:700;color:var(--ink);margin-bottom:20px;}
+h3{font-weight:700;}
+
+/* القائمة الجانبية الداكنة */
+.sidebar{background:linear-gradient(180deg,var(--brand-900) 0%, var(--brand-800) 100%) !important;border:none !important;box-shadow:none !important;color:#DCE8E2;}
+.sidebar .brand{border-bottom-color:rgba(255,255,255,.08) !important;}
+.sidebar .brand-name{color:#fff !important;}
+.sidebar .brand-name small{color:rgba(255,255,255,.55) !important;}
+.sidebar .brand img{background:#fff;border-radius:12px;padding:4px;}
+.side-group-label{color:rgba(255,255,255,.4) !important;}
+.side-link{color:rgba(232,242,237,.78) !important;border-radius:12px !important;font-weight:500;}
+.side-link .ic, .side-link .ii{color:rgba(232,242,237,.7) !important;}
+.side-link:hover{background:rgba(255,255,255,.06) !important;color:#fff !important;}
+.side-link.active{background:rgba(201,161,74,.16) !important;color:#fff !important;box-shadow:inset 3px 0 0 var(--gold) !important;font-weight:700;}
+html[dir="rtl"] .side-link.active{box-shadow:inset -3px 0 0 var(--gold) !important;}
+.side-link.active .ic, .side-link.active .ii{color:var(--gold-light) !important;}
+.sidebar-footer{border-top-color:rgba(255,255,255,.08) !important;}
+.sidebar-footer .btn.ghost{color:#fff !important;border-color:rgba(255,255,255,.2) !important;background:rgba(255,255,255,.04) !important;}
+.sidebar-footer .btn.ghost:hover{background:rgba(255,255,255,.1) !important;}
+
+/* الشريط العلوي */
+.app-topbar{background:rgba(255,255,255,.82) !important;backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line) !important;}
+.topbar-btn{border-color:var(--line) !important;}
+header.top{background:rgba(255,255,255,.88) !important;border-bottom-color:var(--line) !important;}
+
+/* البطاقات */
+.card{border:1px solid var(--line) !important;border-radius:var(--radius) !important;box-shadow:var(--shadow-sm) !important;padding:24px;}
+.card::before{display:none !important;}
+.card:hover{transform:none !important;box-shadow:var(--shadow) !important;}
+.aside-card{border-color:var(--line);border-radius:var(--radius);}
+.aside-card.help{background:linear-gradient(150deg,var(--brand-800),var(--brand-600)) !important;}
+
+/* الأزرار */
+.btn{border-radius:12px !important;font-weight:700;letter-spacing:0;}
+.btn:not(.ghost):not(.gold){background:var(--brand-700);box-shadow:0 1px 2px rgba(10,46,35,.12);}
+.btn:not(.ghost):not(.gold):hover{background:var(--brand-800);}
+.btn.gold{background:linear-gradient(135deg,#E6C77D,#C9A14A) !important;color:var(--brand-900) !important;box-shadow:0 1px 2px rgba(156,122,46,.25), 0 6px 16px rgba(201,161,74,.22) !important;}
+.btn:hover{transform:translateY(-1px) !important;}
+.btn.ghost{background:#fff !important;border:1px solid var(--line) !important;color:var(--ink) !important;}
+.btn.ghost:hover{border-color:var(--green) !important;background:var(--green-tint) !important;}
+
+/* الحقول */
+input,select,textarea{border-radius:12px !important;border:1px solid #D7DEDA !important;background:#fff !important;}
+input:focus,select:focus,textarea:focus{border-color:var(--green) !important;box-shadow:0 0 0 4px rgba(23,133,95,.12) !important;}
+label{font-weight:600;color:var(--ink);}
+
+/* التبويبات */
+.tabs{border-radius:14px !important;border:1px solid var(--line) !important;background:#fff !important;padding:5px !important;}
+.tabs a,.tabs button{border-radius:10px !important;}
+.tabs a.active,.tabs button.active{background:var(--brand-700) !important;box-shadow:none !important;}
+
+/* الشارات */
+.badge{border-radius:8px !important;font-weight:600;padding:5px 11px;}
+
+/* لوحة الأرقام */
+.stat-box{border:1px solid var(--line) !important;border-radius:16px !important;text-align:start !important;padding:16px 18px !important;}
+.stat-box .n{font-size:24px !important;font-weight:700 !important;color:var(--ink) !important;}
+.stat-box .n.small{font-size:16px !important;}
+
+/* بطاقة الخطوة التالية: شريط داكن فاخر */
+.next-step:not(.calm):not(.urgent){background:linear-gradient(135deg,var(--brand-900) 0%,var(--brand-700) 60%,var(--brand-600) 100%) !important;}
+.next-step{position:relative;overflow:hidden;}
+.next-step:not(.calm)::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23ffffff' fill-opacity='.09'/%3E%3C/svg%3E");pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 70%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);}
+.next-step > *{position:relative;z-index:1;}
+.journey-card{border-radius:var(--radius-lg) !important;border:1px solid var(--line);}
+
+/* بطاقات العروض */
+.offer-card{border-color:var(--line);border-radius:var(--radius);}
+.offer-fig{background:var(--paper);}
+
+/* الشريط السفلي للجوال */
+.bottom-nav{background:rgba(255,255,255,.96) !important;backdrop-filter:blur(10px);}
+.bottom-nav a.active{color:var(--brand-700) !important;}
+@media(max-width:820px){
+  .sidebar{background:var(--brand-900) !important;}
+  body.has-bottom-nav.sheet-open .sidebar{background:linear-gradient(180deg,var(--brand-900),var(--brand-800)) !important;}
+}
+
+/* ---------- صفحات الدخول والتسجيل: لوحة تعريفية + نموذج ---------- */
+.auth-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,520px);min-height:calc(100vh - 67px);}
+.auth-split > main{max-width:none !important;width:100%;margin:0;padding:48px 40px 64px;display:flex;flex-direction:column;justify-content:center;}
+.auth-split > main > *{width:100%;max-width:440px;margin-inline:auto;}
+.auth-hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(150deg,var(--brand-900) 0%,var(--brand-700) 55%,var(--brand-600) 100%);display:flex;align-items:center;padding:56px;}
+.auth-hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='1.3' fill='%23ffffff' fill-opacity='.10'/%3E%3C/svg%3E");}
+.auth-hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,161,74,.28),transparent 65%);bottom:-200px;inset-inline-end:-160px;}
+.ah-inner{position:relative;z-index:1;max-width:520px;}
+.ah-kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--gold-light);background:rgba(201,161,74,.14);border:1px solid rgba(201,161,74,.35);padding:5px 12px;border-radius:999px;margin-bottom:18px;}
+.ah-title{font-size:34px !important;line-height:1.35;font-weight:700;color:#fff !important;margin:0 0 14px;}
+.ah-sub{font-size:15px;line-height:1.9;color:rgba(255,255,255,.78);margin:0 0 28px;}
+.ah-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
+.ah-points li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);}
+.ah-check{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:var(--gold);color:var(--brand-900);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;}
+.ah-points strong{display:block;font-size:14px;color:#fff;margin-bottom:2px;}
+.ah-points span{font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.7;}
+.has-auth-split .auth-logo{width:76px !important;height:auto;margin-bottom:6px;}
+@media(max-width:980px){
+  .auth-split{grid-template-columns:1fr;min-height:0;}
+  .auth-hero{display:none;}
+  .auth-split > main{padding:28px 16px 56px;}
+}
+.has-auth-split main a:not(.btn), .consent a{color:var(--green);font-weight:700;text-decoration:none;}
+.has-auth-split main a:not(.btn):hover, .consent a:hover{text-decoration:underline;text-underline-offset:3px;}
+.app-main{max-width:none !important;margin:0 !important;}

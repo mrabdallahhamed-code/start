@@ -128,6 +128,14 @@
     'عرض سعر مخصص': 'Tailored quote', 'يصلك عرض بالتكلفة والمدة، مع إشعار فوري.': 'You receive an offer with cost and timeline, with an instant notification.', 'قرارك': 'Your decision',
     'تقبل وتوقّع إلكترونياً، أو تستفسر قبل القرار.': 'Accept and sign electronically, or ask questions first.',
     'العودة إلى العروض': 'Back to offers', 'العودة إلى خدمات ما بعد التأسيس': 'Back to post-incorporation services',
+    // ---------- تثبيت التطبيق على الجوال ----------
+    'التطبيق على الجوال': 'Mobile app', 'ثبّت إتقان على شاشة جوالك لتفتح حسابك بضغطة واحدة وتصلك إشعارات طلباتك. لا يحتاج متجر تطبيقات.': 'Install Itqan on your phone to open your account in one tap and get notified about your requests. No app store needed.',
+    'ثبّت التطبيق على جوالي': 'Install the app on my phone', 'أضف إتقان إلى الشاشة الرئيسية': 'Add Itqan to your home screen', 'ثبّت إتقان على جوالك': 'Install Itqan on your phone',
+    'تابع طلب تأسيس شركتك بضغطة واحدة، وتصلك إشعارات بكل خطوة.': 'Follow your company setup in one tap, with a notification at every step.', 'تثبيت': 'Install', 'تمام': 'OK',
+    'المشاركة': 'Share', '«إضافة»': '"Add"', '«تثبيت التطبيق»': '"Install app"', '«إضافة إلى الشاشة الرئيسية»': '"Add to Home Screen"', 'سفاري': 'Safari',
+    'اضغط زر': 'Tap the', '(المربع الذي فيه سهم للأعلى) أسفل متصفح سفاري.': '(the square with an up arrow) at the bottom of Safari.', 'اضغط': 'Tap', '، فتظهر أيقونة إتقان على جوالك.': ', and the Itqan icon appears on your phone.',
+    'افتح قائمة المتصفح (⋮) واختر': 'Open the browser menu (⋮) and choose', 'أو': 'or', 'انزل واختر': 'Scroll down and choose',
+    'للتثبيت على الآيفون افتح هذه الصفحة من متصفح': 'To install on iPhone, open this page in', '، ثم اضغط مشاركة ← إضافة إلى الشاشة الرئيسية.': ', then tap Share → Add to Home Screen.',
     // ---------- رسائل الملفات ----------
     'لم يتم اختيار ملف': 'No file selected', 'حجم الملف أكبر من المسموح (': 'File is larger than allowed (', 'ميجا)': 'MB)',
     'نوع الملف غير مسموح. المسموح: PDF أو صورة (JPG/PNG) أو Word': 'File type not allowed. Allowed: PDF, image (JPG/PNG) or Word',
