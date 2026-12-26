@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>طلبات التأسيس — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261226a">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261226c">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -81,7 +81,7 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261226a"></script>
+<script src="../assets/js/supabaseClient.js?v=20261226c"></script>
 <script>
 let profile, assessmentDone, clientPath;
 const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
@@ -132,7 +132,7 @@ async function loadRequests(){
     const editHref = isSaudiPath ? `status-assessment.html?edit_id=${esc(r.id)}` : `request-offers.html?edit_id=${esc(r.id)}`;
     const subLine = isSaudiPath
       ? `نوع التأسيس: سعودي${r.entity_type_known ? ' — ' + esc(ENTITY_LABELS[r.saudi_entity_type] || r.saudi_entity_type || '—') : ' — نوع الكيان غير محدد'}`
-      : `النشاط: ${esc((window.trApp || (x => x))(r.activity_type || '—'))}`;
+      : `النشاط: <span>${esc(r.activity_type || '—')}</span>`;
     return `
     <div class="list-item-card">
       <p style="font-size:14px;margin-bottom:4px;"><strong>${esc(statusMap[r.status] || r.status)}</strong></p>
@@ -165,7 +165,7 @@ async function goToSimam(requestId){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261226a"></script>
-<script src="/assets/js/icons.js?v=20261226a"></script>
+<script src="/assets/js/i18n-app.js?v=20261226c"></script>
+<script src="/assets/js/icons.js?v=20261226c"></script>
 </body>
 </html>
