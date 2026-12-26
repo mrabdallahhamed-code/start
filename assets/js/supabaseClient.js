@@ -481,6 +481,43 @@ if('serviceWorker' in navigator){
   navigator.serviceWorker.register('/sw.js').catch(()=>{});
 }
 
+// دعوة تثبيت التطبيق على الجوال (للعملاء داخل حساباتهم فقط)
+(function(){
+  var deferred=null, KEY='itq_install_dismissed';
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var ua=navigator.userAgent||'', ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var iosSafari=ios&&/safari/i.test(ua)&&!/crios|fxios|edgios|opios|gsa\//i.test(ua);
+  var mobile=ios||/android/i.test(ua);
+  var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
+  var T=en?{t:'Install Itqan on your phone',s:'Follow your company setup with one tap, and get notified at every step.',b:'Install',l:'Later',iosT:'Add Itqan to your Home Screen',ios:['Tap the <b>Share</b> button (the square with an arrow) at the bottom of Safari.','Scroll and choose <b>Add to Home Screen</b>.','Tap <b>Add</b>. The Itqan icon appears on your phone.'],iosOther:'To install on iPhone, open this page in <b>Safari</b>, then tap Share → Add to Home Screen.',ok:'Got it'}
+    :{t:'ثبّت إتقان على جوالك',s:'تابع طلب تأسيس شركتك بضغطة واحدة، وتصلك إشعارات بكل خطوة.',b:'تثبيت',l:'لاحقاً',iosT:'أضف إتقان إلى الشاشة الرئيسية',ios:['اضغط زر <b>المشاركة</b> (المربع الذي فيه سهم للأعلى) أسفل متصفح سفاري.','انزل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.','اضغط <b>«إضافة»</b>، فتظهر أيقونة إتقان على جوالك.'],iosOther:'للتثبيت على الآيفون افتح هذه الصفحة من متصفح <b>سفاري</b>، ثم اضغط مشاركة ← إضافة إلى الشاشة الرئيسية.',ok:'تمام'};
+  function dismissed(){try{var v=+localStorage.getItem(KEY)||0;return Date.now()-v<14*864e5}catch(e){return false}}
+  function dismiss(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}}
+  function css(){if(document.getElementById('itqInstCss'))return;var st=document.createElement('style');st.id='itqInstCss';st.textContent=
+   '#itqInst{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;background:#fff;border:1px solid #E4E9E5;border-radius:18px;box-shadow:0 14px 40px rgba(30,77,56,.22);padding:14px;display:flex;gap:12px;align-items:center;font-family:inherit;max-width:520px;margin-inline:auto;animation:itqUp .35s ease}'+
+   '@keyframes itqUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){#itqInst{animation:none}}'+
+   '#itqInst img{width:46px;height:46px;border-radius:12px;flex:none}#itqInst .tx{flex:1;min-width:0}#itqInst b.h{display:block;font-size:15px;color:#1E4D38}#itqInst small{display:block;font-size:12.5px;color:#5E6D64;line-height:1.5;margin-top:2px}'+
+   '#itqInst .ac{display:flex;flex-direction:column;gap:6px}#itqInst button{font:inherit;cursor:pointer;border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:700;border:0}#itqInst .p{background:#2E7D5B;color:#fff}#itqInst .g{background:transparent;color:#5E6D64;font-weight:500;padding:4px}'+
+   '#itqSheet{position:fixed;inset:0;z-index:10000;background:rgba(20,40,30,.45);display:flex;align-items:flex-end;justify-content:center}#itqSheet .bx{background:#fff;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:520px}'+
+   '#itqSheet h3{margin:0 0 14px;font-size:18px;color:#1E4D38}#itqSheet ol{margin:0;padding-inline-start:22px;display:grid;gap:12px;font-size:15px;color:#2B3A32;line-height:1.6}#itqSheet p{font-size:15px;line-height:1.7;margin:0;color:#2B3A32}#itqSheet button{margin-top:18px;width:100%;background:#2E7D5B;color:#fff;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}';
+   document.head.appendChild(st)}
+  function sheet(html){css();var d=document.createElement('div');d.id='itqSheet';d.innerHTML='<div class="bx" role="dialog" aria-modal="true">'+html+'<button type="button">'+T.ok+'</button></div>';document.body.appendChild(d);
+   d.addEventListener('click',function(e){if(e.target===d||e.target.tagName==='BUTTON')d.remove()})}
+  function iosHelp(){sheet(iosSafari?'<h3>'+T.iosT+'</h3><ol>'+T.ios.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>':'<h3>'+T.iosT+'</h3><p>'+T.iosOther+'</p>')}
+  function banner(){if(document.getElementById('itqInst'))return;css();var d=document.createElement('div');d.id='itqInst';
+   d.innerHTML='<img src="/assets/icons/icon-192.png" alt=""><div class="tx"><b class="h">'+T.t+'</b><small>'+T.s+'</small></div><div class="ac"><button type="button" class="p">'+T.b+'</button><button type="button" class="g">'+T.l+'</button></div>';
+   document.body.appendChild(d);
+   d.querySelector('.g').onclick=function(){dismiss();d.remove()};
+   d.querySelector('.p').onclick=async function(){if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;d.remove();dismiss()}else if(ios){d.remove();iosHelp()}else{d.remove();sheet('<h3>'+T.t+'</h3><p>'+(en?'Open your browser menu (⋮) and choose <b>Install app</b> or <b>Add to Home screen</b>.':'افتح قائمة المتصفح (⋮) واختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.')+'</p>')}};
+  }
+  window.itqInstallHelp=function(){if(deferred){deferred.prompt();deferred=null}else if(ios)iosHelp();else sheet('<h3>'+T.t+'</h3><p>'+(en?'Open your browser menu (⋮) and choose <b>Install app</b>.':'افتح قائمة المتصفح (⋮) واختر <b>«تثبيت التطبيق»</b>.')+'</p>')};
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e});
+  window.addEventListener('appinstalled',function(){dismiss();var d=document.getElementById('itqInst');if(d)d.remove()});
+  var inApp=/^\/(client|provider)\//.test(location.pathname);
+  if(standalone||!mobile||!inApp||dismissed())return;
+  setTimeout(function(){if(document.body)banner()},2500);
+})();
+
 // تنظيف حقول البريد من الرموز الخفية (تأتي عند النسخ من واتساب أو الجوال) والمسافات
 (function(){var bad=/[\s­؜​-‏‪-‮⁠-⁩﻿]/g;
 function clean(el){if(el&&el.type==='email'&&bad.test(el.value)){var v=el.value.replace(bad,'');el.value=v;}bad.lastIndex=0;}

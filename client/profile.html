@@ -90,6 +90,12 @@
           <button class="btn ghost" onclick="saveCountryPath()">حفظ</button>
           <div id="cpMsg"></div>
         </div>
+        <h2 class="section-title" id="appTitle">التطبيق على الجوال</h2>
+        <div class="card" id="appCard">
+          <p style="margin:0 0 10px;color:var(--ink-soft);font-size:14px;line-height:1.7;">ثبّت إتقان على شاشة جوالك لتفتح حسابك بضغطة واحدة وتصلك إشعارات طلباتك. لا يحتاج متجر تطبيقات.</p>
+          <button class="btn" type="button" onclick="window.itqInstallHelp&&itqInstallHelp()">ثبّت التطبيق على جوالي</button>
+        </div>
+        <script>if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.getElementById('appCard').remove();document.getElementById('appTitle').remove();}</script>
         </div>
         </div>
       </div>
@@ -97,7 +103,7 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261217c"></script>
+<script src="../assets/js/supabaseClient.js?v=20261226a"></script>
 <script>
 let profile;
 
