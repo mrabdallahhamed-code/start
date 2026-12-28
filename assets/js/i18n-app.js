@@ -128,6 +128,15 @@
     'عرض سعر مخصص': 'Tailored quote', 'يصلك عرض بالتكلفة والمدة، مع إشعار فوري.': 'You receive an offer with cost and timeline, with an instant notification.', 'قرارك': 'Your decision',
     'تقبل وتوقّع إلكترونياً، أو تستفسر قبل القرار.': 'Accept and sign electronically, or ask questions first.',
     'العودة إلى العروض': 'Back to offers', 'العودة إلى خدمات ما بعد التأسيس': 'Back to post-incorporation services',
+    // ---------- الصفحة الرئيسية (بطاقات) ----------
+    'شركتي': 'My company', 'شركتك قيد التأسيس': 'Your company (in formation)', 'مدير حسابك': 'Your account manager', 'فريق إتقان لخدمات الأعمال': 'Itqan Business Services team',
+    'آخر دخول': 'Last sign-in', 'كل ما تحتاجه في مكان واحد': 'Everything you need, in one place', 'اضغط على أي بطاقة للانتقال مباشرة': 'Tap any card to go straight there',
+    'رحلة التأسيس': 'Setup journey', 'لم يبدأ بعد': 'Not started yet', 'العرض والعقد': 'Offer & contract', 'يصدر بعد طلبك': 'Issued after your request',
+    'معتمد · ': 'Approved · ', 'بانتظار قرارك · ': 'Awaiting your decision · ', 'المدفوعات': 'Payments', 'بعد اعتماد العرض': 'After the offer is approved',
+    ' دفعة بانتظار السداد': ' payment(s) due', 'لا دفعات مستحقة': 'No payments due', ' ملف محفوظ': ' file(s) saved', 'ارفع مستنداتك بأمان': 'Upload your documents securely',
+    ' رسالة من فريقك': ' message(s) from your team', 'تواصل مع فريقك': 'Talk to your team', 'طلباتي': 'My requests', 'آخر طلب: ': 'Latest request: ', 'ابدأ طلب تأسيس': 'Start an incorporation request',
+    'خدمات إضافية': 'Extra services', 'محاسبة، موارد بشرية، تأشيرات وغيرها': 'Accounting, HR, visas and more', 'الاسم والتواصل والدولة': 'Name, contact and country',
+    'دقيقتان فقط': 'Just 2 minutes', 'مكتمل ✓': 'Completed ✓', 'خدماتي': 'My services',
     // ---------- مركز القيادة (لوحة العميل) ----------
     'مرحباً': 'Welcome', 'راسل فريق إتقان': 'Message the Itqan team', 'من رحلة التأسيس': 'of your setup journey', 'رحلتك خطوة بخطوة': 'Your journey, step by step',
     'آخر رسائل فريق إتقان': 'Latest from the Itqan team', 'كل الرسائل': 'All messages', 'جارٍ تجهيز لوحتك…': 'Preparing your dashboard…',

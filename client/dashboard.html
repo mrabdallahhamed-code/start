@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>لوحة العميل — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261226d">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228a">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -116,25 +116,36 @@
             </div>
           </section>
           <div class="card" id="postIncorpCta" style="display:none;"></div>
+          <section class="hub-company card" id="hubCompany">
+            <div class="hc-id">
+              <div class="hc-logo" id="hcLogo" aria-hidden="true">م</div>
+              <div class="hc-main">
+                <div class="hc-label">شركتي</div>
+                <h3 id="hcName" data-no-i18n>شركتك قيد التأسيس</h3>
+                <div class="hc-meta" id="hcMeta"></div>
+              </div>
+            </div>
+            <div class="hc-manager">
+              <div class="hc-label">مدير حسابك</div>
+              <strong>فريق إتقان لخدمات الأعمال</strong>
+              <a href="mailto:info@itqanbs.sa" dir="ltr">info@itqanbs.sa</a>
+              <a href="https://wa.me/966569051686" target="_blank" rel="noopener" dir="ltr">+966 56 905 1686</a>
+            </div>
+            <div class="hc-last" style="display:none;"><div class="hc-label">آخر دخول</div><span id="hcLast" data-no-i18n>—</span></div>
+          </section>
+          <div class="hub-head"><h3>كل ما تحتاجه في مكان واحد</h3><p>اضغط على أي بطاقة للانتقال مباشرة</p></div>
+          <nav class="hub-grid" id="hubGrid" aria-label="خدماتي"></nav>
           <div class="cc-grid">
             <div class="cc-main">
               <div class="card cc-journey">
                 <div class="cc-card-head"><h3>رحلتك خطوة بخطوة</h3><a href="journey.html" class="cc-link">التفاصيل الكاملة</a></div>
                 <ol class="cc-timeline" id="ccTimeline"></ol>
               </div>
+            </div>
+            <aside class="cc-side">
               <div class="card">
                 <div class="cc-card-head"><h3>آخر رسائل فريق إتقان</h3><a href="messages.html" class="cc-link">كل الرسائل</a></div>
                 <div id="recentMsgs" data-no-icons><p class="txt-soft">جارٍ التحميل...</p></div>
-              </div>
-            </div>
-            <aside class="cc-side">
-              <div class="card cc-offer" id="ccOffer"></div>
-              <div class="card cc-docs" id="ccDocs"></div>
-              <div class="aside-card help">
-                <h3>فريق إتقان معك</h3>
-                <p>مستشار مخصص يتابع طلبك ويرد على أسئلتك عن الإجراءات والمستندات والعرض.</p>
-                <a href="messages.html" class="btn gold">راسل الفريق</a>
-                <a href="https://wa.me/966569051686" target="_blank" rel="noopener" class="btn ghost">واتساب</a>
               </div>
             </aside>
           </div>
@@ -144,8 +155,8 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261226d"></script>
-<script src="../assets/js/i18n.js?v=20261226d"></script>
+<script src="../assets/js/supabaseClient.js?v=20261228a"></script>
+<script src="../assets/js/i18n.js?v=20261228a"></script>
 <script>
 let profile, clientRow;
 
@@ -212,31 +223,42 @@ async function showMainContent(){
       : piReq.status === 'accepted' ? ['خدماتك بعد التأسيس جاهزة', 'يمكنك الآن متابعة خدماتك أولاً بأول عبر منصة صمام من إتقان.', 'الذهاب إلى صمام من إتقان'] : null;
     if(map){ cta.className = 'card cc-banner'; cta.innerHTML = `<div><h3>${esc(map[0])}</h3><p>${esc(map[1])}</p></div><a href="post-incorp.html" class="btn gold">${esc(map[2])} ←</a>`; cta.style.display = 'flex'; }
   }
-  renderOffer(offers, latestRequest);
-  renderDocs();
+  renderHub({ offers, latestRequest, isSaudiPath, hasAccepted, stageText });
   renderNextStep({ requests, latestRequest, isSaudiPath, hasAccepted, totalOffers });
   loadRecentMsgs();
 }
-function renderOffer(offers, latestRequest){
-  const box = document.getElementById('ccOffer');
+async function renderHub({ offers, latestRequest, isSaudiPath, hasAccepted, stageText }){
+  // بطاقة الشركة
+  const nm = clientRow?.foreign_company_name ? clientRow.foreign_company_name : '';
+  document.getElementById('hcName').textContent = nm || (window.trApp || (x => x))('شركتك قيد التأسيس');
+  document.getElementById('hcLogo').textContent = (nm || profile.full_name || 'م').trim().charAt(0).toUpperCase();
+  const cc = (clientRow?.country || 'sa').toLowerCase();
+  document.getElementById('hcMeta').innerHTML = `<span><img src="/assets/flags/${esc(/^[a-z]{2}$/.test(cc) ? cc : 'sa')}.svg" alt="" width="18" height="13"> ${esc(isSaudiPath ? 'تأسيس سعودي' : 'استثمار أجنبي')}</span><span class="hc-status">${esc(stageText)}</span>`;
+  try{ const { data } = await supabase.auth.getUser(); const t = data?.user?.last_sign_in_at; if(t){ document.getElementById('hcLast').parentElement.style.display=''; const d = new Date(t); document.getElementById('hcLast').textContent = fmtDate(t) + ' · ' + d.toLocaleTimeString(uiLangEn() ? 'en-GB' : 'ar-SA-u-nu-latn', {hour:'2-digit', minute:'2-digit'}); } }catch(e){}
+  // أرقام البطاقات
   const o = offers.find(x => x.status === 'accepted') || offers[0];
-  if(!o){
-    box.innerHTML = `<div class="cc-card-head"><h3>عرض السعر</h3></div>
-      <div class="cc-empty"><strong>${latestRequest ? 'عرضك قيد التجهيز' : 'لم يصدر عرض بعد'}</strong><span>${latestRequest ? 'يجهّز فريق إتقان عرضاً بسعر ومدة واضحين، وسيصلك إشعار فور جهوزيته.' : 'بعد إرسال طلبك يصلك عرض بسعر ومدة واضحين قبل أي التزام.'}</span></div>`;
-    return;
-  }
-  const accepted = o.status === 'accepted';
-  box.innerHTML = `<div class="cc-card-head"><h3>عرض السعر</h3><span class="badge ${accepted ? 'badge-success' : ''}">${accepted ? 'معتمد ✓' : 'بانتظار قرارك'}</span></div>
-    <div class="cc-price">${esc(fmtMoney(o.price))}</div>
-    <div class="cc-kv"><span>مدة التنفيذ المتوقعة</span><strong>${esc(fmtDays(o.duration_days))}</strong></div>
-    <a href="offers.html" class="btn ${accepted ? 'ghost' : 'gold'} w-full-flush">${accepted ? 'العقد والدفعات' : 'مراجعة العرض والتوقيع'}</a>`;
-}
-async function renderDocs(){
-  const box = document.getElementById('ccDocs');
-  const { count } = await supabase.from('documents').select('id', { count:'exact', head:true }).eq('client_id', profile.id);
-  const n = count || 0;
-  box.innerHTML = `<div class="cc-card-head"><h3>ملفاتك</h3><a href="files.html" class="cc-link">${n ? 'إدارة الملفات' : 'رفع ملف'}</a></div>
-    <div class="cc-docs-n"><strong>${esc(fmtNum(n))}</strong><span>${n ? 'ملفات محفوظة بأمان في حسابك' : 'لا توجد ملفات بعد — ارفع جواز السفر أو السجل عند طلبها'}</span></div>`;
+  const [{ count: docs }, { count: msgs }] = await Promise.all([
+    supabase.from('documents').select('id', { count:'exact', head:true }).eq('client_id', profile.id),
+    supabase.from('admin_messages').select('id', { count:'exact', head:true }).eq('recipient_id', profile.id)
+  ]);
+  let unpaid = 0;
+  if(hasAccepted && o){ const { data: pays } = await supabase.from('offer_payments').select('id').eq('offer_id', o.id).eq('client_confirmed', false); unpaid = pays ? pays.length : 0; }
+  const cards = [
+    { href:'journey.html', ic:'route', t:'رحلة التأسيس', d: latestRequest ? stageText : 'لم يبدأ بعد', tone: hasAccepted ? 'live' : '' },
+    { href:'offers.html', ic:'mail', t:'العرض والعقد', d: !o ? (latestRequest ? 'عرضك قيد التجهيز' : 'يصدر بعد طلبك') : (o.status === 'accepted' ? 'معتمد · ' + fmtMoney(o.price) : 'بانتظار قرارك · ' + fmtMoney(o.price)), tone: o && o.status !== 'accepted' ? 'alert' : '' },
+    { href:'offers.html', ic:'card', t:'المدفوعات', d: !hasAccepted ? 'بعد اعتماد العرض' : (unpaid ? fmtNum(unpaid) + ' دفعة بانتظار السداد' : 'لا دفعات مستحقة'), tone: unpaid ? 'alert' : '' },
+    { href:'files.html', ic:'folder', t:'ملفاتي', d: docs ? fmtNum(docs) + ' ملف محفوظ' : 'ارفع مستنداتك بأمان' },
+    { href:'messages.html', ic:'chat', t:'الرسائل', d: msgs ? fmtNum(msgs) + ' رسالة من فريقك' : 'تواصل مع فريقك' },
+    { href:'requests.html', ic:'doc', t:'طلباتي', d: latestRequest ? 'آخر طلب: ' + fmtDate(latestRequest.created_at) : 'ابدأ طلب تأسيس' },
+    { href:'post-incorp.html', ic:'grid', t:'خدمات إضافية', d:'محاسبة، موارد بشرية، تأشيرات وغيرها' },
+    { href:'profile.html', ic:'user', t:'بياناتي', d:'الاسم والتواصل والدولة' },
+  ];
+  // ثماني بطاقات دائماً حتى تكتمل الشبكة: المسار الأجنبي يرى تقييم الجاهزية مكان «بياناتي» (بياناتي موجودة في القائمة)
+  if(!isSaudiPath) cards[7] = { href:'assessment.html', ic:'compass', t:'تقييم الجاهزية', d: clientRow?.assessment_completed_at ? 'مكتمل ✓' : 'دقيقتان فقط' };
+  document.getElementById('hubGrid').innerHTML = cards.map(c => `<a class="hub-card ${c.tone ? 'is-' + c.tone : ''}" href="${esc(c.href)}">
+      <span class="hub-ic" data-ic="${esc(c.ic)}"></span><span class="hub-t">${esc(c.t)}</span><span class="hub-d">${esc(c.d)}</span><span class="hub-go" aria-hidden="true"></span></a>`).join('');
+  const fillIcons = () => document.querySelectorAll('.hub-ic[data-ic]').forEach(e => { if(!e.firstChild && window.itqanIcon) e.innerHTML = window.itqanIcon(e.dataset.ic); });
+  if(window.itqanIcon) fillIcons(); else window.addEventListener('load', fillIcons);
 }
 const MILESTONE_INFO = {
   'الجاهزية':'تقييم سريع لحالتك ومسار التأسيس الأنسب', 'الطلب':'تفاصيل نشاطك والشركة المطلوبة',
@@ -333,7 +355,7 @@ async function loadRecentMsgs(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261226d"></script>
-<script src="/assets/js/icons.js?v=20261226d"></script>
+<script src="/assets/js/i18n-app.js?v=20261228a"></script>
+<script src="/assets/js/icons.js?v=20261228a"></script>
 </body>
 </html>
