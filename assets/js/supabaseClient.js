@@ -127,9 +127,6 @@ async function requireRole(allowedRoles){
     // الدور غير مسموح لهذه الصفحة → إلى لوحته الصحيحة
     window.location.replace(homeForRole(profile.role)); return null;
   }
-  if(profile.role === 'provider'){ // مزوّد الخدمة موقوف حالياً (الأدمن = إتقان)
-    await supabase.auth.signOut(); window.location.replace('/auth/login.html?e=disabled'); return null;
-  }
   if(profile.role === 'admin' && !(await adminMfaOk())){
     window.location.replace('/auth/mfa.html?next=' + next); return null;
   }
@@ -238,7 +235,7 @@ function enhanceFileInputs(root){
 
 // ---------- تنسيق الأرقام والعملة والمدد والتواريخ حسب لغة العميل ----------
 // أرقام لاتينية في اللغتين (الأوضح في المبالغ والعقود)، مع فواصل الآلاف
-function uiLangEn(){ try{ return localStorage.getItem('itqan_lang') === 'en'; }catch(e){ return false; } }
+function uiLangEn(){ try{ if(document.documentElement.hasAttribute('data-force-ar')) return false; return localStorage.getItem('itqan_lang') === 'en'; }catch(e){ return false; } }
 function fmtNum(n){ const v = Number(n); return isFinite(v) ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(n ?? '—'); }
 function fmtMoney(n){ if(n === null || n === undefined || n === '') return '—'; return uiLangEn() ? 'SAR ' + fmtNum(n) : fmtNum(n) + ' ر.س'; }
 function fmtDays(n){
@@ -337,6 +334,7 @@ function enableTableCards(){
 
 function homeForRole(role){
   if(role === 'admin') return '/admin/dashboard.html';
+  if(role === 'provider') return '/provider/dashboard.html';
   return '/client/portal.html';
 }
 

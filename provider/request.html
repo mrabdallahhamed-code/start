@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-force-ar>
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://fpjaupjwikaaxehcqprk.supabase.co; connect-src 'self' https://fpjaupjwikaaxehcqprk.supabase.co wss://fpjaupjwikaaxehcqprk.supabase.co https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+<title>تفاصيل الطلب — بوابة المكاتب الشريكة</title>
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
+<script src="/assets/js/security.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.pv-hero{position:relative;overflow:hidden;background:#0B1220;color:#CBD5E1;border-radius:24px;padding:30px 34px;margin:8px 0 22px;}
+.pv-hero::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 200deg at 65% 35%,rgba(14,159,110,.5),rgba(14,165,164,.3),rgba(79,70,229,.5),rgba(14,159,110,.5));filter:blur(70px);opacity:.55;pointer-events:none;}
+.pv-hero > *{position:relative;}
+.pv-hero h1{color:#fff !important;font-size:clamp(22px,2.4vw,30px);margin:6px 0 8px;font-weight:800;}
+.pv-hero p{margin:0;color:#CBD5E1;}
+.pv-kicker{display:inline-block;font-size:11.5px;font-weight:700;color:#5EEAD4;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.25);padding:4px 10px;border-radius:999px;}
+.pv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px;}
+.pv-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh-1);}
+.pv-stat strong{display:block;font-size:clamp(19px,4.6vw,28px);white-space:nowrap;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.pv-stat span{font-size:12.5px;color:var(--ink-3);}
+.pv-stat.is-alert strong{color:var(--g3);}
+.pv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.pv-req{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:inherit;box-shadow:var(--sh-1);transition:transform .2s,box-shadow .2s,border-color .2s;}
+.pv-req:hover{transform:translateY(-3px);box-shadow:var(--sh-3);border-color:rgba(14,165,164,.35);}
+.pv-req-top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.pv-req h3{margin:0;font-size:16px;font-weight:800;}
+.pv-tag{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#F1F5F9;color:var(--ink-2);white-space:nowrap;}
+.pv-tag.ent{background:#EEF2FF;color:var(--g3);}
+.pv-tag.wait{background:#FFFBEB;color:#B45309;}
+.pv-meta{font-size:12.5px;color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;}
+.pv-bar{height:6px;background:#F1F5F9;border-radius:6px;overflow:hidden;}
+.pv-bar i{display:block;height:100%;background:var(--grad);border-radius:6px;}
+.pv-empty{background:#fff;border:1px dashed #CBD5E1;border-radius:18px;padding:34px;text-align:center;color:var(--ink-3);}
+.pv-empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:6px;}
+.agr-doc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 32px;max-height:56vh;overflow:auto;line-height:1.95;font-size:14px;color:var(--ink-2);}
+.agr-doc h2{font-size:20px;margin:0 0 12px;color:var(--ink);} .agr-doc h3{font-size:15px;margin:18px 0 6px;color:var(--ink);} .agr-doc p{margin:0 0 8px;}
+.agr-sign{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;margin-top:16px;}
+.agr-ok{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin-top:12px;color:var(--ink-2);}
+.agr-ok input{width:18px;height:18px;margin-top:3px;flex-shrink:0;}
+.agr-signed{display:flex;gap:10px;align-items:center;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:12px;padding:12px 16px;font-size:13.5px;margin-bottom:14px;}
+@media(max-width:900px){.pv-stats{grid-template-columns:1fr 1fr;}.agr-sign{grid-template-columns:1fr;}.agr-doc{padding:18px;}}
+
+.rq-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start;}
+.rq-kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;}
+.rq-kv div{background:#F8FAFC;border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;}
+.rq-kv span{display:block;font-size:11.5px;color:var(--ink-3);margin-bottom:3px;}
+.rq-kv strong{font-size:13.5px;color:var(--ink);overflow-wrap:anywhere;}
+.rq-kv .wide{grid-column:1/-1;}
+.tn-list{margin:4px 0 0;padding-inline-start:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 16px;font-weight:700;font-size:13.5px;color:var(--ink);}
+.st-card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff;margin-bottom:12px;}
+.st-card.completed{background:#F0FDF9;border-color:#CCFBEF;} .st-card.waiting_client{background:#FFFBEB;border-color:#FDE68A;} .st-card.in_progress{border-color:#C7D2FE;}
+.st-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;}
+.st-head strong{font-size:15px;}
+.st-note{font-size:13px;color:var(--ink-2);background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;margin:6px 0;}
+.st-reply{font-size:13px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:10px;padding:8px 10px;margin:6px 0;}
+.st-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.st-actions .btn{margin:0;padding:8px 14px;font-size:12.5px;}
+.st-files{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.doc-btn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink);}
+.doc-btn:hover{border-color:var(--g2);}
+.doc-btn em{font-style:normal;font-size:11.5px;color:var(--ink-3);}
+@media(max-width:1000px){.rq-grid{grid-template-columns:1fr;}.rq-kv{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="app-shell" data-no-i18n>
+  <aside class="sidebar">
+    <div class="brand"><img src="../assets/images/mubtada-mark.png" alt="مبتدأ من إتقان" width="34" height="36" class="brand-mark"><span class="brand-name">مبتدأ <small>بوابة المكاتب الشريكة</small></span></div>
+    <nav>
+      <a href="dashboard.html" class="side-link active"><span class="ic">🏠</span> لوحة المكتب</a>
+      <a href="dues.html" class="side-link"><span class="ic">💰</span> المستحقات</a>
+      <a href="agreement.html" class="side-link"><span class="ic">📜</span> الاتفاقية</a>
+      </nav>
+    <div class="sidebar-footer"><button class="btn ghost w-full-flush" onclick="signOut()">تسجيل الخروج</button></div>
+  </aside>
+  <div class="app-col">
+    <header class="app-topbar"><div id="notifBellContainer"></div></header>
+    <main class="app-main"><div class="app-main-inner">
+        <a href="dashboard.html" class="doc-back" style="margin-bottom:10px;display:inline-flex;">العودة إلى الطلبات</a>
+        <h1 class="page-title" id="rqTitle">تفاصيل الطلب</h1>
+        <p class="page-sub">التواصل مع العميل يتم عبر المنصة فقط، ويصله التحديث باسم إتقان.</p>
+        <div class="rq-grid">
+          <div>
+            <div class="card"><div class="cc-card-head"><h3>بيانات الطلب</h3><span id="rqLic"></span></div><div class="rq-kv" id="rqInfo"></div></div>
+            <div class="cc-card-head" style="margin-top:22px;"><h3>مراحل التنفيذ</h3></div>
+            <div id="rqStages"><p class="txt-soft">جارٍ التحميل...</p></div>
+          </div>
+          <aside class="cc-side">
+            <div class="card"><div class="cc-card-head"><h3>مستندات العميل</h3></div><div class="st-files" id="rqDocs"></div></div>
+            <div class="aside-card help"><h3>تذكير</h3><p>لا تتواصل مع العميل خارج المنصة، ولا تشارك بياناته. إذا احتجت مستنداً اختر «بانتظار العميل» واكتب المطلوب.</p></div>
+          </aside>
+        </div>
+    </div></main>
+  </div>
+</div>
+<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
+<script>
+window.showMsg = window.showMsg || function(id, kind, text){ const e = document.getElementById(id); if(!e) return; e.className = 'msg ' + kind; e.textContent = text; };
+const rid = new URLSearchParams(location.search).get('id');
+let me, D;
+const ENT_LABELS = { nationality:'الجنسية', partners:'عدد الشركاء', activity:'مجال النشاط', residency:'يرغب بالإقامة', manager_in_ksa:'مدير داخل المملكة', manager_reason:'سبب تعيين مدير آخر', trade_names:'الأسماء التجارية المقترحة', attendance:'الحضور للتوقيع' };
+const ST = { pending:'لم تبدأ', in_progress:'جاري العمل', waiting_client:'بانتظار العميل', completed:'مكتملة ✓' };
+async function init(){
+  me = await requireRole(['provider']); if(!me) return;
+  initNotificationBell(me.id);
+  if(!/^[0-9a-f-]{36}$/i.test(rid || '')){ location.replace('dashboard.html'); return; }
+  await load();
+}
+async function load(){
+  const { data, error } = await supabase.rpc('provider_request_detail', { p_request: rid });
+  if(error){ document.getElementById('rqStages').innerHTML = '<p class="msg err">' + esc(friendlyError(error)) + '</p>'; return; }
+  D = data;
+  const r = D.request, c = D.client || {};
+  document.getElementById('rqTitle').textContent = 'طلب #' + String(r.id).slice(0, 8).toUpperCase();
+  document.getElementById('rqLic').innerHTML = r.license_type === 'entrepreneur' ? '<span class="pv-tag ent">ترخيص ريادة أعمال</span>' : '<span class="pv-tag">ترخيص اعتيادي</span>';
+  const rows = [['اسم العميل', c.full_name], ['الجنسية', c.nationality], ['النشاط', r.activity_type], ['تاريخ الإسناد', fmtDate(r.assigned_at || r.created_at)]];
+  if(r.activity_description) rows.push(['وصف النشاط', r.activity_description, 1]);
+  const e = r.entrepreneur_data || {};
+  Object.keys(ENT_LABELS).forEach(k => { if(k === 'nationality' || k === 'activity' || k === 'trade_names') return; if(e[k] !== undefined && e[k] !== null && e[k] !== '') rows.push([ENT_LABELS[k], e[k], k === 'manager_reason' ? 1 : 0]); });
+  if(e.activity && !r.activity_description) rows.push(['مجال النشاط', e.activity, 1]);
+  if(r.notes) rows.push(['ملاحظات', r.notes, 1]);
+  document.getElementById('rqInfo').innerHTML = rows.map(([k, v, w]) => `<div class="${w ? 'wide' : ''}"><span>${esc(k)}</span><strong data-no-i18n>${esc(v || '—')}</strong></div>`).join('')
+    + (Array.isArray(e.trade_names) && e.trade_names.length ? `<div class="wide"><span>الأسماء التجارية المقترحة (بالترتيب)</span><ol class="tn-list" data-no-i18n>${e.trade_names.map(n => '<li>' + esc(n) + '</li>').join('')}</ol></div>` : '');
+  document.getElementById('rqDocs').innerHTML = D.documents.length ? D.documents.map(d => `<button class="doc-btn" onclick="openFile('client-documents','${esc(d.file_path)}')"><span>${esc((window.trApp || (x => x))(d.doc_type || 'مستند'))}</span><em>${esc(fmtDate(d.uploaded_at))} · تنزيل</em></button>`).join('') : '<p class="txt-soft">لم يرفع العميل مستندات بعد.</p>';
+  const box = document.getElementById('rqStages');
+  if(!D.stages.length){ box.innerHTML = '<div class="pv-empty"><strong>لم تُنشأ مراحل التنفيذ بعد</strong>ستضيفها إتقان قريباً.</div>'; return; }
+  box.innerHTML = D.stages.map(s => `<div class="st-card ${esc(s.status)}">
+    <div class="st-head"><strong data-no-i18n>${esc(s.stage_order)}. ${esc((window.trApp || (x => x))(s.stage_name))}</strong><span class="pv-tag ${s.status === 'waiting_client' ? 'wait' : ''}">${esc(ST[s.status] || s.status)}</span></div>
+    ${s.admin_note ? `<div class="st-note"><b>آخر ملاحظة:</b> <span data-no-i18n>${esc(s.admin_note)}</span></div>` : ''}
+    ${s.client_reply_text ? `<div class="st-reply"><b>رد العميل (${esc(fmtDate(s.client_replied_at))}):</b> <span data-no-i18n>${esc(s.client_reply_text)}</span></div>` : ''}
+    ${s.files.length ? `<div class="st-files">${s.files.map(f => `<button class="doc-btn" onclick="openFile('offer-attachments','${esc(f.file_path)}')"><span data-no-i18n>${esc(f.file_name || 'ملف')}</span><em>${esc(fmtDate(f.uploaded_at))}</em></button>`).join('')}</div>` : ''}
+    ${s.status === 'completed' ? '' : `<textarea id="note-${esc(s.id)}" rows="2" maxlength="1500" placeholder="ملاحظة أو المطلوب من العميل (اختياري للتحديث، مطلوب عند انتظار العميل)" style="margin-top:10px;"></textarea>
+    <div class="st-actions">
+      ${s.status !== 'in_progress' ? `<button class="btn ghost" onclick="upd('${esc(s.id)}','in_progress')">بدء العمل</button>` : ''}
+      <button class="btn ghost" onclick="upd('${esc(s.id)}','waiting_client')">بانتظار العميل</button>
+      <button class="btn gold" onclick="upd('${esc(s.id)}','completed')">تمت المرحلة ✓</button>
+      <label class="btn ghost" style="cursor:pointer;">رفع ملف<input type="file" hidden onchange="uploadFile('${esc(s.id)}', this)"></label>
+    </div>`}
+  </div>`).join('');
+}
+async function upd(sid, status){
+  const note = (document.getElementById('note-' + sid) || {}).value || '';
+  if(status === 'completed' && !confirm('تأكيد: هل اكتملت هذه المرحلة فعلاً؟ سيصل إشعار للعميل.')) return;
+  const { error } = await supabase.rpc('provider_update_stage', { p_stage: sid, p_status: status, p_note: note || null });
+  if(error){ alert(friendlyError(error)); return; }
+  await load();
+}
+async function uploadFile(sid, input){
+  const f = input.files && input.files[0]; if(!f) return;
+  if(f.size > 15 * 1024 * 1024){ alert('الحد الأقصى لحجم الملف 15 ميجابايت.'); return; }
+  const path = me.id + '/' + rid + '/' + sid + '/' + Date.now() + '_' + safeFileName(f.name);
+  const { error: e1 } = await supabase.storage.from('offer-attachments').upload(path, f);
+  if(e1){ alert(friendlyError(e1)); return; }
+  const { error: e2 } = await supabase.rpc('provider_add_stage_file', { p_stage: sid, p_path: path, p_name: f.name });
+  if(e2){ alert(friendlyError(e2)); return; }
+  await load();
+}
+async function openFile(bucket, path){
+  const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, 120);
+  if(error || !data){ alert('تعذّر فتح الملف.'); return; }
+  window.open(data.signedUrl, '_blank', 'noopener');
+}
+init();
+</script>
+<script src="/assets/js/icons.js?v=20261228b"></script>
+</body>
+</html>

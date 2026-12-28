@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 <title>متابعة مراحل التنفيذ — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228a">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -47,6 +47,7 @@
       <a href="procedures.html" class="side-link"><span class="ic">📋</span> الإجراءات</a>
       <a href="company-settings.html" class="side-link"><span class="ic">🏛️</span> بيانات الشركة</a>
       <a href="team.html" class="side-link"><span class="ic">🧑‍💼</span> الفريق</a>
+      <a href="providers.html" class="side-link"><span class="ic">🤝</span> المكاتب الشريكة</a>
     </nav>
     <div class="sidebar-footer">
       <button class="btn ghost w-full-flush" onclick="signOut()">تسجيل الخروج</button>
@@ -61,6 +62,17 @@
         <h1 class="page-title mt-10">متابعة مراحل التنفيذ</h1>
         <p id="clientNameLine" class="page-sub"></p>
 
+        <div id="assignBox" class="card" style="margin-bottom:16px;">
+          <h3 class="mb-10">🤝 المكتب المنفّذ</h3>
+          <p class="txt-soft" id="assignNow" style="margin:0 0 12px;">جارٍ التحميل...</p>
+          <div style="display:grid;grid-template-columns:1fr 140px 1fr auto;gap:8px;align-items:end;">
+            <div><label for="assignProv" style="font-size:12px;">المكتب الشريك</label><select id="assignProv"><option value="">— إتقان تنفّذ بنفسها —</option></select></div>
+            <div><label for="assignAmount" style="font-size:12px;">مستحق المكتب (ر.س)</label><input id="assignAmount" type="number" min="1" step="0.01" dir="ltr" placeholder="اختياري"></div>
+            <div><label for="assignDesc" style="font-size:12px;">البيان</label><input id="assignDesc" maxlength="150" placeholder="مثال: إصدار ترخيص ريادة أعمال"></div>
+            <button class="btn" style="margin:0;padding:11px 16px;" onclick="assignProvider()">حفظ</button>
+          </div>
+          <p class="hint" style="margin-top:8px;">المكتب يرى بيانات الطلب ومستندات العميل فقط، دون بريده أو جواله أو أسعار إتقان، ويُحدّث المراحل فتصل للعميل باسم إتقان.</p>
+        </div>
         <div id="paymentsBox" class="card" style="display:none;margin-bottom:16px;">
   <h3 class="mb-10">💳 الدفعات</h3>
   <div id="paymentsList"></div>
@@ -81,7 +93,7 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261228a"></script>
+<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
 <script>
 let profile;
 const requestId = new URLSearchParams(window.location.search).get('request_id');
@@ -104,12 +116,42 @@ async function init(){
 
     await loadStages();
     await loadPaymentsPanel();
+    await loadAssign();
   } catch(err){
     document.getElementById('stagesContainer').innerHTML = `<div class="alert-danger"><strong>⚠ خطأ فعلي:</strong><br>${esc(err.message || err)}</div>`;
     console.error(err);
   }
 }
 let contractDurationDays = null;
+// ---------- إسناد الطلب لمكتب شريك ----------
+async function loadAssign(){
+  const [{ data: provs }, { data: rq }] = await Promise.all([
+    supabase.from('service_providers').select('id, company_name, is_active').eq('is_itqan', false).eq('is_active', true).order('company_name'),
+    supabase.from('service_requests').select('assigned_provider_id, assigned_at, license_type, service_providers!service_requests_assigned_provider_id_fkey(company_name)').eq('id', requestId).single()
+  ]);
+  const sel = document.getElementById('assignProv');
+  sel.innerHTML = '<option value="">— إتقان تنفّذ بنفسها —</option>' + (provs || []).map(p => `<option value="${esc(p.id)}">${esc(p.company_name)}</option>`).join('');
+  sel.value = rq?.assigned_provider_id || '';
+  const lic = rq?.license_type === 'entrepreneur' ? ' · نوع الترخيص: ريادة أعمال' : '';
+  document.getElementById('assignNow').textContent = rq?.assigned_provider_id
+    ? 'مُسند حالياً إلى: ' + (rq.service_providers?.company_name || '—') + ' منذ ' + fmtDate(rq.assigned_at) + lic
+    : 'غير مُسند لمكتب — إتقان تنفّذ الطلب بنفسها' + lic + ((provs || []).length ? '' : ' (لا توجد مكاتب شريكة مفعّلة؛ أضفها من صفحة المكاتب الشريكة)');
+}
+async function assignProvider(){
+  const pid = document.getElementById('assignProv').value || null;
+  const amount = Number(document.getElementById('assignAmount').value || 0);
+  const desc = document.getElementById('assignDesc').value.trim();
+  const { error } = await supabase.from('service_requests').update({ assigned_provider_id: pid, assigned_at: pid ? new Date().toISOString() : null }).eq('id', requestId);
+  if(error){ alert(friendlyError(error)); return; }
+  if(pid && amount > 0){
+    const { error: e2 } = await supabase.from('provider_dues').insert({ provider_id: pid, request_id: requestId, amount, description: desc || null });
+    if(e2){ alert('تم الإسناد، لكن تعذّر تسجيل المستحق: ' + friendlyError(e2)); }
+  }
+  if(pid) await createNotification(pid, 'أُسند إليك طلب جديد', desc || 'افتح الطلب لبدء التنفيذ', '../provider/request.html?id=' + requestId);
+  document.getElementById('assignAmount').value = ''; document.getElementById('assignDesc').value = '';
+  await loadAssign();
+  alert(pid ? 'تم إسناد الطلب للمكتب ✓' : 'تم إلغاء الإسناد — إتقان تنفّذ بنفسها');
+}
 
 function renderDurationCard(stages){
   const firstStarted = stages.find(s => s.started_at)?.started_at;
@@ -287,6 +329,6 @@ async function confirmPayment(id){
 
 init();
 </script>
-<script src="/assets/js/icons.js?v=20261228a"></script>
+<script src="/assets/js/icons.js?v=20261228b"></script>
 </body>
 </html>

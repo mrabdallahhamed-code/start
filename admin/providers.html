@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://fpjaupjwikaaxehcqprk.supabase.co; connect-src 'self' https://fpjaupjwikaaxehcqprk.supabase.co wss://fpjaupjwikaaxehcqprk.supabase.co https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2E7D5B">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
+
+<title>المكاتب الشريكة — إتقان</title>
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
+<script src="/assets/js/security.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<style>
+.pa-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start;}
+.pa-prov{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-2);flex-wrap:wrap;}
+.pa-prov:last-child{border-bottom:0;}
+.pa-prov h4{margin:0 0 4px;font-size:15px;}
+.pa-meta{font-size:12.5px;color:var(--ink-3);display:flex;gap:10px;flex-wrap:wrap;}
+.pa-tag{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#F1F5F9;color:var(--ink-2);}
+.pa-tag.ok{background:#ECFDF5;color:#047857;} .pa-tag.warn{background:#FFFBEB;color:#B45309;}
+.pa-actions{display:flex;gap:8px;flex-wrap:wrap;} .pa-actions .btn{margin:0;padding:7px 12px;font-size:12.5px;}
+.pa-link{display:flex;gap:8px;margin-top:10px;} .pa-link input{direction:ltr;font-size:12px;}
+.pa-dlg{position:fixed;inset:0;background:rgba(11,18,32,.55);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;}
+.pa-dlg.open{display:flex;} .pa-dlg .card{max-width:760px;width:100%;max-height:85vh;overflow:auto;white-space:pre-wrap;line-height:1.9;font-size:13.5px;}
+@media(max-width:1000px){.pa-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><img src="../assets/images/mubtada-mark.png" alt="مبتدأ من إتقان" width="34" height="36" class="brand-mark"><span class="brand-name">مبتدأ <small>من إتقان</small></span></div>
+    <nav>
+      <a href="tasks.html" class="side-link"><span class="ic">✅</span> مهام اليوم</a>
+      <a href="dashboard.html" class="side-link"><span class="ic">🏠</span> نظرة عامة</a>
+      <a href="clients.html" class="side-link"><span class="ic">👥</span> العملاء وتصنيفاتها</a>
+      <a href="requests.html" class="side-link"><span class="ic">🏢</span> طلبات العروض</a>
+      <a href="post-incorp.html" class="side-link"><span class="ic">🗂️</span> خدمات ما بعد التأسيس</a>
+      <a href="procedures.html" class="side-link"><span class="ic">📋</span> الإجراءات</a>
+      <a href="company-settings.html" class="side-link"><span class="ic">🏛️</span> بيانات الشركة</a>
+      <a href="team.html" class="side-link"><span class="ic">🧑‍💼</span> الفريق</a>
+      <a href="providers.html" class="side-link active"><span class="ic">🤝</span> المكاتب الشريكة</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn ghost w-full-flush" onclick="signOut()">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <div class="app-col">
+    <header class="app-topbar"><div id="notifBellContainer"></div></header>
+    <main class="app-main">
+      <div class="app-main-inner">
+        <h1 class="page-title">المكاتب الشريكة</h1>
+        <p class="page-sub">المكاتب التي تنفّذ طلبات عملاء إتقان من الباطن (مثل ترخيص ريادة الأعمال). العميل يبقى عميل إتقان دائماً.</p>
+        <div class="pa-grid">
+          <div>
+            <div class="card"><div class="cc-card-head"><h3>المكاتب</h3></div><div id="provList"><p class="txt-soft">جارٍ التحميل...</p></div></div>
+            <div class="card" style="margin-top:22px;">
+              <div class="cc-card-head"><h3>المستحقات</h3><span class="txt-soft" id="duesSum"></span></div>
+              <div id="duesList"><p class="txt-soft">جارٍ التحميل...</p></div>
+            </div>
+          </div>
+          <aside class="cc-side">
+            <div class="card">
+              <div class="cc-card-head"><h3>دعوة مكتب جديد</h3></div>
+              <label for="invName">اسم المكتب</label><input id="invName" maxlength="120">
+              <label for="invEmail">بريد المكتب</label><input id="invEmail" type="email" dir="ltr" maxlength="160">
+              <label for="invType">نوع الخدمة</label>
+              <select id="invType"><option value="entrepreneur">ترخيص ريادة الأعمال</option><option value="regular">الترخيص الاستثماري الاعتيادي</option><option value="entrepreneur,regular">الاثنان</option></select>
+              <button class="btn gold" style="width:100%;margin-top:12px;" onclick="createInvite()">إنشاء رابط الدعوة</button>
+              <div id="invOut"></div>
+              <p class="hint" style="margin-top:10px;">أرسل الرابط للمكتب. ينشئ حساباً بنفس البريد، ثم يقبل الدعوة ويوقّع الاتفاقية إلكترونياً. الرابط صالح 14 يوماً ولمرة واحدة.</p>
+            </div>
+            <div class="card"><div class="cc-card-head"><h3>دعوات لم تُستخدم</h3></div><div id="invList"></div></div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="pa-dlg" id="agrDlg" onclick="if(event.target===this)this.classList.remove('open')"><div class="card" id="agrText" data-no-i18n></div></div>
+<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
+<script>
+let me, provs = [];
+const joinLink = t => location.origin + '/provider/join.html?token=' + t;
+async function init(){
+  me = await requireRole(['admin']); if(!me) return;
+  initNotificationBell(me.id);
+  await Promise.all([loadProviders(), loadInvites(), loadDues()]);
+}
+async function loadProviders(){
+  const [{ data: ps, error }, { data: ags }, { data: rqs }, { data: dues }] = await Promise.all([
+    supabase.from('service_providers').select('id, company_name, is_active, service_types, created_at').eq('is_itqan', false).order('created_at', { ascending:false }),
+    supabase.from('provider_agreements').select('id, provider_id, version, signer_name, signed_at'),
+    supabase.from('service_requests').select('id, assigned_provider_id, status').not('assigned_provider_id', 'is', null),
+    supabase.from('provider_dues').select('provider_id, amount, status')
+  ]);
+  const box = document.getElementById('provList');
+  if(error){ box.innerHTML = '<p class="msg err">' + esc(friendlyError(error)) + '</p>'; return; }
+  provs = ps || [];
+  if(!provs.length){ box.innerHTML = '<p class="txt-soft">لا توجد مكاتب شريكة بعد. ابدأ بإنشاء رابط دعوة من الجانب.</p>'; return; }
+  box.innerHTML = provs.map(p => {
+    const ag = (ags || []).filter(a => a.provider_id === p.id).sort((a, b) => b.version - a.version)[0];
+    const mine = (rqs || []).filter(r => r.assigned_provider_id === p.id);
+    const active = mine.filter(r => !['completed','cancelled'].includes(r.status)).length;
+    const due = (dues || []).filter(d => d.provider_id === p.id && d.status === 'due').reduce((a, d) => a + Number(d.amount), 0);
+    const types = (p.service_types || []).map(t => t === 'entrepreneur' ? 'ريادة أعمال' : 'اعتيادي').join(' + ') || '—';
+    return `<div class="pa-prov"><div>
+      <h4>${esc(p.company_name)}</h4>
+      <div class="pa-meta"><span>${esc(types)}</span><span>طلبات جارية: ${esc(fmtNum(active))} من ${esc(fmtNum(mine.length))}</span><span>مستحق: ${esc(fmtMoney(due))}</span></div>
+      <div class="pa-meta" style="margin-top:6px;">${p.is_active ? '<span class="pa-tag ok">مفعّل</span>' : '<span class="pa-tag warn">موقوف</span>'}
+        ${ag ? `<span class="pa-tag ok">وقّع الاتفاقية ${esc(fmtDate(ag.signed_at))}</span>` : '<span class="pa-tag warn">لم يوقّع الاتفاقية بعد</span>'}</div>
+    </div><div class="pa-actions">
+      ${ag ? `<button class="btn ghost" onclick="showAgreement('${esc(ag.id)}')">الاتفاقية الموقّعة</button>` : ''}
+      <button class="btn ${p.is_active ? 'ghost' : 'gold'}" onclick="toggleActive('${esc(p.id)}', ${p.is_active ? 'false' : 'true'})">${p.is_active ? 'إيقاف' : 'تفعيل'}</button>
+    </div></div>`;
+  }).join('');
+  const sel = document.getElementById('dueProv');
+  if(sel) sel.innerHTML = provs.map(p => `<option value="${esc(p.id)}">${esc(p.company_name)}</option>`).join('');
+}
+async function toggleActive(id, on){
+  if(!on && !confirm('إيقاف المكتب يمنعه من الدخول ورؤية أي طلب فوراً. متابعة؟')) return;
+  const { error } = await supabase.from('service_providers').update({ is_active: on }).eq('id', id);
+  if(error){ alert(friendlyError(error)); return; }
+  loadProviders();
+}
+async function showAgreement(id){
+  const { data } = await supabase.from('provider_agreements').select('signer_name, signed_at, version, agreement_hash, agreement_snapshot').eq('id', id).single();
+  if(!data) return;
+  document.getElementById('agrText').textContent = 'الموقّع: ' + data.signer_name + ' — ' + fmtDate(data.signed_at) + ' — الإصدار ' + data.version + '\nبصمة النص: ' + data.agreement_hash + '\n\n' + data.agreement_snapshot;
+  document.getElementById('agrDlg').classList.add('open');
+}
+async function createInvite(){
+  const name = document.getElementById('invName').value.trim();
+  const email = document.getElementById('invEmail').value.trim().toLowerCase();
+  if(name.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ alert('اكتب اسم المكتب وبريداً صحيحاً.'); return; }
+  const types = document.getElementById('invType').value.split(',');
+  const { data, error } = await supabase.from('provider_invites').insert({ company_name: name, email, service_types: types }).select('token').single();
+  if(error){ alert(friendlyError(error)); return; }
+  const link = joinLink(data.token);
+  const wa = 'https://wa.me/?text=' + encodeURIComponent('مرحباً، يسعد إتقان لخدمات الأعمال انضمام مكتبكم إلى شبكة المكاتب الشريكة على منصة مبتدأ. أنشئوا الحساب بالبريد ' + email + ' عبر الرابط التالي، ثم وقّعوا الاتفاقية إلكترونياً:\n' + link);
+  document.getElementById('invOut').innerHTML = `<div class="pa-link"><input id="invLink" readonly value="${esc(link)}"><button class="btn ghost" style="margin:0;" onclick="navigator.clipboard.writeText(document.getElementById('invLink').value);this.textContent='تم النسخ ✓'">نسخ</button></div><a class="btn ghost" style="width:100%;margin-top:8px;" target="_blank" rel="noopener" href="${esc(wa)}">إرسال الدعوة عبر واتساب</a>`;
+  document.getElementById('invName').value = ''; document.getElementById('invEmail').value = '';
+  loadInvites();
+}
+async function loadInvites(){
+  const { data } = await supabase.from('provider_invites').select('id, company_name, email, token, expires_at').is('used_at', null).gt('expires_at', new Date().toISOString()).order('created_at', { ascending:false });
+  const box = document.getElementById('invList');
+  box.innerHTML = (data || []).length ? data.map(i => `<div class="pa-prov"><div><h4>${esc(i.company_name)}</h4><div class="pa-meta"><span dir="ltr">${esc(i.email)}</span><span>ينتهي ${esc(fmtDate(i.expires_at))}</span></div></div>
+    <div class="pa-actions"><button class="btn ghost" onclick="navigator.clipboard.writeText('${esc(joinLink(i.token))}');this.textContent='تم النسخ ✓'">نسخ الرابط</button><button class="btn ghost" onclick="cancelInvite('${esc(i.id)}')">إلغاء</button></div></div>`).join('') : '<p class="txt-soft">لا توجد دعوات معلّقة.</p>';
+}
+async function cancelInvite(id){
+  if(!confirm('إلغاء هذه الدعوة؟ لن يعمل رابطها بعد ذلك.')) return;
+  await supabase.from('provider_invites').update({ expires_at: new Date().toISOString() }).eq('id', id);
+  loadInvites();
+}
+async function loadDues(){
+  const { data, error } = await supabase.from('provider_dues').select('id, provider_id, request_id, amount, description, status, paid_at, paid_ref, created_at, service_providers(company_name)').order('created_at', { ascending:false }).limit(200);
+  const box = document.getElementById('duesList');
+  if(error){ box.innerHTML = '<p class="msg err">' + esc(friendlyError(error)) + '</p>'; return; }
+  const ds = data || [];
+  const due = ds.filter(d => d.status === 'due').reduce((a, d) => a + Number(d.amount), 0);
+  document.getElementById('duesSum').textContent = 'غير مصروف: ' + fmtMoney(due);
+  box.innerHTML = ds.length ? `<table><thead><tr><th>المكتب</th><th>الطلب</th><th>البيان</th><th>المبلغ</th><th>الحالة</th><th></th></tr></thead><tbody>${ds.map(d => `<tr>
+    <td>${esc(d.service_providers?.company_name || '—')}</td>
+    <td>${d.request_id ? '<a href="journey-tracker.html?request_id=' + esc(d.request_id) + '">#' + esc(String(d.request_id).slice(0, 8).toUpperCase()) + '</a>' : '—'}</td>
+    <td>${esc(d.description || '—')}</td><td>${esc(fmtMoney(d.amount))}</td>
+    <td>${d.status === 'paid' ? '<span class="pa-tag ok">صُرف ' + esc(fmtDate(d.paid_at)) + '</span>' : '<span class="pa-tag warn">مستحق</span>'}</td>
+    <td>${d.status === 'due' ? `<button class="btn ghost" style="margin:0;padding:6px 10px;font-size:12px;" onclick="markPaid('${esc(d.id)}')">تسجيل الصرف</button>` : esc(d.paid_ref || '')}</td></tr>`).join('')}</tbody></table>`
+    : '<p class="txt-soft">لا توجد مستحقات. تُسجَّل عند إسناد طلب لمكتب من صفحة متابعة التنفيذ.</p>';
+}
+async function markPaid(id){
+  const ref = prompt('مرجع التحويل أو رقم السند (اختياري):', '');
+  if(ref === null) return;
+  const { error } = await supabase.from('provider_dues').update({ status: 'paid', paid_at: new Date().toISOString(), paid_ref: ref.trim().slice(0, 80) || null }).eq('id', id);
+  if(error){ alert(friendlyError(error)); return; }
+  const d = (await supabase.from('provider_dues').select('provider_id, amount').eq('id', id).single()).data;
+  if(d) await createNotification(d.provider_id, 'تم صرف مستحق', fmtMoney(d.amount), '../provider/dues.html');
+  loadDues(); loadProviders();
+}
+init();
+</script>
+<script src="/assets/js/icons.js?v=20261228b"></script>
+</body>
+</html>

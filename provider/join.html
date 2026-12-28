@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-force-ar>
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://fpjaupjwikaaxehcqprk.supabase.co; connect-src 'self' https://fpjaupjwikaaxehcqprk.supabase.co wss://fpjaupjwikaaxehcqprk.supabase.co https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+<title>دعوة مكتب شريك — بوابة المكاتب الشريكة</title>
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
+<script src="/assets/js/security.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.pv-hero{position:relative;overflow:hidden;background:#0B1220;color:#CBD5E1;border-radius:24px;padding:30px 34px;margin:8px 0 22px;}
+.pv-hero::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 200deg at 65% 35%,rgba(14,159,110,.5),rgba(14,165,164,.3),rgba(79,70,229,.5),rgba(14,159,110,.5));filter:blur(70px);opacity:.55;pointer-events:none;}
+.pv-hero > *{position:relative;}
+.pv-hero h1{color:#fff !important;font-size:clamp(22px,2.4vw,30px);margin:6px 0 8px;font-weight:800;}
+.pv-hero p{margin:0;color:#CBD5E1;}
+.pv-kicker{display:inline-block;font-size:11.5px;font-weight:700;color:#5EEAD4;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.25);padding:4px 10px;border-radius:999px;}
+.pv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px;}
+.pv-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh-1);}
+.pv-stat strong{display:block;font-size:clamp(19px,4.6vw,28px);white-space:nowrap;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.pv-stat span{font-size:12.5px;color:var(--ink-3);}
+.pv-stat.is-alert strong{color:var(--g3);}
+.pv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.pv-req{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:inherit;box-shadow:var(--sh-1);transition:transform .2s,box-shadow .2s,border-color .2s;}
+.pv-req:hover{transform:translateY(-3px);box-shadow:var(--sh-3);border-color:rgba(14,165,164,.35);}
+.pv-req-top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.pv-req h3{margin:0;font-size:16px;font-weight:800;}
+.pv-tag{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#F1F5F9;color:var(--ink-2);white-space:nowrap;}
+.pv-tag.ent{background:#EEF2FF;color:var(--g3);}
+.pv-tag.wait{background:#FFFBEB;color:#B45309;}
+.pv-meta{font-size:12.5px;color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;}
+.pv-bar{height:6px;background:#F1F5F9;border-radius:6px;overflow:hidden;}
+.pv-bar i{display:block;height:100%;background:var(--grad);border-radius:6px;}
+.pv-empty{background:#fff;border:1px dashed #CBD5E1;border-radius:18px;padding:34px;text-align:center;color:var(--ink-3);}
+.pv-empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:6px;}
+.agr-doc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 32px;max-height:56vh;overflow:auto;line-height:1.95;font-size:14px;color:var(--ink-2);}
+.agr-doc h2{font-size:20px;margin:0 0 12px;color:var(--ink);} .agr-doc h3{font-size:15px;margin:18px 0 6px;color:var(--ink);} .agr-doc p{margin:0 0 8px;}
+.agr-sign{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;margin-top:16px;}
+.agr-ok{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin-top:12px;color:var(--ink-2);}
+.agr-ok input{width:18px;height:18px;margin-top:3px;flex-shrink:0;}
+.agr-signed{display:flex;gap:10px;align-items:center;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:12px;padding:12px 16px;font-size:13.5px;margin-bottom:14px;}
+@media(max-width:900px){.pv-stats{grid-template-columns:1fr 1fr;}.agr-sign{grid-template-columns:1fr;}.agr-doc{padding:18px;}}
+</style>
+</head>
+<body>
+<main data-no-i18n class="auth-wrap" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;">
+  <div class="card" style="max-width:520px;width:100%;padding:34px;">
+    <div style="text-align:center;margin-bottom:18px;"><img src="../assets/images/mubtada-mark.png" alt="" width="52" height="55"></div>
+    <span class="pv-kicker" style="background:#EEF2FF;color:var(--g3);border-color:#C7D2FE;">دعوة مكتب شريك</span>
+    <h1 class="page-title" style="margin:12px 0 8px;">انضم إلى شبكة مكاتب إتقان</h1>
+    <p class="page-sub" id="jSub">دعتك إتقان لخدمات الأعمال لتنفيذ طلبات عملائها عبر منصة مبتدأ. الخطوة الأولى: الدخول بالبريد الذي وصلتك عليه الدعوة.</p>
+    <div id="jActions" style="display:flex;flex-direction:column;gap:10px;margin-top:18px;"></div>
+    <p class="msg" id="msg"></p>
+  </div>
+</main><script src="../assets/js/supabaseClient.js?v=20261228b"></script>
+<script>
+window.showMsg = window.showMsg || function(id, kind, text){ const e = document.getElementById(id); if(!e) return; e.className = 'msg ' + kind; e.textContent = text; };
+const token = new URLSearchParams(location.search).get('token') || '';
+async function init(){
+  const box = document.getElementById('jActions');
+  if(!/^[0-9a-f]{20,64}$/i.test(token)){ box.innerHTML = '<p class="msg err">رابط الدعوة غير صالح. اطلب من إتقان رابطاً جديداً.</p>'; return; }
+  try{ sessionStorage.setItem('providerInvite', token); }catch(e){}
+  const profile = await getCurrentProfile();
+  const back = encodeURIComponent('/provider/join.html?token=' + token);
+  if(!profile){
+    box.innerHTML = `<a class="btn gold" href="/auth/register.html">أنشئ حساب المكتب</a><a class="btn ghost" href="/auth/login.html?next=${back}">لدي حساب — تسجيل الدخول</a>`;
+    return;
+  }
+  if(profile.role === 'provider'){ try{ sessionStorage.removeItem('providerInvite'); }catch(e){} location.replace('/provider/dashboard.html'); return; }
+  box.innerHTML = `<p class="txt-soft" style="margin:0;">أنت مسجّل الدخول باسم <b data-no-i18n>${esc(profile.full_name || profile.email || '')}</b>.</p><button class="btn gold" id="acceptBtn" onclick="accept()">قبول الدعوة وتفعيل حساب المكتب</button><button class="btn ghost" onclick="signOut()">الدخول بحساب آخر</button>`;
+}
+async function accept(){
+  const b = document.getElementById('acceptBtn'); b.disabled = true;
+  const { error } = await supabase.rpc('provider_accept_invite', { p_token: token });
+  b.disabled = false;
+  if(error){ showMsg('msg','err', friendlyError(error)); return; }
+  try{ sessionStorage.removeItem('providerInvite'); }catch(e){}
+  location.replace('/provider/agreement.html');
+}
+init();
+</script>
+<script src="/assets/js/icons.js?v=20261228b"></script>
+</body>
+</html>

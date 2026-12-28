@@ -12,12 +12,12 @@
 <meta name="theme-color" content="#2E7D5B">
 <link rel="icon" type="image/png" href="/assets/icons/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228a">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/config.js"></script>
-<script src="../assets/js/i18n.js?v=20261228a"></script>
-<script src="../assets/js/supabaseClient.js?v=20261228a"></script>
+<script src="../assets/js/i18n.js?v=20261228b"></script>
+<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
 <script src="/assets/js/auth-common.js"></script>
 <style>
   #langToggleBtn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--white);font-size:11px;font-weight:800;cursor:pointer;color:var(--green-dark);letter-spacing:.5px;}
@@ -70,8 +70,11 @@ try{ const e = localStorage.getItem('mub_email'); if(e){ document.getElementById
 async function afterLogin(){
   const profile = await getCurrentProfile();
   if(!profile){ showMsg('msg','err', L('تعذر تحميل بيانات الحساب. حاول مرة أخرى.','Could not load your account. Please try again.')); await supabase.auth.signOut(); return; }
-  if(profile.role === 'provider'){ await supabase.auth.signOut(); showMsg('msg','err', L('هذا النوع من الحسابات غير مفعّل حالياً.','This account type is not enabled.')); return; }
-  const next = safeInternalPath(params.get('next') || '');
+  let next = safeInternalPath(params.get('next') || '');
+  if(!next){ try{ const t = sessionStorage.getItem('providerInvite'); if(t) next = '/provider/join.html?token=' + encodeURIComponent(t); }catch(x){} }
+  // دعوة مكتب شريك: نعود لصفحة قبول الدعوة أياً كان نوع الحساب الحالي
+  if(next && next.startsWith('/provider/join')){ window.location.replace(next); return; }
+  if(profile.role === 'provider'){ window.location.replace(next && next.startsWith('/provider/') ? next : '/provider/dashboard.html'); return; }
   if(profile.role === 'admin'){
     if(!(await adminMfaOk())){ window.location.replace('/auth/mfa.html?next=' + encodeURIComponent(next || '/admin/dashboard.html')); return; }
     window.location.replace(next && next.startsWith('/admin/') ? next : '/admin/dashboard.html'); return;
@@ -130,7 +133,7 @@ document.getElementById('forgotBtn').addEventListener('click', async () => {
 // إن كان مسجّلاً أصلاً
 (async () => { const { data: { session } } = await supabase.auth.getSession(); if(session) afterLogin(); })();
 </script>
-<script src="/assets/js/icons.js?v=20261228a"></script>
-<script src="/assets/js/auth-hero.js?v=20261228a"></script>
+<script src="/assets/js/icons.js?v=20261228b"></script>
+<script src="/assets/js/auth-hero.js?v=20261228b"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>طلبات العروض — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228a">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -33,6 +33,7 @@
       <a href="procedures.html" class="side-link"><span class="ic">📋</span> الإجراءات</a>
       <a href="company-settings.html" class="side-link"><span class="ic">🏛️</span> بيانات الشركة</a>
       <a href="team.html" class="side-link"><span class="ic">🧑‍💼</span> الفريق</a>
+      <a href="providers.html" class="side-link"><span class="ic">🤝</span> المكاتب الشريكة</a>
     </nav>
     <div class="sidebar-footer">
       <button class="btn ghost w-full-flush" onclick="signOut()">تسجيل الخروج</button>
@@ -57,7 +58,7 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261228a"></script>
+<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
 <script>
 async function init(){
   const profile = await requireRole(['admin']);
@@ -70,12 +71,14 @@ async function loadAllRequests(){
   const body = document.getElementById('allRequestsBody');
   const { data: requests, error } = await supabase
     .from('service_requests')
-    .select('id, status, activity_type, path, entity_type_known, saudi_entity_type, created_at, client_id, incorporation_completed_at, clients(profiles(full_name))')
+    .select('id, status, activity_type, path, entity_type_known, saudi_entity_type, created_at, client_id, incorporation_completed_at, license_type, entrepreneur_data, assigned_provider_id, clients(profiles(full_name))')
     .order('created_at', {ascending:false});
 
   if(error){ body.innerHTML = `<tr><td colspan="5">${esc(error.message)}</td></tr>`; return; }
   if(!requests || !requests.length){ body.innerHTML = '<tr><td colspan="5">لا توجد طلبات بعد</td></tr>'; return; }
 
+  const { data: provs } = await supabase.from('service_providers').select('id, company_name').eq('is_itqan', false);
+  const provName = {}; (provs || []).forEach(p => provName[p.id] = p.company_name);
   const { data: offers } = await supabase.from('offers').select('id, request_id, status');
   const { data: allContracts } = await supabase.from('contracts').select('offer_id, itqan_signed_at');
   const contractSignedMap = {};
@@ -142,9 +145,15 @@ async function loadAllRequests(){
       ? `🇸🇦 سعودي<br><span style="font-size:11px;color:var(--ink-soft);">${r.entity_type_known ? esc(ENTITY_LABELS[r.saudi_entity_type] || r.saudi_entity_type || '—') : 'كيان غير محدد'}</span>`
       : `🌍 استثمار أجنبي<br><span style="font-size:11px;color:var(--ink-soft);">${esc(r.activity_type || '—')}</span>`;
 
+    const ENT_L = { nationality:'الجنسية', residency:'الإقامة', email:'البريد', phone:'الجوال', partners:'الشركاء', activity:'النشاط', manager_in_ksa:'مدير داخل المملكة', manager_reason:'سبب تعيين مدير', trade_names:'الأسماء التجارية', attendance:'الحضور' };
+    const e = r.entrepreneur_data || {};
+    const entCell = r.license_type === 'entrepreneur'
+      ? `🚀 ريادة أعمال<details style="margin-top:4px;font-size:11.5px;"><summary style="cursor:pointer;color:var(--g2);">بيانات الطلب</summary>${Object.keys(ENT_L).filter(k => e[k]).map(k => `<div><b>${esc(ENT_L[k])}:</b> ${esc(Array.isArray(e[k]) ? e[k].join('، ') : e[k])}</div>`).join('')}</details>`
+      : pathCell;
+    const provLine = r.assigned_provider_id ? `<div style="font-size:11px;color:var(--ink-soft);margin-top:4px;">🤝 ${esc(provName[r.assigned_provider_id] || 'مكتب شريك')}</div>` : '';
     return `<tr>
       <td>${esc(r.clients?.profiles?.full_name || r.client_id)}</td>
-      <td>${pathCell}</td>
+      <td>${entCell}${provLine}</td>
       <td>${esc(offerCount)} عرض</td>
       <td>${statusLabel}${stallBadge}</td>
       <td>${actionCell}</td>
@@ -154,6 +163,6 @@ async function loadAllRequests(){
 
 init();
 </script>
-<script src="/assets/js/icons.js?v=20261228a"></script>
+<script src="/assets/js/icons.js?v=20261228b"></script>
 </body>
 </html>

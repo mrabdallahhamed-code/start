@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>طلبات التأسيس — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228a">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -81,7 +81,7 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261228a"></script>
+<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
 <script>
 let profile, assessmentDone, clientPath;
 const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
@@ -129,7 +129,7 @@ async function loadRequests(){
     const canEdit = r.status === 'pending_admin_review' && (Date.now() - new Date(r.created_at).getTime()) < TWO_HOURS_MS;
     const simamReady = r.simam_sync_status === 'synced';
     const isSaudiPath = r.path === 'saudi_national';
-    const editHref = isSaudiPath ? `status-assessment.html?edit_id=${esc(r.id)}` : `request-offers.html?edit_id=${esc(r.id)}`;
+    const editHref = r.license_type === 'entrepreneur' ? 'entrepreneur.html' : (isSaudiPath ? `status-assessment.html?edit_id=${esc(r.id)}` : `request-offers.html?edit_id=${esc(r.id)}`);
     const subLine = isSaudiPath
       ? `نوع التأسيس: سعودي${r.entity_type_known ? ' — ' + esc(ENTITY_LABELS[r.saudi_entity_type] || r.saudi_entity_type || '—') : ' — نوع الكيان غير محدد'}`
       : `النشاط: <span>${esc(r.activity_type || '—')}</span>`;
@@ -165,7 +165,7 @@ async function goToSimam(requestId){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261228a"></script>
-<script src="/assets/js/icons.js?v=20261228a"></script>
+<script src="/assets/js/i18n-app.js?v=20261228b"></script>
+<script src="/assets/js/icons.js?v=20261228b"></script>
 </body>
 </html>

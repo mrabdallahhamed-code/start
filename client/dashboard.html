@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>لوحة العميل — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228a">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -155,8 +155,8 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261228a"></script>
-<script src="../assets/js/i18n.js?v=20261228a"></script>
+<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
+<script src="../assets/js/i18n.js?v=20261228b"></script>
 <script>
 let profile, clientRow;
 
@@ -308,6 +308,10 @@ async function renderNextStep({ latestRequest, isSaudiPath, hasAccepted, totalOf
   }
 
 
+  // ترخيص ريادة الأعمال له نموذج طلب خاص
+  if(step && clientRow?.license_type === 'entrepreneur' && /^request-offers/.test(step.link || '')){
+    step = { ...step, title:'أكمل طلب ترخيص ريادة الأعمال', text:'أربع خطوات قصيرة: بياناتك، نشاطك، الأسماء التجارية، والمستندات.', link:'entrepreneur.html', btn:'متابعة الطلب' };
+  }
   // ----- الواجهة الرئيسية -----
   const hl = document.getElementById('ccHeadline'), sub = document.getElementById('ccSub'), cta = document.getElementById('ccCta');
   const hero = document.getElementById('ccHero');
@@ -355,7 +359,7 @@ async function loadRecentMsgs(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261228a"></script>
-<script src="/assets/js/icons.js?v=20261228a"></script>
+<script src="/assets/js/i18n-app.js?v=20261228b"></script>
+<script src="/assets/js/icons.js?v=20261228b"></script>
 </body>
 </html>

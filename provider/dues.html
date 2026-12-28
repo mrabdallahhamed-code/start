@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-force-ar>
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://fpjaupjwikaaxehcqprk.supabase.co; connect-src 'self' https://fpjaupjwikaaxehcqprk.supabase.co wss://fpjaupjwikaaxehcqprk.supabase.co https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+<title>المستحقات — بوابة المكاتب الشريكة</title>
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
+<script src="/assets/js/security.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.pv-hero{position:relative;overflow:hidden;background:#0B1220;color:#CBD5E1;border-radius:24px;padding:30px 34px;margin:8px 0 22px;}
+.pv-hero::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 200deg at 65% 35%,rgba(14,159,110,.5),rgba(14,165,164,.3),rgba(79,70,229,.5),rgba(14,159,110,.5));filter:blur(70px);opacity:.55;pointer-events:none;}
+.pv-hero > *{position:relative;}
+.pv-hero h1{color:#fff !important;font-size:clamp(22px,2.4vw,30px);margin:6px 0 8px;font-weight:800;}
+.pv-hero p{margin:0;color:#CBD5E1;}
+.pv-kicker{display:inline-block;font-size:11.5px;font-weight:700;color:#5EEAD4;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.25);padding:4px 10px;border-radius:999px;}
+.pv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px;}
+.pv-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh-1);}
+.pv-stat strong{display:block;font-size:clamp(19px,4.6vw,28px);white-space:nowrap;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.pv-stat span{font-size:12.5px;color:var(--ink-3);}
+.pv-stat.is-alert strong{color:var(--g3);}
+.pv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.pv-req{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:inherit;box-shadow:var(--sh-1);transition:transform .2s,box-shadow .2s,border-color .2s;}
+.pv-req:hover{transform:translateY(-3px);box-shadow:var(--sh-3);border-color:rgba(14,165,164,.35);}
+.pv-req-top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.pv-req h3{margin:0;font-size:16px;font-weight:800;}
+.pv-tag{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#F1F5F9;color:var(--ink-2);white-space:nowrap;}
+.pv-tag.ent{background:#EEF2FF;color:var(--g3);}
+.pv-tag.wait{background:#FFFBEB;color:#B45309;}
+.pv-meta{font-size:12.5px;color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;}
+.pv-bar{height:6px;background:#F1F5F9;border-radius:6px;overflow:hidden;}
+.pv-bar i{display:block;height:100%;background:var(--grad);border-radius:6px;}
+.pv-empty{background:#fff;border:1px dashed #CBD5E1;border-radius:18px;padding:34px;text-align:center;color:var(--ink-3);}
+.pv-empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:6px;}
+.agr-doc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 32px;max-height:56vh;overflow:auto;line-height:1.95;font-size:14px;color:var(--ink-2);}
+.agr-doc h2{font-size:20px;margin:0 0 12px;color:var(--ink);} .agr-doc h3{font-size:15px;margin:18px 0 6px;color:var(--ink);} .agr-doc p{margin:0 0 8px;}
+.agr-sign{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;margin-top:16px;}
+.agr-ok{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin-top:12px;color:var(--ink-2);}
+.agr-ok input{width:18px;height:18px;margin-top:3px;flex-shrink:0;}
+.agr-signed{display:flex;gap:10px;align-items:center;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:12px;padding:12px 16px;font-size:13.5px;margin-bottom:14px;}
+@media(max-width:900px){.pv-stats{grid-template-columns:1fr 1fr;}.agr-sign{grid-template-columns:1fr;}.agr-doc{padding:18px;}}
+</style>
+</head>
+<body>
+<div class="app-shell" data-no-i18n>
+  <aside class="sidebar">
+    <div class="brand"><img src="../assets/images/mubtada-mark.png" alt="مبتدأ من إتقان" width="34" height="36" class="brand-mark"><span class="brand-name">مبتدأ <small>بوابة المكاتب الشريكة</small></span></div>
+    <nav>
+      <a href="dashboard.html" class="side-link"><span class="ic">🏠</span> لوحة المكتب</a>
+      <a href="dues.html" class="side-link active"><span class="ic">💰</span> المستحقات</a>
+      <a href="agreement.html" class="side-link"><span class="ic">📜</span> الاتفاقية</a>
+      </nav>
+    <div class="sidebar-footer"><button class="btn ghost w-full-flush" onclick="signOut()">تسجيل الخروج</button></div>
+  </aside>
+  <div class="app-col">
+    <header class="app-topbar"><div id="notifBellContainer"></div></header>
+    <main class="app-main"><div class="app-main-inner">
+        <h1 class="page-title">المستحقات</h1>
+        <p class="page-sub">مستحقات مكتبك عن كل طلب كما سجّلتها إتقان، وحالة صرفها.</p>
+        <div class="pv-stats" id="duStats"></div>
+        <div class="card"><div id="duList"><p class="txt-soft">جارٍ التحميل...</p></div></div>
+    </div></main>
+  </div>
+</div>
+<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
+<script>
+window.showMsg = window.showMsg || function(id, kind, text){ const e = document.getElementById(id); if(!e) return; e.className = 'msg ' + kind; e.textContent = text; };
+async function init(){
+  const me = await requireRole(['provider']); if(!me) return;
+  initNotificationBell(me.id);
+  const { data, error } = await supabase.from('provider_dues').select('id, request_id, amount, description, status, paid_at, paid_ref, created_at').order('created_at', { ascending:false });
+  const box = document.getElementById('duList');
+  if(error){ box.innerHTML = '<p class="msg err">' + esc(friendlyError(error)) + '</p>'; return; }
+  const ds = data || [];
+  const sum = s => ds.filter(d => !s || d.status === s).reduce((a, d) => a + Number(d.amount), 0);
+  document.getElementById('duStats').innerHTML = [['إجمالي المستحقات', fmtMoney(sum())], ['لم تُصرف بعد', fmtMoney(sum('due')), 'is-alert'], ['تم صرفها', fmtMoney(sum('paid'))], ['عدد البنود', fmtNum(ds.length)]]
+    .map(([l, n, c]) => `<div class="pv-stat ${c || ''}"><strong>${esc(n)}</strong><span>${esc(l)}</span></div>`).join('');
+  if(!ds.length){ box.innerHTML = '<div class="pv-empty" style="border:0;"><strong>لا توجد مستحقات مسجّلة بعد</strong>تُسجّل إتقان مستحقك عند إسناد كل طلب إليك.</div>'; return; }
+  box.innerHTML = `<table><thead><tr><th>الطلب</th><th>البيان</th><th>المبلغ</th><th>الحالة</th><th>تاريخ الصرف</th></tr></thead><tbody>${ds.map(d => `<tr>
+    <td data-no-i18n>${d.request_id ? '<a href="request.html?id=' + esc(d.request_id) + '">#' + esc(String(d.request_id).slice(0, 8).toUpperCase()) + '</a>' : '—'}</td>
+    <td data-no-i18n>${esc(d.description || '—')}</td><td>${esc(fmtMoney(d.amount))}</td>
+    <td>${d.status === 'paid' ? '<span class="pv-tag" style="background:#ECFDF5;color:#047857;">تم الصرف ✓</span>' : '<span class="pv-tag wait">مستحق</span>'}</td>
+    <td>${d.paid_at ? esc(fmtDate(d.paid_at)) + (d.paid_ref ? ' · <span data-no-i18n>' + esc(d.paid_ref) + '</span>' : '') : '—'}</td></tr>`).join('')}</tbody></table>`;
+}
+init();
+</script>
+<script src="/assets/js/icons.js?v=20261228b"></script>
+</body>
+</html>

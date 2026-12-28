@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>تقييم الجاهزية — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228a">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -79,6 +79,20 @@
 
         <div class="card">
           <div class="q-group">
+            <div class="q-label">ما نوع الترخيص الذي تحتاجه؟</div>
+            <div class="lic-opts">
+              <button type="button" class="lic-opt" id="lic-entrepreneur" onclick="setLicense('entrepreneur')"><strong>ترخيص ريادة أعمال</strong><span>لرواد الأعمال وأصحاب المشاريع الناشئة الذين يرغبون في بدء نشاطهم في المملكة.</span></button>
+              <button type="button" class="lic-opt" id="lic-regular" onclick="setLicense('regular')"><strong>ترخيص استثماري اعتيادي</strong><span>للمستثمرين والشركات الأجنبية القائمة التي تريد تأسيس شركة أو فرع في المملكة.</span></button>
+            </div>
+            <p class="hint" style="margin-top:8px;">لست متأكداً؟ اختر «اعتيادي» وسيراجع فريق إتقان حالتك ويقترح الأنسب.</p>
+          </div>
+          <div id="entBox" class="ent-box is-hidden">
+            <h3>ترخيص ريادة الأعمال</h3>
+            <p>سنطلب منك بيانات قليلة عن نفسك ونشاطك، وصورة جواز السفر وصورة شخصية، وخمسة أسماء تجارية مقترحة. بعدها يجهّز لك فريق إتقان عرضاً بالتكلفة والمدة والمتطلبات.</p>
+            <button class="btn gold" onclick="goEntrepreneur()">متابعة طلب ريادة الأعمال ←</button>
+          </div>
+          <div id="regularBox" class="is-hidden">
+          <div class="q-group">
             <div class="q-label">هل تمتلك شركة خارجية حالياً؟</div>
             <div class="toggle-row">
               <button id="btn-yes-foreign" onclick="setForeignCompany(true)">نعم</button>
@@ -141,7 +155,8 @@
             </div>
           </div>
 
-          <button class="btn gold" style="width:100%;margin-top:22px;" onclick="finish()">إنهاء التقييم</button>
+          </div>
+          <button class="btn gold" id="finishBtn" style="width:100%;margin-top:22px;display:none;" onclick="finish()">إنهاء التقييم</button>
           <div id="msg"></div>
         </div>
       </div>
@@ -150,7 +165,7 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261228a"></script>
+<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
 <script>
 let profile;
 let hasForeign = null;
@@ -178,6 +193,7 @@ async function init(){
   if(!profile) return;
   initNotificationBell(profile.id);
   loadJourneySteps();
+  try{ const { data: c } = await supabase.from('clients').select('license_type').eq('id', profile.id).maybeSingle(); if(c && c.license_type) setLicense(c.license_type); }catch(e){}
 
   const rows = document.getElementById('docUploadRows');
   requiredDocTypes.forEach((docType, i) => {
@@ -189,6 +205,20 @@ async function init(){
   });
 }
 
+let licenseType = null;
+function setLicense(t){
+  licenseType = t;
+  document.getElementById('lic-entrepreneur').classList.toggle('selected', t === 'entrepreneur');
+  document.getElementById('lic-regular').classList.toggle('selected', t === 'regular');
+  document.getElementById('entBox').style.display = t === 'entrepreneur' ? 'block' : 'none';
+  document.getElementById('regularBox').style.display = t === 'regular' ? 'block' : 'none';
+  const fb = document.getElementById('finishBtn'); if(fb) fb.style.display = t === 'regular' ? '' : 'none';
+}
+async function goEntrepreneur(){
+  const { error } = await supabase.from('clients').upsert({ id: profile.id, license_type: 'entrepreneur', assessment_completed_at: new Date().toISOString() });
+  if(error){ const m = document.getElementById('msg'); m.className = 'msg err'; m.textContent = friendlyError(error); return; }
+  location.href = 'entrepreneur.html';
+}
 function setForeignCompany(value){
   hasForeign = value;
   document.getElementById('btn-yes-foreign').classList.toggle('selected', value === true);
@@ -214,6 +244,7 @@ function handleDocFile(index, docType, input){
 
 async function finish(){
   const msg = document.getElementById('msg');
+  if(licenseType !== 'regular'){ msg.className = 'msg err'; msg.textContent = 'اختر نوع الترخيص أولاً'; return; }
   if(hasForeign === null){ msg.className = 'msg err'; msg.textContent = 'الرجاء الإجابة على السؤال الأول على الأقل'; return; }
 
   let readiness_status, readiness_notes;
@@ -249,6 +280,7 @@ async function finish(){
     activity_type: document.getElementById('noCompanyActivityType')?.value || null,
     nationality: document.getElementById('noCompanyNationality')?.value.trim() || null,
     assessment_completed_at: new Date().toISOString(),
+    license_type: 'regular',
     readiness_status, readiness_notes
   };
 
@@ -276,7 +308,7 @@ async function finish(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261228a"></script>
-<script src="/assets/js/icons.js?v=20261228a"></script>
+<script src="/assets/js/i18n-app.js?v=20261228b"></script>
+<script src="/assets/js/icons.js?v=20261228b"></script>
 </body>
 </html>
