@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>لوحة العميل — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228c">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -155,8 +155,8 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
-<script src="../assets/js/i18n.js?v=20261228b"></script>
+<script src="../assets/js/supabaseClient.js?v=20261228c"></script>
+<script src="../assets/js/i18n.js?v=20261228c"></script>
 <script>
 let profile, clientRow;
 
@@ -241,6 +241,8 @@ async function renderHub({ offers, latestRequest, isSaudiPath, hasAccepted, stag
     supabase.from('documents').select('id', { count:'exact', head:true }).eq('client_id', profile.id),
     supabase.from('admin_messages').select('id', { count:'exact', head:true }).eq('recipient_id', profile.id)
   ]);
+  let unreadChat = 0;
+  if(latestRequest){ try{ const { data: un } = await supabase.rpc('request_chat_unread'); unreadChat = ((un || []).find(x => x.request_id === latestRequest.id) || {}).unread || 0; }catch(e){} }
   let unpaid = 0;
   if(hasAccepted && o){ const { data: pays } = await supabase.from('offer_payments').select('id').eq('offer_id', o.id).eq('client_confirmed', false); unpaid = pays ? pays.length : 0; }
   const cards = [
@@ -248,7 +250,9 @@ async function renderHub({ offers, latestRequest, isSaudiPath, hasAccepted, stag
     { href:'offers.html', ic:'mail', t:'العرض والعقد', d: !o ? (latestRequest ? 'عرضك قيد التجهيز' : 'يصدر بعد طلبك') : (o.status === 'accepted' ? 'معتمد · ' + fmtMoney(o.price) : 'بانتظار قرارك · ' + fmtMoney(o.price)), tone: o && o.status !== 'accepted' ? 'alert' : '' },
     { href:'offers.html', ic:'card', t:'المدفوعات', d: !hasAccepted ? 'بعد اعتماد العرض' : (unpaid ? fmtNum(unpaid) + ' دفعة بانتظار السداد' : 'لا دفعات مستحقة'), tone: unpaid ? 'alert' : '' },
     { href:'files.html', ic:'folder', t:'ملفاتي', d: docs ? fmtNum(docs) + ' ملف محفوظ' : 'ارفع مستنداتك بأمان' },
-    { href:'messages.html', ic:'chat', t:'الرسائل', d: msgs ? fmtNum(msgs) + ' رسالة من فريقك' : 'تواصل مع فريقك' },
+    latestRequest
+      ? { href:'journey.html#chat', ic:'chat', t:'محادثة طلبك', d: unreadChat ? fmtNum(unreadChat) + ' رسالة جديدة' : 'تواصل مع فريقك مباشرة', tone: unreadChat ? 'alert' : '' }
+      : { href:'messages.html', ic:'chat', t:'الرسائل', d: msgs ? fmtNum(msgs) + ' رسالة من فريقك' : 'تواصل مع فريقك' },
     { href:'requests.html', ic:'doc', t:'طلباتي', d: latestRequest ? 'آخر طلب: ' + fmtDate(latestRequest.created_at) : 'ابدأ طلب تأسيس' },
     { href:'post-incorp.html', ic:'grid', t:'خدمات إضافية', d:'محاسبة، موارد بشرية، تأشيرات وغيرها' },
     { href:'profile.html', ic:'user', t:'بياناتي', d:'الاسم والتواصل والدولة' },
@@ -359,7 +363,7 @@ async function loadRecentMsgs(){
 
 init();
 </script>
-<script src="/assets/js/i18n-app.js?v=20261228b"></script>
-<script src="/assets/js/icons.js?v=20261228b"></script>
+<script src="/assets/js/i18n-app.js?v=20261228c"></script>
+<script src="/assets/js/icons.js?v=20261228c"></script>
 </body>
 </html>

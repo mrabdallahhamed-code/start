@@ -128,6 +128,13 @@
     'عرض سعر مخصص': 'Tailored quote', 'يصلك عرض بالتكلفة والمدة، مع إشعار فوري.': 'You receive an offer with cost and timeline, with an instant notification.', 'قرارك': 'Your decision',
     'تقبل وتوقّع إلكترونياً، أو تستفسر قبل القرار.': 'Accept and sign electronically, or ask questions first.',
     'العودة إلى العروض': 'Back to offers', 'العودة إلى خدمات ما بعد التأسيس': 'Back to post-incorporation services',
+    // ---------- محادثة الطلب ----------
+    'إصدار الترخيص': 'Licence issuance', 'حجز الاسم التجاري': 'Trade name reservation',
+    'محادثة الطلب': 'Request chat', 'محادثة طلبك': 'Your request chat', 'تواصل مع فريقك مباشرة': 'Talk to your team directly', ' رسالة جديدة': ' new message(s)',
+    'فريقك يرد هنا مباشرة، وتصلك الإشعارات فور الرد': 'Your team replies here and you are notified instantly', 'اكتب رسالتك...': 'Type your message...',
+    'إرفاق ملف': 'Attach a file', 'إرسال': 'Send', 'لا رسائل بعد': 'No messages yet', 'اكتب سؤالك أو أرسل مستنداً، وسيرد عليك فريق إتقان هنا.': 'Ask a question or send a document — the Itqan team will reply here.',
+    'أرسلت المستند المطلوب': 'I have sent the requested document', 'متى الخطوة التالية؟': 'When is the next step?', 'أحتاج اتصالاً هاتفياً': 'I need a phone call',
+    'فريق إتقان': 'Itqan team', 'أنت': 'You', 'أمس': 'Yesterday', 'ملف': 'File', 'تعذّر فتح الملف.': 'Could not open the file.',
     // ---------- ترخيص ريادة الأعمال ----------
     'ما نوع الترخيص الذي تحتاجه؟': 'Which licence do you need?', 'ترخيص ريادة أعمال': 'Entrepreneur licence', 'ترخيص استثماري اعتيادي': 'Standard investment licence',
     'لرواد الأعمال وأصحاب المشاريع الناشئة الذين يرغبون في بدء نشاطهم في المملكة.': 'For entrepreneurs and startup founders who want to launch their business in Saudi Arabia.',

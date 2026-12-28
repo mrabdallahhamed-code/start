@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 <title>متابعة مراحل التنفيذ — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228c">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -82,6 +82,7 @@
     <button class="btn" style="margin:0;padding:11px 16px;" onclick="addPayment()">إضافة</button>
   </div>
 </div>
+<div id="chat"></div>
 <div id="stagesContainer"><p class="txt-soft">جارٍ التحميل...</p></div>
 
         <div id="finalizeBox" class="card is-hidden">
@@ -93,7 +94,8 @@
   </div>
 </div>
 
-<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
+<script src="../assets/js/supabaseClient.js?v=20261228c"></script>
+<script src="../assets/js/request-chat.js?v=20261228c"></script>
 <script>
 let profile;
 const requestId = new URLSearchParams(window.location.search).get('request_id');
@@ -117,6 +119,7 @@ async function init(){
     await loadStages();
     await loadPaymentsPanel();
     await loadAssign();
+    if(window.mountRequestChat) mountRequestChat(document.getElementById('chat'), requestId, profile);
   } catch(err){
     document.getElementById('stagesContainer').innerHTML = `<div class="alert-danger"><strong>⚠ خطأ فعلي:</strong><br>${esc(err.message || err)}</div>`;
     console.error(err);
@@ -329,6 +332,6 @@ async function confirmPayment(id){
 
 init();
 </script>
-<script src="/assets/js/icons.js?v=20261228b"></script>
+<script src="/assets/js/icons.js?v=20261228c"></script>
 </body>
 </html>

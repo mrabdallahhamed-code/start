@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0B1220">
 <link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
 <title>تفاصيل الطلب — بوابة المكاتب الشريكة</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228b">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20261228c">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -87,7 +87,8 @@
         <div class="rq-grid">
           <div>
             <div class="card"><div class="cc-card-head"><h3>بيانات الطلب</h3><span id="rqLic"></span></div><div class="rq-kv" id="rqInfo"></div></div>
-            <div class="cc-card-head" style="margin-top:22px;"><h3>مراحل التنفيذ</h3></div>
+            <div id="chat" style="margin-top:22px;"></div>
+            <div class="cc-card-head" style="margin-top:4px;"><h3>مراحل التنفيذ</h3></div>
             <div id="rqStages"><p class="txt-soft">جارٍ التحميل...</p></div>
           </div>
           <aside class="cc-side">
@@ -98,7 +99,8 @@
     </div></main>
   </div>
 </div>
-<script src="../assets/js/supabaseClient.js?v=20261228b"></script>
+<script src="../assets/js/supabaseClient.js?v=20261228c"></script>
+<script src="../assets/js/request-chat.js?v=20261228c"></script>
 <script>
 window.showMsg = window.showMsg || function(id, kind, text){ const e = document.getElementById(id); if(!e) return; e.className = 'msg ' + kind; e.textContent = text; };
 const rid = new URLSearchParams(location.search).get('id');
@@ -110,6 +112,7 @@ async function init(){
   initNotificationBell(me.id);
   if(!/^[0-9a-f-]{36}$/i.test(rid || '')){ location.replace('dashboard.html'); return; }
   await load();
+  if(D && window.mountRequestChat) mountRequestChat(document.getElementById('chat'), rid, me);
 }
 async function load(){
   const { data, error } = await supabase.rpc('provider_request_detail', { p_request: rid });
@@ -167,6 +170,6 @@ async function openFile(bucket, path){
 }
 init();
 </script>
-<script src="/assets/js/icons.js?v=20261228b"></script>
+<script src="/assets/js/icons.js?v=20261228c"></script>
 </body>
 </html>
