@@ -65,7 +65,7 @@ async function init(){
   const safe = async (p) => { try{ const r = await p; return r.data || []; }catch(e){ return []; } };
   const [clients, requests, docs, msgs, contracts, payments, piReqs, stages, offers] = await Promise.all([
     safe(supabase.from('clients').select('id, profiles(full_name, contact_phone, is_guest), created_at, assessment_completed_at')),
-    safe(supabase.from('service_requests').select('id, client_id, status, created_at, license_type')),
+    safe(supabase.from('service_requests').select('id, client_id, status, created_at, license_type, assignment_mode')),
     safe(supabase.from('documents').select('id, client_id, doc_type, status, uploaded_at').eq('status', 'pending')),
     safe(supabase.from('admin_messages').select('id, sender_id, recipient_id, message, created_at').order('created_at', { ascending: false }).limit(500)),
     safe(supabase.from('contracts').select('id, offer_id, client_id, client_signed_at, itqan_signed_at')),
@@ -95,7 +95,7 @@ async function init(){
   })) });
 
   // 2) طلبات تنتظر عرض سعر
-  groups.push({ key:'quotes', short:'عروض سعر', ic:'📝', title:'طلبات تنتظر عرض سعر', urgent:true, items: requests.filter(r => r.status === 'pending_admin_review').map(r => ({
+  groups.push({ key:'quotes', short:'عروض سعر', ic:'📝', title:'طلبات تنتظر عرض سعر', urgent:true, items: requests.filter(r => r.status === 'pending_admin_review' && r.assignment_mode !== 'referral').map(r => ({
     t: nameOf[r.client_id] || 'عميل', sub: r.license_type === 'entrepreneur' ? 'طلب ترخيص ريادي جديد' : 'طلب تأسيس جديد', when: r.created_at, href: 'submit-offer.html?request_id=' + r.id, btn: 'إعداد العرض'
   })) });
 

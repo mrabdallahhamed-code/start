@@ -19,7 +19,7 @@
 .pv-hero h1{color:#fff !important;font-size:clamp(22px,2.4vw,30px);margin:6px 0 8px;font-weight:800;}
 .pv-hero p{margin:0;color:#CBD5E1;}
 .pv-kicker{display:inline-block;font-size:11.5px;font-weight:700;color:#5EEAD4;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.25);padding:4px 10px;border-radius:999px;}
-.pv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px;}
+.pv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px;}
 .pv-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh-1);}
 .pv-stat strong{display:block;font-size:clamp(19px,4.6vw,28px);white-space:nowrap;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
 .pv-stat span{font-size:12.5px;color:var(--ink-3);}
@@ -92,6 +92,7 @@ async function init(){
   const waiting = rs.filter(r => r.stages_waiting > 0).length;
   const dueSum = (dues || []).filter(d => d.status === 'due').reduce((a, d) => a + Number(d.amount), 0);
   document.getElementById('pvStats').innerHTML = [
+    ['عروض مطلوبة منك', fmtNum(rs.filter(r => r.assignment_mode === 'referral' && !r.offer_accepted && !r.my_offer_status).length), rs.some(r => r.assignment_mode === 'referral' && !r.offer_accepted && !r.my_offer_status) ? 'is-alert' : ''],
     ['طلبات قيد التنفيذ', fmtNum(active.length), ''],
     ['بانتظار العميل', fmtNum(waiting), waiting ? 'is-alert' : ''],
     ['طلبات مكتملة', fmtNum(rs.length - active.length), ''],
@@ -101,8 +102,10 @@ async function init(){
   list.innerHTML = rs.map(r => {
     const pct = r.stages_total ? Math.round(r.stages_done / r.stages_total * 100) : 0;
     const lic = r.license_type === 'entrepreneur' ? '<span class="pv-tag ent">ترخيص ريادة أعمال</span>' : '<span class="pv-tag">ترخيص اعتيادي</span>';
+    const ref = r.assignment_mode === 'referral' && !r.offer_accepted
+      ? (r.my_offer_status ? '<span class="pv-tag wait">عرضك بانتظار اعتماد العميل</span>' : '<span class="pv-tag" style="background:#FEF3C7;color:#92400E;">📝 قدّم عرض سعرك</span>') : '';
     return `<a class="pv-req" href="request.html?id=${esc(r.id)}">
-      <div class="pv-req-top"><h3>طلب #${esc(String(r.id).slice(0, 8).toUpperCase())}</h3>${lic}</div>
+      <div class="pv-req-top"><h3>طلب #${esc(String(r.id).slice(0, 8).toUpperCase())}</h3>${lic}</div>${ref ? `<div class="pv-meta">${ref}</div>` : ''}
       <div class="pv-meta"><span>العميل: <b data-no-i18n>${esc(r.client_first_name || '—')}</b></span>${r.nationality ? `<span>الجنسية: <b data-no-i18n>${esc(r.nationality)}</b></span>` : ''}<span>أُسند: ${esc(fmtDate(r.assigned_at || r.created_at))}</span></div>
       <div class="pv-bar"><i style="width:${pct}%"></i></div>
       <div class="pv-meta"><span>${esc(fmtNum(r.stages_done))} من ${esc(fmtNum(r.stages_total))} مراحل مكتملة</span>${r.stages_waiting ? '<span class="pv-tag wait">بانتظار العميل</span>' : ''}${r.status === 'completed' ? '<span class="pv-tag">مكتمل ✓</span>' : ''}</div>

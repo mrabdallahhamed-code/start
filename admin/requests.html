@@ -72,7 +72,7 @@ async function loadAllRequests(){
   const body = document.getElementById('allRequestsBody');
   const { data: requests, error } = await supabase
     .from('service_requests')
-    .select('id, status, activity_type, path, entity_type_known, saudi_entity_type, created_at, client_id, incorporation_completed_at, license_type, entrepreneur_data, assigned_provider_id, clients(profiles(full_name))')
+    .select('id, status, activity_type, path, entity_type_known, saudi_entity_type, created_at, client_id, incorporation_completed_at, license_type, entrepreneur_data, assigned_provider_id, assignment_mode, clients(profiles(full_name))')
     .order('created_at', {ascending:false});
 
   if(error){ body.innerHTML = `<tr><td colspan="5">${esc(error.message)}</td></tr>`; return; }
@@ -113,7 +113,7 @@ async function loadAllRequests(){
     if(isCompleted) statusLabel = '<span class="badge ready">مكتمل ✓</span>';
     else if(acceptedSet.has(r.id)) statusLabel = '<span class="badge pending">قيد التنفيذ</span>';
     else if(offerCount > 0) statusLabel = '<span class="badge pending">بانتظار موافقة العميل</span>';
-    else statusLabel = '<span class="badge notready">بانتظار عرض من إتقان</span>';
+    else statusLabel = r.assignment_mode === 'referral' ? '<span class="badge pending">محال — بانتظار عرض المكتب</span>' : '<span class="badge notready">بانتظار عرض من إتقان</span>';
 
     let stallBadge = '';
     if(!isCompleted && acceptedSet.has(r.id)){
@@ -129,7 +129,7 @@ async function loadAllRequests(){
     if(isCompleted){
       actionCell = `<a href="journey-tracker.html?request_id=${esc(r.id)}" class="btn ghost btn-xs">تم التأسيس ✓ — مراجعة المراحل</a>`;
     } else if(offerCount === 0){
-      actionCell = `<a href="submit-offer.html?request_id=${esc(r.id)}" class="btn gold btn-xs">تقديم عرض</a>`;
+      actionCell = r.assignment_mode === 'referral' ? `<a href="submit-offer.html?request_id=${esc(r.id)}" class="btn ghost btn-xs">متابعة الإحالة</a>` : `<a href="submit-offer.html?request_id=${esc(r.id)}" class="btn gold btn-xs">تقديم عرض أو إحالة</a>`;
     } else if(offerCount > 0 && !acceptedSet.has(r.id)){
       actionCell = `<a href="submit-offer.html?request_id=${esc(r.id)}" class="btn ghost btn-xs">تعديل العرض</a>`;
     } else if(acceptedSet.has(r.id)){

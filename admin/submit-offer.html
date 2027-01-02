@@ -59,6 +59,7 @@
         <a href="requests.html" class="link-soft">← رجوع لطلبات العروض</a>
         <h1 class="page-title mt-10">تقديم عرض تفصيلي</h1>
 
+        <div class="card" id="referBox" style="display:none;"></div>
         <div class="card" id="templateBox">
           <h3 class="mb-10">⚡ تسريع العمل — استخدم قالب محفوظ</h3>
           <select id="templateSelect" class="mb-10" onchange="applyTemplate()">
@@ -212,9 +213,10 @@ async function init(){
   const ENTITY_LABELS = { sole_proprietorship:'مؤسسة فردية', llc_single:'ذات مسؤولية محدودة (شخص واحد)', llc:'ذات مسؤولية محدودة',
     closed_jsc_single:'مساهمة مغلقة (شخص واحد)', closed_jsc:'مساهمة مغلقة', simplified_jsc:'مساهمة مبسطة', professional_company:'شركة مهنية' };
   let preCheckedScopeKeys = [];
-  const { data: reqRow } = await supabase.from('service_requests').select('client_id, path, entity_type_known, saudi_entity_type, trade_name_chosen, license_type').eq('id', requestId).single();
+  const { data: reqRow } = await supabase.from('service_requests').select('client_id, path, entity_type_known, saudi_entity_type, trade_name_chosen, license_type, assignment_mode, assigned_provider_id').eq('id', requestId).single();
   let readinessBanner = '';
   reqLicense = reqRow?.license_type || 'regular';
+  renderRefer(reqRow);
   if(reqRow && reqRow.path === 'saudi_national'){
     scopeOptions = scopeOptionsSaudi;
     docOptions = docOptionsSaudi;
@@ -318,6 +320,47 @@ function addFeeRow(name, fee){
     <button onclick="this.parentElement.remove()">✕</button>
   `;
   list.appendChild(row);
+}
+
+
+// ===== إحالة الطلب لمكتب شريك: المكتب يقدّم عرضه بنفسه، وإتقان تحصّل وتأخذ 20% من أتعابه =====
+async function renderRefer(req){
+  const box = document.getElementById('referBox'); if(!box || !req) return;
+  const [{ data: provs }, { data: offs }] = await Promise.all([
+    supabase.from('service_providers').select('id, company_name').eq('is_itqan', false).eq('is_active', true).order('company_name'),
+    supabase.from('offers').select('id, status, office_id, price').eq('request_id', requestId)
+  ]);
+  const accepted = (offs || []).some(o => o.status === 'accepted');
+  const officeOffer = (offs || []).find(o => o.office_id);
+  box.style.display = 'block';
+  if(req.assignment_mode === 'referral'){
+    const name = (provs || []).find(p => p.id === req.assigned_provider_id)?.company_name || 'مكتب شريك';
+    box.innerHTML = `<h3 class="mb-10">🤝 الطلب محال إلى: ${esc(name)}</h3>
+      <p class="txt-soft">${officeOffer ? `قدّم المكتب عرضه بأتعاب ${esc(Number(officeOffer.price).toLocaleString('ar-SA'))} ر.س — عمولة إتقان 20%: <b>${esc((officeOffer.price * 0.2).toLocaleString('ar-SA'))} ر.س</b>. ${officeOffer.status === 'accepted' ? 'اعتمده العميل ✓' : 'بانتظار اعتماد العميل.'}` : 'بانتظار أن يقدّم المكتب عرضه. يصلك إشعار عند تقديمه.'}</p>
+      ${accepted ? '' : '<button class="btn ghost btn-sm m-0" onclick="cancelRefer()">إلغاء الإحالة — إتقان تقدّم العرض بنفسها</button>'}`;
+    if(officeOffer) { document.querySelectorAll('.card:not(#referBox)').forEach(c => { if(c.querySelector('#templateSelect') || c.querySelector('#scopeList') || c.querySelector('#price')) c.style.opacity = '.55'; }); }
+    return;
+  }
+  if(accepted || !(provs || []).length){ box.style.display = 'none'; return; }
+  box.innerHTML = `<h3 class="mb-10">🤝 إحالة الطلب لمكتب شريك</h3>
+    <p class="txt-soft" style="margin-top:0">بدل أن تقدّم إتقان العرض: يقدّم المكتب عرضه للعميل باسم إتقان، وتحصّل إتقان المبلغ وتصرف للمكتب أتعابه بعد خصم عمولة 20%. أما إذا كانت إتقان ستخدم العميل بنفسها فقدّم العرض أدناه.</p>
+    <div class="stack-m" style="display:flex;gap:8px;"><select id="referProv"><option value="">— اختر المكتب —</option>${(provs || []).map(p => `<option value="${esc(p.id)}">${esc(p.company_name)}</option>`).join('')}</select>
+    <button class="btn gold m-0" onclick="doRefer()">إحالة للمكتب</button></div>`;
+}
+async function doRefer(){
+  const pid = document.getElementById('referProv').value; if(!pid){ alert('اختر المكتب.'); return; }
+  if(!confirm('إحالة الطلب لهذا المكتب ليقدّم عرضه؟ سيرى بيانات الطلب وفكرة المشروع ومستندات العميل، دون جوال العميل أو بريده.')) return;
+  const { error } = await supabase.from('service_requests').update({ assigned_provider_id: pid, assigned_at: new Date().toISOString(), assignment_mode: 'referral' }).eq('id', requestId);
+  if(error){ alert(friendlyError(error)); return; }
+  await createNotification(pid, 'أُحيل إليك طلب — قدّم عرض سعرك', 'افتح الطلب واكتب عرضك للعميل', '../provider/request.html?id=' + requestId);
+  location.reload();
+}
+async function cancelRefer(){
+  if(!confirm('إلغاء الإحالة؟ سيُسحب الطلب من المكتب وتقدّم إتقان العرض بنفسها.')) return;
+  const { error } = await supabase.from('service_requests').update({ assigned_provider_id: null, assigned_at: null, assignment_mode: 'direct' }).eq('id', requestId);
+  if(error){ alert(friendlyError(error)); return; }
+  await supabase.from('offers').delete().eq('request_id', requestId).not('office_id', 'is', null).neq('status', 'accepted');
+  location.reload();
 }
 
 let templatesCache = [];

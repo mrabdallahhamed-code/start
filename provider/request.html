@@ -65,6 +65,12 @@
 .doc-btn:hover{border-color:var(--g2);}
 .doc-btn em{font-style:normal;font-size:11.5px;color:var(--ink-3);}
 @media(max-width:1000px){.rq-grid{grid-template-columns:1fr;}.rq-kv{grid-template-columns:1fr;}}
+.of-card label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px;}
+.of-card textarea,.of-card input{width:100%;}
+.of-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.of-calc{margin-top:10px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.8;color:#14532D;}
+.of-ok{border-color:#A7F3D0;background:#F0FDF9;}
+@media(max-width:620px){.of-2{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -86,6 +92,7 @@
         <p class="page-sub">التواصل مع العميل يتم عبر المنصة فقط، ويصله التحديث باسم إتقان.</p>
         <div class="rq-grid">
           <div>
+            <div id="offerBox"></div>
             <div class="card"><div class="cc-card-head"><h3>بيانات الطلب</h3><span id="rqLic"></span></div><div class="rq-kv" id="rqInfo"></div></div>
             <div id="chat" style="margin-top:22px;"></div>
             <div class="cc-card-head" style="margin-top:4px;"><h3>مراحل التنفيذ</h3></div>
@@ -113,6 +120,7 @@ async function init(){
   if(!/^[0-9a-f-]{36}$/i.test(rid || '')){ location.replace('dashboard.html'); return; }
   await load();
   if(D && window.mountRequestChat) mountRequestChat(document.getElementById('chat'), rid, me);
+  loadOffer();
 }
 async function load(){
   const { data, error } = await supabase.rpc('provider_request_detail', { p_request: rid });
@@ -167,6 +175,58 @@ async function openFile(bucket, path){
   const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, 120);
   if(error || !data){ alert('تعذّر فتح الملف.'); return; }
   window.open(data.signedUrl, '_blank', 'noopener');
+}
+
+// ===== عرض السعر من المكتب (للطلبات المحالة إليه فقط) =====
+const PCT = 20;
+const lines = v => String(v || '').split('\n').map(x => x.trim()).filter(Boolean);
+const money = n => Number(n || 0).toLocaleString('ar-SA', { maximumFractionDigits: 2 });
+async function loadOffer(){
+  const box = document.getElementById('offerBox');
+  const { data, error } = await supabase.rpc('provider_my_offer', { p_request: rid });
+  if(error || !data || data.mode !== 'referral'){ box.innerHTML = ''; return; }
+  const o = data.offer;
+  if(data.accepted){
+    box.innerHTML = `<div class="card of-ok"><h3>✅ اعتمد العميل عرض السعر</h3><p class="txt-soft">الأتعاب ${money(o?.price)} ر.س — مستحقك بعد عمولة إتقان ${PCT}%: <b>${money((o?.price || 0) * (100 - PCT) / 100)} ر.س</b> (تجده في صفحة المستحقات). ابدأ التنفيذ وحدّث المراحل أدناه.</p></div>`;
+    return;
+  }
+  const fees = (o?.government_fees || []).map(f => `${f.service} = ${f.fee}`).join('\n');
+  box.innerHTML = `<div class="card of-card" id="ofCard">
+    <div class="cc-card-head"><h3>📝 ${o ? 'عرضك للعميل — يمكنك تعديله' : 'قدّم عرض سعرك للعميل'}</h3>${o ? '<span class="pv-tag wait">بانتظار اعتماد العميل</span>' : '<span class="pv-tag ent">طلب محال من إتقان</span>'}</div>
+    <p class="txt-soft" style="margin-top:0">أحالت إتقان هذا الطلب لمكتبكم لتقديم عرضه. يصل العرض للعميل باسم إتقان، وتحصّل إتقان المبلغ وتصرف لكم أتعابكم بعد خصم عمولتها ${PCT}%.</p>
+    <label>الخدمات المشمولة * <small class="txt-soft">(سطر لكل خدمة)</small></label>
+    <textarea id="ofScope" rows="5" placeholder="مثال:\nتجهيز ملف المشروع وخطاب الحاضنة\nإصدار رخصة الاستثمار الريادية\nإصدار السجل التجاري">${esc(lines((o?.scope_items || []).join('\n')).join('\n'))}</textarea>
+    <label>المستندات المطلوبة من العميل <small class="txt-soft">(سطر لكل مستند)</small></label>
+    <textarea id="ofDocs" rows="3">${esc((o?.required_documents_list || []).join('\n'))}</textarea>
+    <div class="of-2"><div><label>مدة التنفيذ (يوم) *</label><input id="ofDays" type="number" min="1" value="${esc(o?.duration_days || '')}"></div>
+      <div><label>الأتعاب (ر.س، غير شامل الضريبة) *</label><input id="ofPrice" type="number" min="1" step="0.01" value="${esc(o?.price || '')}"></div></div>
+    <div class="of-calc" id="ofCalc"></div>
+    <label>الرسوم الحكومية التقديرية <small class="txt-soft">(سطر لكل رسم: الاسم = المبلغ)</small></label>
+    <textarea id="ofFees" rows="3" placeholder="حجز الاسم التجاري = 500">${esc(fees)}</textarea>
+    <label>آلية السداد</label><textarea id="ofPay" rows="2" placeholder="مثال: 50% عند الاعتماد و50% عند صدور السجل">${esc(o?.payment_schedule || '')}</textarea>
+    <label>ملاحظات (ما لا يشمله العرض، الصلاحية...)</label><textarea id="ofNotes" rows="2">${esc(o?.exclusions_notes || '')}</textarea>
+    <label>اسم المفوّض بالتوقيع</label><input id="ofSign" value="${esc(o?.provider_signature_name || '')}">
+    <p class="msg" id="ofMsg"></p>
+    <button class="btn gold" id="ofBtn" style="width:100%;margin-top:8px;" onclick="submitOffer()">${o ? 'حفظ التعديلات وإرسالها للعميل' : 'إرسال العرض للعميل'}</button>
+  </div>`;
+  const calc = () => { const v = Number(document.getElementById('ofPrice').value || 0); document.getElementById('ofCalc').innerHTML = v > 0 ? `الأتعاب ${money(v)} ر.س ← عمولة إتقان ${PCT}%: ${money(v * PCT / 100)} ر.س ← <b>صافي مكتبكم: ${money(v * (100 - PCT) / 100)} ر.س</b>` : `تُخصم عمولة إتقان ${PCT}% من الأتعاب فقط، ولا تُخصم من الرسوم الحكومية.`; };
+  document.getElementById('ofPrice').addEventListener('input', calc); calc();
+}
+async function submitOffer(){
+  const btn = document.getElementById('ofBtn'), msg = document.getElementById('ofMsg');
+  const fees = lines(document.getElementById('ofFees').value).map(l => { const m = l.split(/[=:]/); return { service: (m[0] || '').trim(), fee: Number(String(m[1] || '').replace(/[^\d.]/g, '')) || 0 }; }).filter(f => f.service);
+  const p = { scope_items: lines(document.getElementById('ofScope').value), required_documents_list: lines(document.getElementById('ofDocs').value),
+    duration_days: document.getElementById('ofDays').value, price: document.getElementById('ofPrice').value, government_fees: fees,
+    payment_schedule: document.getElementById('ofPay').value.trim() || null, exclusions_notes: document.getElementById('ofNotes').value.trim() || null, signature_name: document.getElementById('ofSign').value.trim() || null };
+  if(!p.scope_items.length){ msg.className = 'msg err'; msg.textContent = 'اكتب الخدمات المشمولة.'; return; }
+  if(!(Number(p.duration_days) > 0)){ msg.className = 'msg err'; msg.textContent = 'اكتب مدة التنفيذ بالأيام.'; return; }
+  if(!(Number(p.price) > 0)){ msg.className = 'msg err'; msg.textContent = 'اكتب قيمة الأتعاب.'; return; }
+  btn.disabled = true; btn.textContent = 'جارٍ الإرسال...';
+  const { error } = await supabase.rpc('provider_submit_offer', { p_request: rid, p });
+  btn.disabled = false;
+  if(error){ msg.className = 'msg err'; msg.textContent = friendlyError(error); btn.textContent = 'إرسال العرض للعميل'; return; }
+  await loadOffer();
+  const m2 = document.getElementById('ofMsg'); if(m2){ m2.className = 'msg ok'; m2.textContent = '✓ وصل العرض للعميل، وسيصلك إشعار عند اعتماده.'; }
 }
 init();
 </script>
