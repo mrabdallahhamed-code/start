@@ -385,6 +385,47 @@ async function initNotificationBell(profileId){
   }
   await refreshNotifBadge(profileId);
   subscribeNotifications(profileId);
+  initPush(profileId);
+}
+
+// ---------- تنبيهات الجوال (تصل حتى لو المنصة مغلقة) ----------
+const __isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent), __standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const __en = () => (document.documentElement.lang || '').startsWith('en');
+function __b64(k){ const p='='.repeat((4-k.length%4)%4), b=atob((k+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from([...b].map(c=>c.charCodeAt(0))); }
+async function __pushSave(profileId){
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if(!sub){
+    const { data } = await supabase.functions.invoke('mubtada-push', { body: { action: 'key' } });
+    if(!data?.key) throw new Error('key');
+    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: __b64(data.key) });
+  }
+  const j = sub.toJSON();
+  await supabase.from('mubtada_push').upsert({ profile_id: profileId, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, ua: navigator.userAgent.slice(0,200) }, { onConflict: 'endpoint' });
+}
+async function initPush(profileId){
+  if(!('serviceWorker' in navigator) || !('Notification' in window) || document.getElementById('pushCard')) return;
+  if(Notification.permission === 'granted'){ __pushSave(profileId).catch(()=>{}); return; }
+  if(Notification.permission === 'denied') return;
+  try{ if(Date.now() - Number(localStorage.getItem('mb_push_later')||0) < 3*864e5) return; }catch{}
+  const ios = __isIOS && !__standalone, en = __en();
+  if(__isIOS && !('PushManager' in window) && !ios) return;
+  const c = document.createElement('div'); c.id = 'pushCard'; c.className = 'push-card'; c.setAttribute('role','dialog');
+  c.innerHTML = ios
+    ? `<b>🔔 ${en?'Get alerts on your iPhone':'فعّل التنبيهات على الآيفون'}</b><p>${en?'Tap Share <span aria-hidden="true">⬆️</span> then “Add to Home Screen”, open the app from your home screen, and enable alerts there.':'اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»، وافتح مبتدأ من الشاشة الرئيسية وفعّل التنبيهات من هناك.'}</p><div class="push-act"><button type="button" class="pl">${en?'Got it':'فهمت'}</button></div>`
+    : `<b>🔔 ${en?'Turn on phone alerts':'فعّل تنبيهات الجوال'}</b><p>${en?'Know instantly when your request moves, an offer arrives or the team messages you — even when the platform is closed.':'اعرف فوراً عند تحديث طلبك أو وصول عرض أو رسالة من الفريق، حتى والمنصة مغلقة.'}</p><div class="push-act"><button type="button" class="pe">${en?'Enable':'تفعيل'}</button><button type="button" class="pl">${en?'Later':'لاحقاً'}</button></div>`;
+  document.body.appendChild(c);
+  c.querySelector('.pl').onclick = () => { try{ localStorage.setItem('mb_push_later', Date.now()); }catch{} c.remove(); };
+  const pe = c.querySelector('.pe'); if(pe) pe.onclick = async () => {
+    pe.disabled = true;
+    try{
+      const perm = await Notification.requestPermission();
+      if(perm !== 'granted'){ c.remove(); return; }
+      await __pushSave(profileId);
+      await supabase.functions.invoke('mubtada-push', { body: { action: 'test' } });
+      c.innerHTML = `<b>✅ ${en?'Alerts are on':'تم تفعيل التنبيهات'}</b><p>${en?'A test alert was sent to this device.':'أرسلنا إشعاراً تجريبياً لهذا الجهاز.'}</p>`; setTimeout(()=>c.remove(), 4000);
+    }catch(e){ pe.disabled = false; c.querySelector('p').textContent = en?'Could not enable alerts on this device.':'تعذّر التفعيل على هذا الجهاز، حاول مرة أخرى.'; }
+  };
 }
 
 // ---------- الإشعارات الفورية (Supabase Realtime) ----------

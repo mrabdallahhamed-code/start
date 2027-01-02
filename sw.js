@@ -1,5 +1,5 @@
 // Service Worker — يفعّل "إضافة للشاشة الرئيسية"، ويضمن أن الصفحات تظهر بآخر نسخة دائماً
-const CACHE_NAME = 'itqan-shell-v3';
+const CACHE_NAME = 'itqan-shell-v4';
 
 self.addEventListener('install', () => { self.skipWaiting(); });
 
@@ -30,4 +30,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   event.respondWith(fetch(req).catch(() => caches.match(req)));
+});
+
+// تنبيهات الجوال
+self.addEventListener('push', (event) => {
+  let d = {}; try { d = event.data ? event.data.json() : {}; } catch { d = { body: event.data && event.data.text() }; }
+  event.waitUntil(self.registration.showNotification(d.title || 'مبتدأ', { body: d.body || '', tag: d.tag, data: { url: d.url || '/' }, icon: '/assets/icons/icon-192.png', badge: '/assets/icons/icon-192.png', dir: 'auto', lang: 'ar' }));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = new URL((event.notification.data && event.notification.data.url) || '/', self.location.origin).href;
+  event.waitUntil((async () => {
+    const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of cs) if (new URL(c.url).origin === self.location.origin) { await c.focus(); return c.navigate(url); }
+    return self.clients.openWindow(url);
+  })());
 });

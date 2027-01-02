@@ -969,3 +969,11 @@ html[dir="rtl"] .rc-send{transform:scaleX(-1);}
 .rc-file-note button{border:0;background:none;cursor:pointer;color:var(--ink-3);margin-inline-start:auto;}
 @media(max-width:620px){.rc-list{height:58vh;}.rc-msg{max-width:92%;}.rc-head{padding:14px;}}
 .rc-tabs[hidden],.rc-tabs button[hidden],.rc-file-note[hidden]{display:none !important;}
+
+/* بطاقة تفعيل تنبيهات الجوال */
+.push-card{position:fixed;inset-inline:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:420px;margin-inline:auto;background:#fff;border:1px solid var(--line,#e5e7eb);border-radius:16px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:14px 16px;z-index:9000;color:#0f172a;animation:pushIn .35s ease}
+.push-card b{display:block;font-size:15px;margin-bottom:4px}.push-card p{margin:0 0 10px;font-size:13.5px;line-height:1.7;color:#475569}
+.push-act{display:flex;gap:8px}.push-act button{flex:1;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line,#e5e7eb);background:#fff;color:#0f172a}
+.push-act .pe{background:var(--primary,#0f766e);color:#fff;border-color:transparent}
+@keyframes pushIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.push-card{animation:none}}
