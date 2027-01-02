@@ -60,10 +60,10 @@
 
         <div class="card" id="templateBox">
           <h3 class="mb-10">⚡ تسريع العمل — استخدم قالب محفوظ</h3>
-          <select id="templateSelect" class="mb-10">
+          <select id="templateSelect" class="mb-10" onchange="applyTemplate()">
             <option value="">-- ابدأ من الصفر --</option>
           </select>
-          <button class="btn ghost btn-sm m-0" onclick="applyTemplate()">تعبئة الفورم من القالب</button>
+          <p class="small muted m-0">يُعبَّأ العرض تلقائياً عند اختيار القالب، ويمكنك التعديل بعدها.</p>
         </div>
 
         <div class="card">
@@ -193,6 +193,7 @@ const defaultFees = [
 ];
 
 let existingOffer = null;
+let reqLicense = 'regular';
 let itqanProviderId = null;
 let needsAcquisitionFee = false;
 
@@ -210,8 +211,9 @@ async function init(){
   const ENTITY_LABELS = { sole_proprietorship:'مؤسسة فردية', llc_single:'ذات مسؤولية محدودة (شخص واحد)', llc:'ذات مسؤولية محدودة',
     closed_jsc_single:'مساهمة مغلقة (شخص واحد)', closed_jsc:'مساهمة مغلقة', simplified_jsc:'مساهمة مبسطة', professional_company:'شركة مهنية' };
   let preCheckedScopeKeys = [];
-  const { data: reqRow } = await supabase.from('service_requests').select('client_id, path, entity_type_known, saudi_entity_type, trade_name_chosen').eq('id', requestId).single();
+  const { data: reqRow } = await supabase.from('service_requests').select('client_id, path, entity_type_known, saudi_entity_type, trade_name_chosen, license_type').eq('id', requestId).single();
   let readinessBanner = '';
+  reqLicense = reqRow?.license_type || 'regular';
   if(reqRow && reqRow.path === 'saudi_national'){
     scopeOptions = scopeOptionsSaudi;
     docOptions = docOptionsSaudi;
@@ -234,25 +236,21 @@ async function init(){
       : `<div class="msg" style="margin-bottom:18px;background:#FFF6DA;color:#8A6A1E;border:1px solid #E8D9A8;">🔵 عميل غير جاهز — لا يملك شركة أجنبية مؤهلة حالياً. أضف رسوم الاستحواذ على شركة أجنبية مؤهلة ضمن «الرسوم الحكومية التقديرية» أدناه (أضفنا لك سطراً جاهزاً لتعبئة المبلغ)، والمستندات المطلوبة معدّلة تلقائياً لهذه الحالة.</div>`;
   }
   const templateBox = document.getElementById('templateBox');
+  if(reqLicense === 'entrepreneur') readinessBanner = `<div class="msg" style="margin-bottom:12px;background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE;">🚀 طلب <b>ترخيص ريادي</b> — طُبّق قالب الترخيص الريادي تلقائياً (ملف المشروع وخطاب الحاضنة ورخصة الاستثمار قبل التأسيس). راجع السعر والمدة قبل الإرسال.</div>` + readinessBanner;
   if(templateBox) templateBox.insertAdjacentHTML('beforebegin', readinessBanner);
 
   // نجلب العرض الحالي (إن وُجد) قبل رسم نطاق الخدمات، حتى لا يطغى التحديد التلقائي على عرض محفوظ فعلياً أثناء التعديل
   const { data: existing } = await supabase.from('offers').select('*').eq('request_id', requestId).neq('status', 'accepted').maybeSingle();
   const effectivePreChecked = existing ? [] : preCheckedScopeKeys;
 
-  document.getElementById('scopeList').innerHTML = scopeOptions.map(o => `
-    <div class="check-item">
-      <label for="scope-${esc(o.key)}">${esc(o.label)}</label>
-      <input type="checkbox" id="scope-${esc(o.key)}" value="${esc(o.label)}" ${effectivePreChecked.includes(o.key) ? 'checked' : ''}>
-    </div>`).join('');
+  renderScopeDocs(effectivePreChecked);
 
-  document.getElementById('docsList').innerHTML = docOptions.map((d,i) => `
-    <div class="check-item">
-      <label for="doc-${esc(i)}">${esc(d)}</label>
-      <input type="checkbox" id="doc-${esc(i)}" value="${esc(d)}">
-    </div>`).join('');
-
-  loadTemplates();
+  await loadTemplates();
+  // طلب ترخيص ريادي: نطبّق قالب الريادي تلقائياً (إن لم يكن للطلب عرض سابق)
+  if(!existing && reqLicense === 'entrepreneur'){
+    const t = templatesCache.find(x => /ريادي/.test(x.name));
+    if(t){ document.getElementById('templateSelect').value = t.id; applyTemplate(); }
+  }
 
   if(existing){
     existingOffer = existing;
@@ -265,7 +263,29 @@ async function init(){
   }
 }
 
+function renderScopeDocs(checkedKeys = []){
+  document.getElementById('scopeList').innerHTML = scopeOptions.map(o => `
+    <div class="check-item">
+      <label for="scope-${esc(o.key)}">${esc(o.label)}</label>
+      <input type="checkbox" id="scope-${esc(o.key)}" value="${esc(o.label)}" ${checkedKeys.includes(o.key) ? 'checked' : ''}>
+    </div>`).join('');
+  document.getElementById('docsList').innerHTML = docOptions.map((d,i) => `
+    <div class="check-item">
+      <label for="doc-${esc(i)}">${esc(d)}</label>
+      <input type="checkbox" id="doc-${esc(i)}" value="${esc(d)}">
+    </div>`).join('');
+}
+
 function prefillFromExisting(o){
+  // بنود من القالب أو العرض غير موجودة في القائمة الافتراضية تُضاف إليها (مثل بنود الترخيص الريادي)
+  const extraScope = (o.scope_items || []).filter(l => !scopeOptions.some(s => s.label === l));
+  const extraDocs = (o.required_documents_list || []).filter(l => !docOptions.includes(l));
+  if(extraScope.length || extraDocs.length){
+    const checked = scopeOptions.filter(x => document.getElementById(`scope-${x.key}`)?.checked).map(x => x.key);
+    scopeOptions = [...scopeOptions, ...extraScope.map((label, i) => ({ key: 'x' + Date.now().toString(36) + i, label }))];
+    docOptions = [...docOptions, ...extraDocs];
+    renderScopeDocs(checked);
+  }
   (o.scope_items || []).forEach(label => {
     const opt = scopeOptions.find(s => s.label === label);
     if(opt) document.getElementById(`scope-${opt.key}`).checked = true;
@@ -311,6 +331,7 @@ function applyTemplate(){
   if(!id) return;
   const tpl = templatesCache.find(t => t.id === id);
   if(!tpl) return;
+  document.querySelectorAll('#scopeList input, #docsList input').forEach(c => c.checked = false);
   document.getElementById('feesList').innerHTML = '';
   prefillFromExisting(tpl);
 }
