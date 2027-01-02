@@ -105,7 +105,7 @@
 window.showMsg = window.showMsg || function(id, kind, text){ const e = document.getElementById(id); if(!e) return; e.className = 'msg ' + kind; e.textContent = text; };
 const rid = new URLSearchParams(location.search).get('id');
 let me, D;
-const ENT_LABELS = { nationality:'الجنسية', partners:'عدد الشركاء', activity:'مجال النشاط', residency:'يرغب بالإقامة', manager_in_ksa:'مدير داخل المملكة', manager_reason:'سبب تعيين مدير آخر', trade_names:'الأسماء التجارية المقترحة', attendance:'الحضور للتوقيع' };
+const ENT_LABELS = { nationality:'الجنسية', partners:'عدد الشركاء', activity:'مجال النشاط', residency:'يرغب بالإقامة', manager_in_ksa:'مدير داخل المملكة', manager_reason:'سبب تعيين مدير آخر', trade_names:'الأسماء التجارية المقترحة', attendance:'الحضور للتوقيع', idea_stage:'مرحلة المشروع', idea_problem:'المشكلة التي يحلها', idea_solution:'الحل المقدم', idea_customers:'العملاء المستهدفون', idea_revenue:'مصدر الدخل', idea_edge:'ما يميزه عن المنافسين' };
 const ST = { pending:'لم تبدأ', in_progress:'جاري العمل', waiting_client:'بانتظار العميل', completed:'مكتملة ✓' };
 async function init(){
   me = await requireRole(['provider']); if(!me) return;
@@ -124,7 +124,7 @@ async function load(){
   const rows = [['اسم العميل', c.full_name], ['الجنسية', c.nationality], ['النشاط', r.activity_type], ['تاريخ الإسناد', fmtDate(r.assigned_at || r.created_at)]];
   if(r.activity_description) rows.push(['وصف النشاط', r.activity_description, 1]);
   const e = r.entrepreneur_data || {};
-  Object.keys(ENT_LABELS).forEach(k => { if(k === 'nationality' || k === 'activity' || k === 'trade_names') return; if(e[k] !== undefined && e[k] !== null && e[k] !== '') rows.push([ENT_LABELS[k], e[k], k === 'manager_reason' ? 1 : 0]); });
+  Object.keys(ENT_LABELS).forEach(k => { if(k === 'nationality' || k === 'activity' || k === 'trade_names') return; if(e[k] !== undefined && e[k] !== null && e[k] !== '') rows.push([ENT_LABELS[k], e[k], (k === 'manager_reason' || (k.startsWith('idea_') && k !== 'idea_stage')) ? 1 : 0]); });
   if(e.activity && !r.activity_description) rows.push(['مجال النشاط', e.activity, 1]);
   if(r.notes) rows.push(['ملاحظات', r.notes, 1]);
   document.getElementById('rqInfo').innerHTML = rows.map(([k, v, w]) => `<div class="${w ? 'wide' : ''}"><span>${esc(k)}</span><strong data-no-i18n>${esc(v || '—')}</strong></div>`).join('')

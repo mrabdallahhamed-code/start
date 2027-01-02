@@ -145,7 +145,7 @@ async function loadAllRequests(){
       ? `🇸🇦 سعودي<br><span style="font-size:11px;color:var(--ink-soft);">${r.entity_type_known ? esc(ENTITY_LABELS[r.saudi_entity_type] || r.saudi_entity_type || '—') : 'كيان غير محدد'}</span>`
       : `🌍 استثمار أجنبي<br><span style="font-size:11px;color:var(--ink-soft);">${esc(r.activity_type || '—')}</span>`;
 
-    const ENT_L = { nationality:'الجنسية', residency:'الإقامة', email:'البريد', phone:'الجوال', partners:'الشركاء', activity:'النشاط', manager_in_ksa:'مدير داخل المملكة', manager_reason:'سبب تعيين مدير', trade_names:'الأسماء التجارية', attendance:'الحضور' };
+    const ENT_L = { nationality:'الجنسية', residency:'الإقامة', email:'البريد', phone:'الجوال', partners:'الشركاء', activity:'النشاط', manager_in_ksa:'مدير داخل المملكة', manager_reason:'سبب تعيين مدير', trade_names:'الأسماء التجارية', attendance:'الحضور', idea_problem:'المشكلة', idea_solution:'الحل', idea_customers:'العملاء المستهدفون', idea_revenue:'مصدر الدخل', idea_edge:'ما يميزه', idea_stage:'مرحلة المشروع' };
     const e = r.entrepreneur_data || {};
     const entCell = r.license_type === 'entrepreneur'
       ? `🚀 ريادة أعمال<details style="margin-top:4px;font-size:11.5px;"><summary style="cursor:pointer;color:var(--g2);">بيانات الطلب</summary>${Object.keys(ENT_L).filter(k => e[k]).map(k => `<div><b>${esc(ENT_L[k])}:</b> ${esc(Array.isArray(e[k]) ? e[k].join('، ') : e[k])}</div>`).join('')}</details>`
