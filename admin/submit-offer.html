@@ -235,6 +235,8 @@ async function init(){
       ? `<div class="msg ok" style="margin-bottom:18px;">🟢 عميل جاهز — يملك شركة أجنبية مؤهلة${clientRow?.foreign_company_name ? ` (${esc(clientRow.foreign_company_name)}${clientRow.foreign_company_country ? ' — ' + esc(clientRow.foreign_company_country) : ''})` : ''}.</div>`
       : `<div class="msg" style="margin-bottom:18px;background:#FFF6DA;color:#8A6A1E;border:1px solid #E8D9A8;">🔵 عميل غير جاهز — لا يملك شركة أجنبية مؤهلة حالياً. أضف رسوم الاستحواذ على شركة أجنبية مؤهلة ضمن «الرسوم الحكومية التقديرية» أدناه (أضفنا لك سطراً جاهزاً لتعبئة المبلغ)، والمستندات المطلوبة معدّلة تلقائياً لهذه الحالة.</div>`;
   }
+  // الترخيص الريادي مسار مستقل: لا نعرض بنود التأسيس العادي أو الاستحواذ، بل بنود قالب الريادي فقط
+  if(reqLicense === 'entrepreneur'){ scopeOptions = []; docOptions = []; needsAcquisitionFee = false; preCheckedScopeKeys = []; readinessBanner = ''; }
   const templateBox = document.getElementById('templateBox');
   if(reqLicense === 'entrepreneur') readinessBanner = `<div class="msg" style="margin-bottom:12px;background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE;">🚀 طلب <b>ترخيص ريادي</b> — طُبّق قالب الترخيص الريادي تلقائياً (ملف المشروع وخطاب الحاضنة ورخصة الاستثمار قبل التأسيس). راجع السعر والمدة قبل الإرسال.</div>` + readinessBanner;
   if(templateBox) templateBox.insertAdjacentHTML('beforebegin', readinessBanner);
@@ -331,6 +333,7 @@ function applyTemplate(){
   if(!id) return;
   const tpl = templatesCache.find(t => t.id === id);
   if(!tpl) return;
+  if(reqLicense === 'entrepreneur'){ scopeOptions = []; docOptions = []; renderScopeDocs([]); }
   document.querySelectorAll('#scopeList input, #docsList input').forEach(c => c.checked = false);
   document.getElementById('feesList').innerHTML = '';
   prefillFromExisting(tpl);
