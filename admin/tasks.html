@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>مهام اليوم — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102e">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102f">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -65,7 +65,7 @@ async function init(){
   const safe = async (p) => { try{ const r = await p; return r.data || []; }catch(e){ return []; } };
   const [clients, requests, docs, msgs, contracts, payments, piReqs, stages, offers] = await Promise.all([
     safe(supabase.from('clients').select('id, profiles(full_name, contact_phone, is_guest), created_at, assessment_completed_at')),
-    safe(supabase.from('service_requests').select('id, client_id, status, created_at')),
+    safe(supabase.from('service_requests').select('id, client_id, status, created_at, license_type')),
     safe(supabase.from('documents').select('id, client_id, doc_type, status, uploaded_at').eq('status', 'pending')),
     safe(supabase.from('admin_messages').select('id, sender_id, recipient_id, message, created_at').order('created_at', { ascending: false }).limit(500)),
     safe(supabase.from('contracts').select('id, offer_id, client_id, client_signed_at, itqan_signed_at')),
@@ -90,33 +90,33 @@ async function init(){
     if(client && !lastByClient[client]) lastByClient[client] = m;
   });
   const unreplied = Object.entries(lastByClient).filter(([cid, m]) => m.sender_id === cid);
-  groups.push({ key:'msgs', ic:'💬', title:'رسائل تنتظر ردّك', urgent:true, items: unreplied.map(([cid, m]) => ({
+  groups.push({ key:'msgs', short:'رسائل', ic:'💬', title:'رسائل تنتظر ردّك', urgent:true, items: unreplied.map(([cid, m]) => ({
     t: nameOf[cid], sub: '«' + String(m.message).slice(0, 80) + '»', when: m.created_at, href: 'client-detail.html?id=' + cid + '#messagesSection', btn: 'الرد'
   })) });
 
   // 2) طلبات تنتظر عرض سعر
-  groups.push({ key:'quotes', ic:'📝', title:'طلبات تنتظر عرض سعر', urgent:true, items: requests.filter(r => r.status === 'pending_admin_review').map(r => ({
-    t: nameOf[r.client_id], sub: 'طلب تأسيس جديد', when: r.created_at, href: 'submit-offer.html?request_id=' + r.id, btn: 'إعداد العرض'
+  groups.push({ key:'quotes', short:'عروض سعر', ic:'📝', title:'طلبات تنتظر عرض سعر', urgent:true, items: requests.filter(r => r.status === 'pending_admin_review').map(r => ({
+    t: nameOf[r.client_id] || 'عميل', sub: r.license_type === 'entrepreneur' ? '🚀 طلب ترخيص ريادي جديد' : 'طلب تأسيس جديد', when: r.created_at, href: 'submit-offer.html?request_id=' + r.id, btn: 'إعداد العرض'
   })) });
 
   // 3) عقود وقّعها العميل وتنتظر توقيع إتقان
-  groups.push({ key:'contracts', ic:'✍️', title:'عقود تنتظر توقيع إتقان', urgent:true, items: contracts.filter(c => c.client_signed_at && !c.itqan_signed_at).map(c => ({
+  groups.push({ key:'contracts', short:'عقود', ic:'✍️', title:'عقود تنتظر توقيع إتقان', urgent:true, items: contracts.filter(c => c.client_signed_at && !c.itqan_signed_at).map(c => ({
     t: nameOf[c.client_id], sub: 'العميل وقّع العقد', when: c.client_signed_at, href: '../contract-view.html?offer_id=' + c.offer_id, btn: 'التوقيع'
   })) });
 
   // 4) دفعات أبلغ العميل بسدادها
-  groups.push({ key:'payments', ic:'💳', title:'دفعات تنتظر تأكيد الاستلام', urgent:false, items: payments.map(p => {
+  groups.push({ key:'payments', short:'دفعات', ic:'💳', title:'دفعات تنتظر تأكيد الاستلام', urgent:false, items: payments.map(p => {
     const cid = reqClient[offerReq[p.offer_id]];
     return { t: nameOf[cid] || 'عميل', sub: (p.label || 'دفعة') + ' — ' + p.amount + ' ر.س', when: p.created_at, href: 'requests.html', btn: 'مراجعة' };
   }) });
 
   // 5) مستندات تنتظر المراجعة
-  groups.push({ key:'docs', ic:'📄', title:'مستندات تنتظر المراجعة', urgent:false, items: docs.map(d => ({
+  groups.push({ key:'docs', short:'مستندات', ic:'📄', title:'مستندات تنتظر المراجعة', urgent:false, items: docs.map(d => ({
     t: nameOf[d.client_id], sub: d.doc_type || 'مستند', when: d.uploaded_at, href: 'client-detail.html?id=' + d.client_id + '#docsSection', btn: 'مراجعة'
   })) });
 
   // 6) طلبات ما بعد التأسيس تنتظر عرضاً
-  groups.push({ key:'pi', ic:'🗂️', title:'خدمات ما بعد التأسيس تنتظر عرضاً', urgent:false, items: piReqs.map(r => ({
+  groups.push({ key:'pi', short:'ما بعد التأسيس', ic:'🗂️', title:'خدمات ما بعد التأسيس تنتظر عرضاً', urgent:false, items: piReqs.map(r => ({
     t: nameOf[r.client_id], sub: 'طلب خدمات بعد التأسيس', when: r.created_at, href: 'submit-postincorp-offer.html?id=' + r.id, btn: 'إعداد العرض'
   })) });
 
@@ -124,26 +124,28 @@ async function init(){
   const lastAct = {};
   stages.forEach(s => { const t = s.completed_at || s.started_at; if(t && (!lastAct[s.request_id] || t > lastAct[s.request_id])) lastAct[s.request_id] = t; });
   const accepted = new Set(offers.filter(o => o.status === 'accepted').map(o => o.request_id));
-  groups.push({ key:'stalled', ic:'⏰', title:'طلبات بدون تحديث منذ 14 يوماً أو أكثر', urgent:false, items: requests.filter(r => accepted.has(r.id) && r.status !== 'completed' && lastAct[r.id] && daysAgo(lastAct[r.id]) >= 14).map(r => ({
+  groups.push({ key:'stalled', short:'متأخرة', ic:'⏰', title:'طلبات بدون تحديث منذ 14 يوماً أو أكثر', urgent:false, items: requests.filter(r => accepted.has(r.id) && r.status !== 'completed' && lastAct[r.id] && daysAgo(lastAct[r.id]) >= 14).map(r => ({
     t: nameOf[r.client_id], sub: daysAgo(lastAct[r.id]) + ' يوم بدون تحديث', when: lastAct[r.id], href: 'journey-tracker.html?request_id=' + r.id, btn: 'تحديث المراحل'
   })) });
 
   // 8) ضيوف جدد يمكن التواصل معهم
-  groups.push({ key:'guests', ic:'👋', title:'ضيوف جدد (آخر 7 أيام) — تواصل معهم', urgent:false, items: clients.filter(c => c.profiles?.is_guest && daysAgo(c.created_at) <= 7).map(c => ({
+  groups.push({ key:'guests', short:'ضيوف جدد', ic:'👋', title:'ضيوف جدد (آخر 7 أيام) — تواصل معهم', urgent:false, items: clients.filter(c => c.profiles?.is_guest && daysAgo(c.created_at) <= 7).map(c => ({
     t: nameOf[c.id], sub: c.assessment_completed_at ? 'أكمل تقييم الجاهزية' : 'لم يكمل تقييم الجاهزية بعد', when: c.created_at,
     href: phoneOf[c.id] ? 'https://wa.me/' + String(phoneOf[c.id]).replace(/\D/g, '') : 'client-detail.html?id=' + c.id, btn: phoneOf[c.id] ? 'واتساب' : 'الملف', ext: !!phoneOf[c.id]
   })) });
 
   const total = groups.reduce((n, g) => n + g.items.length, 0);
+  const urgentN = groups.filter(g => g.urgent).reduce((n, g) => n + g.items.length, 0);
   document.getElementById('summary').innerHTML = total
-    ? groups.filter(g => g.items.length).map(g => `<a href="#g-${g.key}" class="ts-chip ${g.urgent ? 'urgent' : ''}">${g.ic} ${esc(g.items.length)}</a>`).join('')
+    ? `<div class="ts-head"><strong>${esc(total)}</strong> ${total === 1 ? 'مهمة تنتظرك' : 'مهام تنتظرك'}${urgentN ? ` · <span class="ts-urg">${esc(urgentN)} عاجلة</span>` : ''}</div>` +
+      groups.filter(g => g.items.length).map(g => `<a href="#g-${g.key}" class="ts-chip ${g.urgent ? 'urgent' : ''}">${g.ic} ${esc(g.short)} <b>${esc(g.items.length)}</b></a>`).join('')
     : '';
   document.getElementById('tasks').innerHTML = total ? groups.filter(g => g.items.length).map(g => `
     <div class="card task-group" id="g-${g.key}">
       <h3>${g.ic} ${esc(g.title)} <span class="badge ${g.urgent ? 'notready' : 'pending'}">${esc(g.items.length)}</span></h3>
       ${g.items.sort((a,b) => String(a.when).localeCompare(String(b.when))).map(i => `
         <div class="task-row">
-          <div class="task-main"><strong>${esc(i.t)}</strong><span>${esc(i.sub)}</span></div>
+          <div class="task-main"><strong>${esc(i.t)}</strong><span>${esc(i.sub)}</span><em class="task-when-m">${esc(ago(i.when))}</em></div>
           <span class="task-when">${esc(ago(i.when))}</span>
           <a class="btn ${g.urgent ? 'gold' : 'ghost'} btn-xs" href="${esc(i.href)}" ${i.ext ? 'target="_blank" rel="noopener"' : ''}>${esc(i.btn)}</a>
         </div>`).join('')}
