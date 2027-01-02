@@ -592,3 +592,29 @@ document.addEventListener('input',function(e){clean(e.target)},true);
 document.addEventListener('paste',function(e){var t=e.target;if(t&&t.type==='email')setTimeout(function(){clean(t)},0)},true);
 document.addEventListener('submit',function(e){e.target.querySelectorAll&&e.target.querySelectorAll('input[type=email]').forEach(clean)},true);
 })();
+
+// ---------- التحديث التلقائي: عند وجود نسخة جديدة من المنصة تُحدَّث الصفحة تلقائياً دون إغلاق التطبيق ----------
+(function(){
+  const mine = () => [...document.querySelectorAll('script[src*="?v="],link[href*="?v="]')].map(e => (e.getAttribute('src') || e.getAttribute('href')).split('/').pop()).sort().join('|');
+  const loaded = mine();
+  let busy = false, last = 0;
+  const typing = () => { const a = document.activeElement; return a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && a.value) || a.isContentEditable); };
+  async function check(auto){
+    if(busy || Date.now() - last < 60000 || !loaded) return; busy = true; last = Date.now();
+    try{
+      const get = u => fetch(u + '?__v=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' });
+      let r = await get(location.pathname);
+      if(!r.ok && !/\.html$/.test(location.pathname)) r = await get(location.pathname.replace(/\/$/, '/index') + '.html');
+      if(!r.ok) return;
+      const html = await r.text();
+      const d = new DOMParser().parseFromString(html, 'text/html');
+      const fresh = [...d.querySelectorAll('script[src*="?v="],link[href*="?v="]')].map(e => (e.getAttribute('src') || e.getAttribute('href')).split('/').pop()).sort().join('|');
+      if(fresh && fresh !== loaded){
+        if(auto && !typing()) location.reload();
+        else { const t = document.createElement('div'); t.className = 'notif-toast-wrap'; if(document.getElementById('updToast')) return; t.id = 'updToast'; t.innerHTML = '<div class="notif-toast"><p class="notif-toast-title">🔄 تحديث جديد جاهز</p><p class="notif-toast-body">اضغط هنا لتحديث الصفحة — احفظ ما تكتبه أولاً</p></div>'; t.onclick = () => location.reload(); document.body.appendChild(t); }
+      }
+    }catch(e){} finally{ busy = false; }
+  }
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') check(true); });
+  setInterval(() => { if(document.visibilityState === 'visible') check(false); }, 5 * 60000);
+})();
