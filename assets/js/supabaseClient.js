@@ -379,6 +379,7 @@ async function initNotificationBell(profileId){
         🔔<span id="notifBadge" style="display:none;position:absolute;top:0;left:0;background:var(--danger);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 5px;line-height:1.4;"></span>
       </button>
       <div id="notifPanel" style="display:none;position:absolute;left:0;top:38px;width:300px;max-height:360px;overflow-y:auto;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:200;">
+        <button type="button" onclick="document.getElementById('notifPanel').style.display='none';initPush(window.__pushProfile,{force:true})" style="display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:#F0FDF4;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer;color:#166534;">📲 تنبيهات الجوال</button>
         <div id="notifList" style="padding:8px;"></div>
       </div>
     </div>`;
@@ -403,13 +404,16 @@ async function __pushSave(profileId){
   const j = sub.toJSON();
   await supabase.from('mubtada_push').upsert({ profile_id: profileId, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, ua: navigator.userAgent.slice(0,200) }, { onConflict: 'endpoint' });
 }
-async function initPush(profileId){
-  if(!('serviceWorker' in navigator) || !('Notification' in window) || document.getElementById('pushCard')) return;
-  if(Notification.permission === 'granted'){ __pushSave(profileId).catch(()=>{}); return; }
-  if(Notification.permission === 'denied') return;
-  try{ if(Date.now() - Number(localStorage.getItem('mb_push_later')||0) < 3*864e5) return; }catch{}
+async function initPush(profileId, opts = {}){
+  window.__pushProfile = profileId;
+  if(document.getElementById('pushCard')) return;
   const ios = __isIOS && !__standalone, en = __en();
-  if(__isIOS && !('PushManager' in window) && !ios) return;
+  const ok = 'serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window;
+  if(!ok && !ios) return;
+  if(ok && Notification.permission === 'granted'){ __pushSave(profileId).catch(()=>{}); if(!opts.force) return; }
+  if(ok && Notification.permission === 'denied' && !opts.force) return;
+  if(!opts.force){ try{ if(Date.now() - Number(localStorage.getItem('mb_push_later')||0) < 3*864e5) return; }catch{} }
+  if(ok && Notification.permission === 'denied'){ const d = document.createElement('div'); d.id='pushCard'; d.className='push-card'; d.innerHTML = `<b>🔕 ${en?'Alerts are blocked':'التنبيهات محظورة على هذا الجهاز'}</b><p>${en?'Allow notifications for this site in your browser or phone settings, then try again.':'اسمح بالإشعارات لهذا الموقع من إعدادات المتصفح أو الجوال ثم حاول مجدداً.'}</p><div class="push-act"><button type="button" class="pl">${en?'OK':'حسناً'}</button></div>`; document.body.appendChild(d); d.querySelector('.pl').onclick=()=>d.remove(); return; }
   const c = document.createElement('div'); c.id = 'pushCard'; c.className = 'push-card'; c.setAttribute('role','dialog');
   c.innerHTML = ios
     ? `<b>🔔 ${en?'Get alerts on your iPhone':'فعّل التنبيهات على الآيفون'}</b><p>${en?'Tap Share <span aria-hidden="true">⬆️</span> then “Add to Home Screen”, open the app from your home screen, and enable alerts there.':'اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»، وافتح مبتدأ من الشاشة الرئيسية وفعّل التنبيهات من هناك.'}</p><div class="push-act"><button type="button" class="pl">${en?'Got it':'فهمت'}</button></div>`
@@ -424,7 +428,7 @@ async function initPush(profileId){
       await __pushSave(profileId);
       await supabase.functions.invoke('mubtada-push', { body: { action: 'test' } });
       c.innerHTML = `<b>✅ ${en?'Alerts are on':'تم تفعيل التنبيهات'}</b><p>${en?'A test alert was sent to this device.':'أرسلنا إشعاراً تجريبياً لهذا الجهاز.'}</p>`; setTimeout(()=>c.remove(), 4000);
-    }catch(e){ pe.disabled = false; c.querySelector('p').textContent = en?'Could not enable alerts on this device.':'تعذّر التفعيل على هذا الجهاز، حاول مرة أخرى.'; }
+    }catch(e){ pe.disabled = false; c.querySelector('p').textContent = (en?'Could not enable alerts on this device: ':'تعذّر التفعيل على هذا الجهاز: ') + (e && (e.message || e.name) || ''); try{ supabase.rpc('notify_admins',{p_title:'فشل تفعيل تنبيهات الجوال', p_body:String(e && (e.message||e.name)).slice(0,200)+' | '+navigator.userAgent.slice(0,120), p_link:null}); }catch{} }
   };
 }
 
