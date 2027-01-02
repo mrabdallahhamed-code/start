@@ -24,6 +24,7 @@
   .check-item input{margin:0;width:18px;height:18px;justify-self:start;}
   .check-item label{margin:0;font-weight:400;font-size:13.5px;color:var(--ink);line-height:1.6;}
   .fee-row{display:grid;grid-template-columns:24px 1fr 100px auto 26px;gap:8px;align-items:center;padding:7px 0;}
+  @media(max-width:620px){.fee-row{grid-template-columns:24px 1fr 26px;row-gap:6px;border-bottom:1px solid var(--line);padding:10px 0;}.fee-row input[type=text]{grid-column:2/4;grid-row:1;}.fee-row input[type=number]{grid-column:2;grid-row:2;}.fee-row .unit{grid-column:3;grid-row:2;align-self:center;}.fee-row button{grid-column:1;grid-row:2;}}
   .fee-row input[type="checkbox"]{width:18px;height:18px;justify-self:start;}
   .fee-row input[type="text"], .fee-row input[type="number"]{width:100%;padding:8px 10px;}
   .fee-row .unit{font-size:12px;color:var(--ink-soft);}
@@ -248,11 +249,7 @@ async function init(){
   renderScopeDocs(effectivePreChecked);
 
   await loadTemplates();
-  // طلب ترخيص ريادي: نطبّق قالب الريادي تلقائياً (إن لم يكن للطلب عرض سابق)
-  if(!existing && reqLicense === 'entrepreneur'){
-    const t = templatesCache.find(x => /ريادي/.test(x.name));
-    if(t){ document.getElementById('templateSelect').value = t.id; applyTemplate(); }
-  }
+
 
   if(existing){
     existingOffer = existing;
@@ -261,7 +258,10 @@ async function init(){
     prefillFromExisting(existing);
   } else {
     if(needsAcquisitionFee) addFeeRow('رسوم الاستحواذ على شركة أجنبية مؤهلة', '');
-    defaultFees.forEach(([name, fee]) => addFeeRow(name, fee));
+    // الطلب الريادي: قالب الريادي يحلّ محل الرسوم الافتراضية للتأسيس العادي
+    const t = reqLicense === 'entrepreneur' ? templatesCache.find(x => /ريادي/.test(x.name)) : null;
+    if(t){ document.getElementById('templateSelect').value = t.id; applyTemplate(); }
+    else defaultFees.forEach(([name, fee]) => addFeeRow(name, fee));
   }
 }
 
