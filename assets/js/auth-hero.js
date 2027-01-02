@@ -6,6 +6,17 @@
 (function(){
   const en = (() => { try{ return localStorage.getItem('itqan_lang') === 'en'; }catch(e){ return false; } })();
   const isGuest = /\/auth\/guest/.test(location.pathname);
+  // مكتب شريك مدعو: يرى منصة مبتدأ (التأسيس) فقط، دون بقية منصات إتقان
+  const isPartner = (() => { try{ if(sessionStorage.getItem('providerInvite')) return true; }catch(e){} return /provider/.test(new URLSearchParams(location.search).get('next') || ''); })();
+  if(isPartner){
+    const fix = () => {
+      const b = document.querySelector('header.top .brand-name'); if(b) b.innerHTML = en ? 'Mubtada <small>Partner offices</small>' : 'مبتدأ <small>بوابة المكاتب الشريكة</small>';
+      const n = document.querySelector('main .auth-note'); if(n) n.textContent = en ? 'Create or access your office account to receive and manage company-setup requests on Mubtada.' : 'حساب مكتبكم لاستلام طلبات تأسيس الشركات ومتابعتها على منصة مبتدأ.';
+      const l = document.querySelector('main .auth-logo'); if(l){ l.src = '../assets/images/mubtada-mark.png'; l.alt = 'مبتدأ'; l.style.width = '72px'; }
+      document.title = (en ? 'Partner offices — Mubtada' : 'المكاتب الشريكة — مبتدأ');
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fix) : fix();
+  }
   const T = en ? {
     kicker: isGuest ? 'Mubtada by Itqan' : 'Itqan Portal',
     title: isGuest ? 'Set up your company in Saudi Arabia — from anywhere in the world' : 'One account for every Itqan service',
@@ -21,6 +32,13 @@
       ? [['الترخيص الاستثماري والسجل التجاري','نجهّز الملف ونقدّمه نيابةً عنك.'],['عرض سعر واضح قبل أي التزام','التكلفة والمدة مسبقاً، ثم تقبل وتوقّع إلكترونياً.'],['متابعة لحظية','كل مرحلة ومستند ورسالة في لوحة واحدة.'],['عربي وإنجليزي','مصممة لمستثمرين من كل الدول.']]
       : [['الدراسات والاستشارات','دراسات جدوى ودراسات متخصصة قبل أن تستثمر.'],['تأسيس الشركات','الترخيص الاستثماري والسجل والتأسيس.'],['التشغيل بعد التأسيس','الموارد البشرية والمحاسبة والخدمات الحكومية.'],['عربي وإنجليزي','حساب واحد آمن، بلغتك.']]
   };
+  if(isPartner) Object.assign(T, en ? {
+    kicker: 'Mubtada — Partner offices', title: 'Work on company-setup requests with Itqan', sub: 'Receive assigned requests, update each stage, share files with the client and track your dues — in one place.',
+    pts: [['Assigned requests only','You see just the requests Itqan assigns to your office.'],['Stage-by-stage updates','Every update reaches the client instantly.'],['Clear dues','Your entitlements per request, always visible.']]
+  } : {
+    kicker: 'مبتدأ — المكاتب الشريكة', title: 'اعمل على طلبات التأسيس مع إتقان', sub: 'استلم الطلبات المسندة إليك، وحدّث كل مرحلة، وشارك الملفات مع العميل، وتابع مستحقاتك — في مكان واحد.',
+    pts: [['الطلبات المسندة لمكتبك فقط','لا ترى إلا ما تسنده إتقان إليك.'],['تحديث المراحل لحظياً','كل تحديث يصل للعميل فوراً.'],['مستحقات واضحة','مستحقاتك لكل طلب ظاهرة دائماً.']]
+  });
   function build(){
     const main = document.querySelector('main');
     if(!main || document.querySelector('.auth-split')) return;
