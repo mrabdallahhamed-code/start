@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>مهام اليوم — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102f">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102g">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -96,7 +96,7 @@ async function init(){
 
   // 2) طلبات تنتظر عرض سعر
   groups.push({ key:'quotes', short:'عروض سعر', ic:'📝', title:'طلبات تنتظر عرض سعر', urgent:true, items: requests.filter(r => r.status === 'pending_admin_review').map(r => ({
-    t: nameOf[r.client_id] || 'عميل', sub: r.license_type === 'entrepreneur' ? '🚀 طلب ترخيص ريادي جديد' : 'طلب تأسيس جديد', when: r.created_at, href: 'submit-offer.html?request_id=' + r.id, btn: 'إعداد العرض'
+    t: nameOf[r.client_id] || 'عميل', sub: r.license_type === 'entrepreneur' ? 'طلب ترخيص ريادي جديد' : 'طلب تأسيس جديد', when: r.created_at, href: 'submit-offer.html?request_id=' + r.id, btn: 'إعداد العرض'
   })) });
 
   // 3) عقود وقّعها العميل وتنتظر توقيع إتقان

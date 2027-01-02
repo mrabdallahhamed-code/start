@@ -1057,3 +1057,9 @@ html[dir="rtl"] .rc-send{transform:scaleX(-1);}
   .task-row .btn{min-height:40px;padding:8px 14px;}
   .task-group h3{font-size:15px;line-height:1.6;}
 }
+@media(max-width:640px){
+  .task-row .btn{width:auto !important;flex:none !important;white-space:nowrap;margin:0 !important;}
+  .task-main{min-width:0;}
+  .task-main strong{display:block;overflow-wrap:anywhere;}
+  .task-main span{white-space:normal !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+}
