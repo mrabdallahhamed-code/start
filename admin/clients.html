@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>العملاء وتصنيفاتها — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102g">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102h">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -48,13 +48,13 @@
       <div class="app-main-inner">
         <h1 class="page-title">العملاء وتصنيفاتها</h1>
 
-        <div class="tabs" id="filterTabs">
-          <button class="active" onclick="setFilter('all')">الكل</button>
-          <button onclick="setFilter('incomplete')">لم يكمل التقييم</button>
-          <button onclick="setFilter('not_ready')">غير جاهز</button>
-          <button onclick="setFilter('ready')">جاهز</button>
-          <button onclick="setFilter('waitlist')">قائمة انتظار الدول</button>
-          <button onclick="setFilter('guests')">الضيوف</button>
+        <div class="tabs ftabs" id="filterTabs">
+          <button class="active" data-f="all" onclick="setFilter('all')"><span>الكل</span><b class="tc"></b></button>
+          <button data-f="incomplete" onclick="setFilter('incomplete')"><span>لم يكمل التقييم</span><b class="tc"></b></button>
+          <button data-f="not_ready" onclick="setFilter('not_ready')"><span>غير جاهز</span><b class="tc"></b></button>
+          <button data-f="ready" onclick="setFilter('ready')"><span>جاهز</span><b class="tc"></b></button>
+          <button data-f="waitlist" onclick="setFilter('waitlist')"><span>قائمة انتظار الدول</span><b class="tc"></b></button>
+          <button data-f="guests" onclick="setFilter('guests')"><span>الضيوف</span><b class="tc"></b></button>
         </div>
         <div class="card is-hidden" id="waitlistCard">
           <h3 class="mb-10">المهتمون بالدول غير المفعّلة بعد</h3>
@@ -65,7 +65,7 @@
         <div class="card is-hidden" id="bulkMsgCard">
           <h3 class="mb-10">إرسال تذكير جماعي</h3>
           <p class="hint mb-10">سيُرسَل هذا النص لكل العملاء الظاهرين حالياً بالقائمة (<span id="bulkCount">0</span> عميل).</p>
-          <div style="display:flex;gap:8px;">
+          <div class="stack-m" style="display:flex;gap:8px;">
             <input id="bulkMsgInput" placeholder="مثال: فضلاً أكمل تقييم الجاهزية لمتابعة طلبك">
             <button class="btn gold btn-pad m-0" onclick="sendBulkMsg()">إرسال للكل</button>
           </div>
@@ -122,7 +122,7 @@ function renderWaitlist(){
 function setFilter(filter){
   currentFilter = filter;
   document.querySelectorAll('#filterTabs button').forEach(b=>b.classList.remove('active'));
-  event.target.classList.add('active');
+  (event.target.closest('button') || event.target).classList.add('active');
   renderClients();
 }
 
@@ -135,7 +135,13 @@ function getFiltered(){
   return allClients;
 }
 
+function updateTabCounts(){
+  const cur = currentFilter;
+  document.querySelectorAll('#filterTabs button[data-f]').forEach(b => { currentFilter = b.dataset.f; try{ b.querySelector('.tc').textContent = getFiltered().length; }catch(e){} });
+  currentFilter = cur;
+}
 function renderClients(){
+  updateTabCounts();
   const body = document.getElementById('clientsBody');
   const bulkCard = document.getElementById('bulkMsgCard');
   const filtered = getFiltered();
