@@ -136,6 +136,7 @@ async function requireRole(allowedRoles){
   }
   if(profile.role === 'client' && window.__isGuest) showGuestBanner();
   if(profile.role === 'client'){ addPortalLink(); addBottomNav(); }
+  else addRoleBottomNav(profile.role);
   enableTableCards();
   // الأدمن: خروج تلقائي دائماً. العميل: خروج عند الخمول فقط إن لم يفعّل "تذكّرني".
   if(profile.role === 'admin' || !__rememberOn()) startIdleTimer(profile.role);
@@ -305,6 +306,29 @@ function addBottomNav(){
   const nav = document.createElement('nav');
   nav.id = 'bottomNav'; nav.className = 'bottom-nav'; nav.setAttribute('aria-label', 'التنقل');
   nav.innerHTML = items.map(i => `<a href="/client/${i.href}" class="${i.match.includes(here) ? 'active' : ''}"><span class="bn-ic">${i.ic}</span><span>${i.t}</span></a>`).join('') +
+    '<button type="button" id="bnMore"><span class="bn-ic">☰</span><span>المزيد</span></button>';
+  document.body.appendChild(nav);
+  document.body.classList.add('has-bottom-nav');
+  const close = () => document.body.classList.remove('sheet-open');
+  document.getElementById('bnMore').addEventListener('click', () => document.body.classList.toggle('sheet-open'));
+  const shade = document.createElement('div'); shade.className = 'sheet-shade'; shade.addEventListener('click', close);
+  document.body.appendChild(shade);
+}
+
+// شريط سفلي للإدارة والمكاتب الشريكة على الجوال: أهم 4 صفحات من القائمة + «المزيد» يفتح بقية القائمة وتسجيل الخروج
+function addRoleBottomNav(role){
+  if(document.getElementById('bottomNav') || !document.querySelector('.sidebar')) return;
+  const links = [...document.querySelectorAll('.sidebar a.side-link')];
+  if(links.length < 2) return;
+  const pref = role === 'admin' ? ['dashboard.html', 'tasks.html', 'requests.html', 'clients.html'] : ['dashboard.html'];
+  const file = a => (a.getAttribute('href') || '').split('?')[0].split('/').pop();
+  let pick = pref.map(f => links.find(a => file(a) === f)).filter(Boolean);
+  for(const a of links){ if(pick.length >= 4) break; if(!pick.includes(a)) pick.push(a); }
+  pick = pick.slice(0, 4);
+  const short = t => { t = t.trim().replace(/\s+/g, ' '); const m = { 'نظرة عامة':'الرئيسية', 'مهام اليوم':'مهامي', 'العملاء وتصنيفاتها':'العملاء', 'طلبات العروض':'الطلبات', 'خدمات ما بعد التأسيس':'ما بعد التأسيس' }; return m[t] || (t.length > 12 ? t.split(' ').slice(0, 2).join(' ') : t); };
+  const nav = document.createElement('nav');
+  nav.id = 'bottomNav'; nav.className = 'bottom-nav'; nav.setAttribute('aria-label', 'التنقل');
+  nav.innerHTML = pick.map(a => { const ic = a.querySelector('.ic'); const txt = [...a.childNodes].filter(n => !(n.classList && n.classList.contains('ic'))).map(n => n.textContent).join(''); return `<a href="${a.getAttribute('href')}" class="${a.classList.contains('active') ? 'active' : ''}"><span class="bn-ic">${ic ? ic.innerHTML : '•'}</span><span>${esc(short(txt))}</span></a>`; }).join('') +
     '<button type="button" id="bnMore"><span class="bn-ic">☰</span><span>المزيد</span></button>';
   document.body.appendChild(nav);
   document.body.classList.add('has-bottom-nav');

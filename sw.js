@@ -1,5 +1,5 @@
 // Service Worker — يفعّل "إضافة للشاشة الرئيسية"، ويضمن أن الصفحات تظهر بآخر نسخة دائماً
-const CACHE_NAME = 'itqan-shell-v4';
+const CACHE_NAME = 'itqan-shell-v5';
 
 self.addEventListener('install', () => { self.skipWaiting(); });
 

@@ -386,10 +386,12 @@ tbody tr:not(:last-child) td{border-bottom:1px solid var(--line-soft);}
 .task-row .btn{margin:0;flex-shrink:0;}
 @media(max-width:640px){
   table.cardify tr.is-hidden{display:none;}
-  table.cardify td{flex-wrap:wrap;}
-  table.cardify td[data-label]{justify-content:flex-start;}
-  table.cardify td[data-label]::before{flex-basis:100%;margin-bottom:2px;}
-  table.cardify td:not([data-label]){flex-wrap:wrap;gap:6px;}
+  table.cardify td{flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;padding:6px 0 !important;}
+  table.cardify td[data-label]::before{flex:0 0 auto;max-width:42%;margin:0;padding-top:1px;}
+  table.cardify td[data-label] > *{max-width:58%;}
+  table.cardify td[data-label]{text-align:end;overflow-wrap:anywhere;}
+  table.cardify td:first-child{font-size:14.5px;font-weight:700;color:var(--ink);padding-bottom:9px !important;}
+  table.cardify td:not([data-label]){flex-wrap:wrap;gap:6px;justify-content:flex-start;}
 }
 .task-group,#tasks,#summary{width:100%;}
 
@@ -908,7 +910,7 @@ html[dir="ltr"] .hub-card:hover .hub-go{transform:translateX(3px);}
 @media(max-width:1100px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 .hub-ic .ii{width:22px;height:22px;color:var(--ink);margin:0;}
 .hub-card:hover .hub-ic .ii{color:#fff;}
-.hub-company{grid-template-columns:1.4fr 1fr auto;}
+@media(min-width:1101px){.hub-company{grid-template-columns:1.4fr 1fr auto;}}
 html[dir="rtl"] .hc-manager a{text-align:right !important;}
 /* اختيار نوع الترخيص */
 .lic-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
@@ -977,3 +979,26 @@ html[dir="rtl"] .rc-send{transform:scaleX(-1);}
 .push-act .pe{background:var(--primary,#0f766e);color:#fff;border-color:transparent}
 @keyframes pushIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.push-card{animation:none}}
+
+/* ---------- الجوال: تحسينات عامة لكل الأدوار ---------- */
+@media(max-width:820px){
+  html,body{overflow-x:hidden;}
+  .app-main{padding-inline:14px !important;}
+  .app-main h1,.page-title{font-size:22px !important;line-height:1.4;}
+  .card,.panel{border-radius:16px;}
+  .btn{min-height:44px;}
+  input,select,textarea{font-size:16px !important;}
+  .bottom-nav .bn-ic svg{width:20px;height:20px;}
+  .bottom-nav a span:last-child,.bottom-nav button span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .stats,.stat-grid,.kpis{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;}
+  .tabs,.seg{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .tabs::-webkit-scrollbar,.seg::-webkit-scrollbar{display:none;}
+  .modal,.dialog{max-width:calc(100vw - 24px) !important;}
+}
+@media(max-width:820px){
+  body.has-bottom-nav.sheet-open .sidebar{z-index:1001 !important;bottom:calc(66px + env(safe-area-inset-bottom)) !important;max-height:calc(100vh - 140px) !important;}
+  body.has-bottom-nav.sheet-open .side-link{color:rgba(255,255,255,.88) !important;}
+  body.has-bottom-nav.sheet-open .side-link.active{color:#fff !important;background:rgba(255,255,255,.12) !important;}
+  body.has-bottom-nav.sheet-open .side-link .ic,body.has-bottom-nav.sheet-open .side-link svg{color:#fff !important;opacity:.9;}
+  body.has-bottom-nav.sheet-open .sidebar-footer .btn{background:#fff !important;color:var(--brand-900,#0b3b2e) !important;}
+}
