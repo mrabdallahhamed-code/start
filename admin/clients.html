@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>العملاء وتصنيفاتها — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102h">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102i">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -48,6 +48,7 @@
       <div class="app-main-inner">
         <h1 class="page-title">العملاء وتصنيفاتها</h1>
 
+        <button type="button" class="fsel" id="fselBtn" onclick="document.getElementById('filterTabs').classList.toggle('open');this.classList.toggle('open')"><span class="fsel-l">التصنيف:</span> <b id="fselTxt">الكل</b> <span class="fsel-c" id="fselCnt"></span><span class="fsel-ar" aria-hidden="true">▾</span></button>
         <div class="tabs ftabs" id="filterTabs">
           <button class="active" data-f="all" onclick="setFilter('all')"><span>الكل</span><b class="tc"></b></button>
           <button data-f="incomplete" onclick="setFilter('incomplete')"><span>لم يكمل التقييم</span><b class="tc"></b></button>
@@ -122,7 +123,8 @@ function renderWaitlist(){
 function setFilter(filter){
   currentFilter = filter;
   document.querySelectorAll('#filterTabs button').forEach(b=>b.classList.remove('active'));
-  (event.target.closest('button') || event.target).classList.add('active');
+  const ab = (event.target.closest('button') || event.target); ab.classList.add('active');
+  document.getElementById('filterTabs').classList.remove('open'); document.getElementById('fselBtn').classList.remove('open');
   renderClients();
 }
 
@@ -139,6 +141,8 @@ function updateTabCounts(){
   const cur = currentFilter;
   document.querySelectorAll('#filterTabs button[data-f]').forEach(b => { currentFilter = b.dataset.f; try{ b.querySelector('.tc').textContent = getFiltered().length; }catch(e){} });
   currentFilter = cur;
+  const a = document.querySelector('#filterTabs button.active');
+  if(a){ document.getElementById('fselTxt').textContent = a.querySelector('span').textContent; document.getElementById('fselCnt').textContent = a.querySelector('.tc').textContent; }
 }
 function renderClients(){
   updateTabCounts();
