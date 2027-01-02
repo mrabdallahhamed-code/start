@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 <title>متابعة مراحل التنفيذ — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102d">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102e">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -65,7 +65,7 @@
         <div id="assignBox" class="card" style="margin-bottom:16px;">
           <h3 class="mb-10">🤝 المكتب المنفّذ</h3>
           <p class="txt-soft" id="assignNow" style="margin:0 0 12px;">جارٍ التحميل...</p>
-          <div style="display:grid;grid-template-columns:1fr 140px 1fr auto;gap:8px;align-items:end;">
+          <div class="assign-grid" style="display:grid;grid-template-columns:1fr 140px 1fr auto;gap:8px;align-items:end;">
             <div><label for="assignProv" style="font-size:12px;">المكتب الشريك</label><select id="assignProv"><option value="">— إتقان تنفّذ بنفسها —</option></select></div>
             <div><label for="assignAmount" style="font-size:12px;">مستحق المكتب (ر.س)</label><input id="assignAmount" type="number" min="1" step="0.01" dir="ltr" placeholder="اختياري"></div>
             <div><label for="assignDesc" style="font-size:12px;">البيان</label><input id="assignDesc" maxlength="150" placeholder="مثال: إصدار ترخيص ريادة أعمال"></div>
@@ -76,7 +76,7 @@
         <div id="paymentsBox" class="card" style="display:none;margin-bottom:16px;">
   <h3 class="mb-10">💳 الدفعات</h3>
   <div id="paymentsList"></div>
-  <div style="display:grid;grid-template-columns:1fr 120px auto;gap:8px;margin-top:12px;align-items:end;">
+  <div class="assign-grid" style="display:grid;grid-template-columns:1fr 120px auto;gap:8px;margin-top:12px;align-items:end;">
     <div><label for="payLabel" style="font-size:12px;">وصف الدفعة</label><input id="payLabel" maxlength="120" placeholder="مثال: الدفعة الأولى"></div>
     <div><label for="payAmount" style="font-size:12px;">المبلغ (ر.س)</label><input id="payAmount" type="number" min="1" step="0.01" dir="ltr"></div>
     <button class="btn" style="margin:0;padding:11px 16px;" onclick="addPayment()">إضافة</button>

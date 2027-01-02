@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>العملاء وتصنيفاتها — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102d">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102e">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -72,7 +72,8 @@
           <div id="bulkMsgStatus"></div>
         </div>
 
-        <div class="card">
+        <div id="clientsCards" class="mcards" aria-live="polite"></div>
+        <div class="card desk-only">
           <table>
             <thead><tr><th>العميل</th><th>الجوال</th><th>الجنسية</th><th>دولة التأسيس</th><th>الحالة الحالية</th><th>مستندات العميل</th><th>الإجراءات</th><th>مراسلة</th></tr></thead>
             <tbody id="clientsBody"><tr><td colspan="8">جارٍ التحميل...</td></tr></tbody>
@@ -143,7 +144,8 @@ function renderClients(){
   renderWaitlist();
   document.getElementById('bulkCount').textContent = filtered.length;
 
-  if(!filtered.length){ body.innerHTML = '<tr><td colspan="8">لا يوجد عملاء مطابقون</td></tr>'; return; }
+  const cards = document.getElementById('clientsCards');
+  if(!filtered.length){ body.innerHTML = '<tr><td colspan="8">لا يوجد عملاء مطابقون</td></tr>'; cards.innerHTML = '<div class="mcard-empty">لا يوجد عملاء مطابقون</div>'; return; }
 
   const statusMap = {pending_review:'<span class="badge pending">قيد المراجعة</span>', ready:'<span class="badge ready">جاهز</span>', not_ready:'<span class="badge notready">غير جاهز</span>'};
 
@@ -162,6 +164,28 @@ function renderClients(){
       <td><a href="client-detail.html?id=${esc(c.id)}#checklistSection" class="btn ghost btn-xs">عرض الإجراءات</a></td>
       <td><a href="client-detail.html?id=${esc(c.id)}#messagesSection" class="btn gold btn-xs">💬 مراسلة</a></td>
     </tr>`;
+  }).join('');
+
+  // الجوال: بطاقة مختصرة لكل عميل بدل صفوف الجدول الطويلة
+  cards.innerHTML = filtered.map(c => {
+    const name = c.profiles?.full_name || 'عميل بدون اسم';
+    const st = !c.assessment_completed_at ? '<span class="badge notready">⚠ لم يبدأ التقييم</span>' : (statusMap[c.readiness_status] || '');
+    const meta = [c.nationality, COUNTRY_NAMES[c.country] || c.country].filter(Boolean).map(esc).join(' · ') || 'لم يحدد الجنسية والدولة بعد';
+    const ph = c.profiles?.contact_phone;
+    const url = `client-detail.html?id=${esc(c.id)}`;
+    return `<article class="mcard">
+      <a class="mc-head" href="${url}">
+        <span class="mc-av">${esc(name.trim().charAt(0) || '؟')}</span>
+        <span class="mc-main"><strong>${esc(name)}${c.profiles?.is_guest ? ' <span class="badge pending">ضيف</span>' : ''}</strong><small>${meta}</small></span>
+        <span class="mc-go" aria-hidden="true">‹</span>
+      </a>
+      <div class="mc-row">${st}${ph ? `<a class="mc-wa" dir="ltr" href="https://wa.me/${esc(String(ph).replace(/\D/g,''))}" target="_blank" rel="noopener">واتساب ${esc(ph)}</a>` : '<span class="mc-muted">بدون جوال</span>'}</div>
+      <div class="mc-acts">
+        <a href="${url}#docsSection">📁 المستندات</a>
+        <a href="${url}#checklistSection">✅ الإجراءات</a>
+        <a class="pri" href="${url}#messagesSection">💬 مراسلة</a>
+      </div>
+    </article>`;
   }).join('');
 }
 

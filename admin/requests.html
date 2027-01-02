@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="مبتدأ من إتقان">
 
 <title>طلبات العروض — إتقان</title>
-<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102d">
+<link rel="stylesheet" href="../assets/css/itqan.css?v=20270102e">
 <script src="/assets/js/security.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/js/analytics.js" defer></script>
@@ -47,7 +47,8 @@
     <main class="app-main">
       <div class="app-main-inner">
         <h1 class="page-title">طلبات العروض</h1>
-        <div class="card">
+        <div id="reqCards" class="mcards"></div>
+        <div class="card desk-only">
           <table>
             <thead><tr><th>العميل</th><th>المسار / النشاط</th><th>العروض</th><th>حالة الطلب</th><th>إجراء</th></tr></thead>
             <tbody id="allRequestsBody"><tr><td colspan="5">جارٍ التحميل...</td></tr></tbody>
@@ -75,7 +76,8 @@ async function loadAllRequests(){
     .order('created_at', {ascending:false});
 
   if(error){ body.innerHTML = `<tr><td colspan="5">${esc(error.message)}</td></tr>`; return; }
-  if(!requests || !requests.length){ body.innerHTML = '<tr><td colspan="5">لا توجد طلبات بعد</td></tr>'; return; }
+  const cardsBox = document.getElementById('reqCards'); const cards = [];
+  if(!requests || !requests.length){ body.innerHTML = '<tr><td colspan="5">لا توجد طلبات بعد</td></tr>'; cardsBox.innerHTML = '<div class="mcard-empty">لا توجد طلبات بعد</div>'; return; }
 
   const { data: provs } = await supabase.from('service_providers').select('id, company_name').eq('is_itqan', false);
   const provName = {}; (provs || []).forEach(p => provName[p.id] = p.company_name);
@@ -151,6 +153,18 @@ async function loadAllRequests(){
       ? `🚀 ريادة أعمال<details style="margin-top:4px;font-size:11.5px;"><summary style="cursor:pointer;color:var(--g2);">بيانات الطلب</summary>${Object.keys(ENT_L).filter(k => e[k]).map(k => `<div><b>${esc(ENT_L[k])}:</b> ${esc(Array.isArray(e[k]) ? e[k].join('، ') : e[k])}</div>`).join('')}</details>`
       : pathCell;
     const provLine = r.assigned_provider_id ? `<div style="font-size:11px;color:var(--ink-soft);margin-top:4px;">🤝 ${esc(provName[r.assigned_provider_id] || 'مكتب شريك')}</div>` : '';
+    {
+      const nm = r.clients?.profiles?.full_name || 'عميل';
+      const kind = r.license_type === 'entrepreneur' ? '🚀 ترخيص ريادي' : (r.path === 'saudi_national' ? '🇸🇦 تأسيس سعودي' : '🌍 استثمار أجنبي');
+      const act = actionCell === '—' ? '' : actionCell.replace(/btn-xs/g, 'mc-btn');
+      const entDet = r.license_type === 'entrepreneur' ? `<details class="mc-det"><summary>بيانات الطلب</summary>${Object.keys(ENT_L).filter(k => e[k]).map(k => `<div><b>${esc(ENT_L[k])}:</b> ${esc(Array.isArray(e[k]) ? e[k].join('، ') : e[k])}</div>`).join('')}</details>` : '';
+      cards.push(`<article class="mcard">
+        <div class="mc-head"><span class="mc-av">${esc(nm.trim().charAt(0) || '؟')}</span><span class="mc-main"><strong>${esc(nm)}</strong><small>${kind}${r.license_type !== 'entrepreneur' && r.activity_type ? ' · ' + esc(r.activity_type) : ''}</small></span></div>
+        <div class="mc-row">${statusLabel}${stallBadge}<span class="mc-muted">${esc(offerCount)} عرض · ${esc(new Date(r.created_at).toLocaleDateString('ar-SA'))}</span></div>
+        ${provLine ? `<div class="mc-row">${provLine}</div>` : ''}${entDet}
+        ${act ? `<div class="mc-one">${act}</div>` : ''}
+      </article>`);
+    }
     return `<tr>
       <td>${esc(r.clients?.profiles?.full_name || r.client_id)}</td>
       <td>${entCell}${provLine}</td>
@@ -159,6 +173,7 @@ async function loadAllRequests(){
       <td>${actionCell}</td>
     </tr>`;
   }).join('');
+  cardsBox.innerHTML = cards.join('');
 }
 
 init();
